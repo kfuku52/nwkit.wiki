@@ -9,7 +9,7 @@ nwkit constrain --backbone ncbi --species_list gene_list.txt --rank family --out
 ```
 
 ### gene_list.txt
-Expected formats are `GENUS SPECIES`, `GENUS_SPECIES`, or `GENUS_SPECIES_OTHERINFO`.
+Expected formats are `GENUS SPECIES`, `GENUS_SPECIES`, or `GENUS_SPECIES_OTHERINFO`. `OTHERINFO` is not used as a query for NCBI Taxonomy.
 ```
 Arabidopsis_thaliana_AT1G45100.1
 Arabidopsis_thaliana_AT3G10845.1
