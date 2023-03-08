@@ -42,4 +42,5 @@ Eutrema_salsugineum_10019472m
 
 ### Adjusting the taxonomic resolution with --rank
 In the above example, `--rank family` was specified. If this is changed to `--rank genus`, the output tree has a higher resolution because of the split of *Capsella* and *Arabidopsis*.
+
 <img width="337" alt="image" src="https://user-images.githubusercontent.com/19270515/223750710-92bf1cad-61ef-4b90-8954-f86d3cedf18d.png">
