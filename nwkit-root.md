@@ -3,6 +3,8 @@
 
 ## 1. Outgroup rooting with a single tip label
 
+Outgroup rooting places the root node at the midpoint of the branch specified by the user with tip label(s).
+
 ### Command
 ```
 nwkit root --method outgroup --outgroup a --infile input.nwk --outfile output.nwk
@@ -40,7 +42,7 @@ root --method outgroup --outgroup a,b --infile input.nwk --outfile output.nwk
 
 ## 3. Transferring the root position from one tree to another
 
-`--infile` and `--infile2` do not have to be identical in tree topology, but the [bipartition](https://en.wikipedia.org/wiki/Split_(phylogenetics)) of the branch where the root is placed should be the same. The root position is transferred from `--infile2` to `--infile`, and therefore, the branch lengths are inherited from `--infile` rather than `--infile2`. The length of the branch where the new root node is placed is split into two at the mid point.
+`--infile` and `--infile2` do not have to be identical in tree topology, but the [bipartition](https://en.wikipedia.org/wiki/Split_(phylogenetics)) of the branch where the root is placed should be the same. The root position is transferred from `--infile2` to `--infile`, and therefore, the branch lengths are inherited from `--infile` rather than `--infile2`. The length of the branch where the new root node is placed is split into two at the midpoint.
 
 ### Command
 ```
@@ -66,6 +68,8 @@ nwkit root --method transfer --infile input1.nwk --infile2 input2.nwk --outfile 
 <img width="80" alt="image" src="https://user-images.githubusercontent.com/19270515/224142181-700e9ef7-4dd2-4f38-974f-35af5cbbad72.png">
 
 ## 4. Midpoint rooting
+
+Midpoint rooting places the root node in the midpoint of the longest path between two tips.
 
 ### Command
 ```
