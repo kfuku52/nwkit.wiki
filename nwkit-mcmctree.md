@@ -43,7 +43,7 @@ This is a rooted tree in the Newick format. The input tree can contain support v
 
 ## 2. Automatically obtaining the divergence time estimates from timetree.org
 
-[timetree.org](http://www.timetree.org/) offers the meta-analysis of divergence time estimation in the literature, and `nwkit mcmctree` can utilize their estimates as divergence time constraints. Expected format of tip labels of `--infile` is `GENUS_SPECIES`. In the example below, many nodes receive the estimates from timetree.org, while a less-studied clade of *Gastrodia* is entirely unconstrained due to the lack of past study.
+[timetree.org](http://www.timetree.org/) offers the meta-analysis of divergence time estimation in the literature, and `nwkit mcmctree` can utilize their estimates as divergence time constraints. Internet connection is necessary for this function. Expected format of tip labels of `--infile` is `GENUS_SPECIES`. In the example below, many nodes receive the estimates from timetree.org, while a less-studied clade of *Gastrodia* is entirely unconstrained due to the lack of past study.
 
 ### Command
 ```
