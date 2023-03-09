@@ -1,5 +1,5 @@
 ## Overview
-`nwkit mark` adds texts to node labels by identifying the targets with a leaf name regex.
+`nwkit mark` adds texts to node labels by identifying the targets with a leaf name regex. This function is useful, for example, when specifying the foreground branch to run [PAML](https://github.com/abacus-gene/paml)'s `codeml` analysis with the two-ratio mode.
 
 ## Examples
 
