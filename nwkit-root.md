@@ -69,16 +69,18 @@ nwkit root --method transfer --infile input1.nwk --infile2 input2.nwk --outfile 
 
 ### Command
 ```
-
+root --method midpoint --infile input.nwk --outfile output.nwk
 ```
 
 ### input.nwk
 ```
-
+((((a:5,b:1):1,c:3),f:1):1,(d:1,e:1):1):0;
 ```
+<img width="138" alt="image" src="https://user-images.githubusercontent.com/19270515/224147187-aac8190f-7135-491d-9aa1-c211f4b4000c.png">
 
 ### output.nwk
 ```
-
+((a:5,b:1):0.5,(c:3,(f:1,(d:1,e:1):2):1):0.5):0;
 ```
+<img width="138" alt="image" src="https://user-images.githubusercontent.com/19270515/224147270-65912e97-4d23-457c-b3ed-087ff638be92.png">
 
