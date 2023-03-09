@@ -20,7 +20,7 @@
 
 ## 3. Transferring the root position from one tree to another
 
-`--infile` and `--infile2` do not have to be identical in tree topology, but the [bipartition](https://en.wikipedia.org/wiki/Split_(phylogenetics)) of the branch where the root is placed should be the same.
+`--infile` and `--infile2` do not have to be identical in tree topology, but the [bipartition](https://en.wikipedia.org/wiki/Split_(phylogenetics)) of the branch where the root is placed should be the same. The root position is transferred from `--infile2` to `--infile`, and therefore, the branch lengths are inherited from `--infile` rather than `--infile2`. The length of the branch where the new root node is placed is split into two at the mid point.
 
 ### Command
 ```
@@ -29,18 +29,21 @@ nwkit root --method transfer --infile input1.nwk --infile2 input2.nwk --outfile 
 
 ### input1.nwk
 ```
-
+(((a:1,b:1):1,c:1):1,((d:1,e:1),f:1):1):0;
 ```
+<img width="78" alt="image" src="https://user-images.githubusercontent.com/19270515/224141349-47393b91-4599-4738-b9be-779e934311b9.png">
 
 ### input2.nwk
 ```
-
+((((a:1,b:1):1,c:1),f:1):1,(d:3,e:3):1):0;
 ```
+<img width="81" alt="image" src="https://user-images.githubusercontent.com/19270515/224142149-12dd4b9a-f8c8-41c6-90b9-e97397a60fbd.png">
 
 ### output.nwk
 ```
-
+((d:1,e:1):0.5,(f:1,(c:1,(b:1,a:1):1):2):0.5)Root:0;
 ```
+<img width="80" alt="image" src="https://user-images.githubusercontent.com/19270515/224142181-700e9ef7-4dd2-4f38-974f-35af5cbbad72.png">
 
 ## 4. Midpoint rooting
 
