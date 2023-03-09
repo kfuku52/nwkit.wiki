@@ -5,7 +5,7 @@
 
 ### Command
 ```
-nhx2nwk --infile input.nhx --outfile output.nwk --node_label "S"
+nwkit nhx2nwk --infile input.nhx --outfile output.nwk --node_label "S"
 ```
 
 ### input.nhx
