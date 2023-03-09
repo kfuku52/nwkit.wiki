@@ -24,9 +24,19 @@ nwkit root --method outgroup --outgroup a --infile input.nwk --outfile output.nw
 
 ### Command
 ```
-
+root --method outgroup --outgroup a,b --infile input.nwk --outfile output.nwk
 ```
+### input.nwk
+```
+(((a:1,b:1):1,c:1):1,((d:1,e:1),f:1):1):0;
+```
+<img width="94" alt="image" src="https://user-images.githubusercontent.com/19270515/224145035-b2b9df79-8059-4ab2-b2b2-4dd4be35cbef.png">
 
+### output.nwk
+```
+((a:1,b:1):0.5,(c:1,((d:1,e:1):1,f:1):2):0.5):0;
+```
+<img width="97" alt="image" src="https://user-images.githubusercontent.com/19270515/224146079-bd8ad5c4-4d82-40c6-b120-bb091873b625.png">
 
 ## 3. Transferring the root position from one tree to another
 
