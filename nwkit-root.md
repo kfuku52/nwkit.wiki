@@ -24,7 +24,7 @@
 
 ### Command
 ```
-nwkit root --infile input1.nwk --infile2 input2.nwk --outfile output.nwk
+nwkit root --method transfer --infile input1.nwk --infile2 input2.nwk --outfile output.nwk
 ```
 
 ### input1.nwk
