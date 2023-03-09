@@ -1,5 +1,5 @@
 ## Overview
-`nwkit printlabel` searches and prints node labels.
+`nwkit printlabel` searches and prints node labels. The search range can be limited with the `--target` option.
 
 ## Examples
 
@@ -30,3 +30,20 @@ Populus_trichocarpa_Potri.001G120200.1
 Populus_trichocarpa_Potri.003G112800.1
 ```
 
+### Printing sister node labels
+In the above example, `--pattern Populus_trichocarpa_.*` identified all *Populus trichocarpa* genes. By adding `--sister yes` to the above command, `nwkit printlabel` prints the sisters of the *Populus trichocarpa* genes.
+
+```
+Cephalotus_follicularis_Cfol-v3-28822
+Populus_trichocarpa_Potri.010G042400.3
+Populus_trichocarpa_Potri.008G189000.1
+Populus_trichocarpa_Potri.018G129800.1
+Populus_trichocarpa_Potri.006G067800.1
+Cephalotus_follicularis_Cfol-v3-07401
+Populus_trichocarpa_Potri.009G000100.1
+Populus_trichocarpa_Potri.001G214700.2
+Populus_trichocarpa_Potri.014G066700.1
+Populus_trichocarpa_Potri.002G145100.1
+Populus_trichocarpa_Potri.003G112800.1
+Populus_trichocarpa_Potri.001G120200.1
+```
