@@ -47,7 +47,7 @@ This is a rooted tree in the Newick format. The input tree can contain support v
 
 ### Command
 ```
-mcmctree --infile input.nwk --timetree ci --add_header --outfile output.nwk
+nwkit mcmctree --infile input.nwk --timetree ci --add_header --outfile output.nwk
 ```
 
 ### input.nwk
