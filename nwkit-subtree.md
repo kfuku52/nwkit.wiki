@@ -1,5 +1,5 @@
 ## Overview
-`nwkit subtree` generates a subtree Newick file. The position of the subtree can be specified by the most recent common ancestor of two tip names.
+`nwkit subtree` generates a subtree Newick file. The position of the subtree can be specified by the most recent common ancestor of two tip names. With `--orthogroup yes`, NWKIT extracts orthogroup(s) containing all seed genes specified by `--left_leaf` & `--right_leaf` or by `leaves`.
 
 ## Examples
 
