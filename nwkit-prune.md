@@ -6,7 +6,7 @@
 
 ### Command
 ```
-nwkit prune --infile input.nwk --outfile output.nwk --invert_match no --pattern "B1|C2"
+nwkit prune --infile input.nwk --outfile output.nwk --pattern "B1|C2"
 ```
 
 ### input.nwk
