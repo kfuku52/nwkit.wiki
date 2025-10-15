@@ -40,14 +40,14 @@ nwkit skim \
 | Rhizophora_stylosa      | C3                     | 77.3               |
 | Stipagrostis_hirtigluma | C4                     | 59.6               |
 
-<img width="1800" height="900" alt="input" src="https://github.com/user-attachments/assets/34d39c1b-3c22-4466-a365-8783d275f173" />
+<img width="800" height="400" alt="input" src="https://github.com/user-attachments/assets/34d39c1b-3c22-4466-a365-8783d275f173" />
 
 ### output.nwk
 ```
 (((Euphorbia_lathyris:1,Euphorbia_maculata:1)1:1,Rhizophora_stylosa:2)1:1,((((Panicum_bisulcatum:1,Panicum_coloratum:1,Panicum_hallii:1)1:1,Arundinella_hirta:2)1:1,Aristida_purpurea:3)1:1,Oryza_australiensis:2)1:1)1:0;
 ```
 
-<img width="1800" height="900" alt="output" src="https://github.com/user-attachments/assets/98b9154a-4142-4696-9aa1-b898426d2959" />
+<img width="800" height="400" alt="output" src="https://github.com/user-attachments/assets/98b9154a-4142-4696-9aa1-b898426d2959" />
 
 
 ### output.all.tsv
