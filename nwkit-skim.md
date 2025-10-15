@@ -1,7 +1,7 @@
-# Overview
+## Overview
 `nwkit skim` identifies clades with shared trait values and samples a specified number of leaves from each clade. 
 
-# Examples
+## Examples
 
 ### Command
 ```
