@@ -1,7 +1,7 @@
 ## Overview
 `nwkit skim` identifies clades with shared trait values and samples a specified number of leaves from each clade. 
 
-## Examples
+## 1. Sample one leaf per clade with the same trait value
 
 ### Command
 ```
@@ -81,3 +81,59 @@ nwkit skim \
 | Panicum_bisulcatum  | C3                     | 58.7               | 7     |
 | Panicum_coloratum   | C4                     | 57.3               | 8     |
 | Panicum_hallii      | C4                     | 69.2               | 9     |
+
+## 2. Sample one leaf per minimal clade with mixed trait values (contrastive clade)
+
+### Command
+
+```bash
+nwkit skim \
+	--infile input.nwk \
+	--outfile output.nwk \
+	--trait trait.tsv \
+	--retain_per_clade 1 \
+	--group_by 'photosynthesis_pathway' \
+	--prioritize_non_missing 'yes' \
+	--filter_by 'busco_completeness' \
+	--filter_mode 'descending' \
+	--only_contrastive_clades 'yes' \ # Return only contrastive clades
+	--output_groupfile 'yes'
+```
+
+### output.nwk
+```
+((Euphorbia_lathyris:1,Euphorbia_maculata:1)1:2,(Panicum_bisulcatum:1,Panicum_coloratum:1,Panicum_hallii:1)1:4)1:0;
+```
+
+<img width="900" height="450" alt="out3" src="https://github.com/user-attachments/assets/2bab4d65-36f0-4cc4-b6ef-d58459108717" />
+
+
+### output.all.tsv
+
+| leaf_name               | photosynthesis_pathway | busco_completeness | group | contrastive_clade |
+| ----------------------- | ---------------------- | ------------------ | ----- | ----------------- |
+| Rhizophora_mangle       | C3                     | 72.5               | 1     |                   |
+| Rhizophora_stylosa      | C3                     | 77.3               | 1     |                   |
+| Euphorbia_lathyris      | C3                     | 79.2               | 2     | 2                 |
+| Euphorbia_maculata      | C4                     | 83.1               | 3     | 2                 |
+| Oryza_meridionalis      | C3                     | 63.6               | 4     |                   |
+| Oryza_rufipogon         | C3                     | 54.4               | 4     |                   |
+| Oryza_australiensis     | C3                     | 66.4               | 4     |                   |
+| Aristida_congesta       | C4                     | 69.9               | 5     |                   |
+| Stipagrostis_hirtigluma | C4                     | 59.6               | 5     |                   |
+| Aristida_purpurea       | C4                     | 79.9               | 5     |                   |
+| Arundinella_fluviatilis |                        | 69.5               | 6     |                   |
+| Arundinella_hirta       | C4                     | 66.3               | 6     |                   |
+| Panicum_bisulcatum      | C3                     | 58.7               | 7     | 1                 |
+| Panicum_coloratum       | C4                     | 57.3               | 8     | 1                 |
+| Panicum_hallii          | C4                     | 69.2               | 9     | 1                 |
+### output.sampled.tsv
+
+|leaf_name|photosynthesis_pathway|busco_completeness|group|contrastive_clade|
+|--|--|--|--|--|
+|Euphorbia_lathyris|C3|79.2|2|2|
+|Euphorbia_maculata|C4|83.1|3|2|
+|Panicum_bisulcatum|C3|58.7|7|1|
+|Panicum_coloratum|C4|57.3|8|1|
+|Panicum_hallii|C4|69.2|9|1|
+
