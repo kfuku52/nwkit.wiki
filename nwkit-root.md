@@ -88,7 +88,28 @@ nwkit root --method mad --infile input.nwk --outfile output.nwk
 
 The root is placed at the position that minimizes the ancestor deviation across all pairs of taxa. MAD statistics (MAD score, Ambiguity Index, Clock CV) are reported to stderr.
 
-## 5. Midpoint rooting
+## 5. MV rooting (Minimum Variance)
+
+MV rooting is an outgroup-free method that determines the root position by minimizing the variance of root-to-tip distances. It does not require prior knowledge of outgroup taxa. See [Mai, Saeedian & Mirarab 2017, PLoS ONE](https://doi.org/10.1371/journal.pone.0182238) for details.
+
+### Command
+```
+nwkit root --method mv --infile input.nwk --outfile output.nwk
+```
+
+### input.nwk
+```
+((A:1,B:2):1,(C:3,(D:1,E:2):1):1);
+```
+
+### output.nwk
+```
+((C:3,(D:1,E:2):1):0.416667,(A:1,B:2):1.58333);
+```
+
+The root is placed at the position that minimizes the variance of root-to-tip distances across all taxa. MV rooting variance is reported to stderr.
+
+## 6. Midpoint rooting
 
 Midpoint rooting places the root node in the midpoint of the longest path between two tips.
 
