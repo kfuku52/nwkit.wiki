@@ -60,4 +60,4 @@ nwkit sanitize --resolve_polytomy yes --remove_singleton no --infile input.nwk -
 
 Each 3-way polytomy is resolved into two dichotomies. Newly created internal branches have zero length. Original leaf branch lengths are preserved.
 
-**Note**: The resolution order is arbitrary — different runs may produce different topologies. This option should only be used for compatibility, as the introduced bifurcations do not reflect real phylogenetic relationships.
+**Note**: The resolution is deterministic (same input always produces the same output), but the introduced bifurcations are arbitrary and do not reflect real phylogenetic relationships. This option should only be used for compatibility with programs that require fully bifurcating trees.
