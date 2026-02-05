@@ -67,7 +67,28 @@ nwkit root --method transfer --infile input1.nwk --infile2 input2.nwk --outfile 
 ```
 <img width="80" alt="image" src="https://user-images.githubusercontent.com/19270515/224142181-700e9ef7-4dd2-4f38-974f-35af5cbbad72.png">
 
-## 4. Midpoint rooting
+## 4. MAD rooting (Minimal Ancestor Deviation)
+
+MAD rooting is an outgroup-free method that determines the root position by minimizing the deviation of all pairwise midpoint root positions. It does not require prior knowledge of outgroup taxa. See [Tria et al. 2017, Nature Ecology & Evolution](https://doi.org/10.1038/s41559-017-0193) for details.
+
+### Command
+```
+nwkit root --method mad --infile input.nwk --outfile output.nwk
+```
+
+### input.nwk
+```
+((A:1,B:2):1,(C:3,(D:1,E:2):1):1);
+```
+
+### output.nwk
+```
+((A:1,B:2):1.58461,(C:3,(D:1,E:2):1):0.415389);
+```
+
+The root is placed at the position that minimizes the ancestor deviation across all pairs of taxa. MAD statistics (MAD score, Ambiguity Index, Clock CV) are reported to stderr.
+
+## 5. Midpoint rooting
 
 Midpoint rooting places the root node in the midpoint of the longest path between two tips.
 
