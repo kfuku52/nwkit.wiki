@@ -26,7 +26,7 @@ nwkit root --method outgroup --outgroup a --infile input.nwk --outfile output.nw
 
 ### Command
 ```
-root --method outgroup --outgroup a,b --infile input.nwk --outfile output.nwk
+nwkit root --method outgroup --outgroup a,b --infile input.nwk --outfile output.nwk
 ```
 ### input.nwk
 ```
@@ -73,7 +73,7 @@ Midpoint rooting places the root node in the midpoint of the longest path betwee
 
 ### Command
 ```
-root --method midpoint --infile input.nwk --outfile output.nwk
+nwkit root --method midpoint --infile input.nwk --outfile output.nwk
 ```
 
 ### input.nwk

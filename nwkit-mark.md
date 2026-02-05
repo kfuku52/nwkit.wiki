@@ -21,3 +21,44 @@ nwkit mark --infile input.nwk --pattern "A.*|B.*" --insert_txt "#1" --target cla
 ## Target specification
 <img width="660" alt="image" src="https://github.com/kfuku52/nwkit/assets/19270515/776431bd-a97d-4f2f-9b13-13d0d69d1669">
 
+The `--target` option controls which nodes are marked:
+
+### --target leaf
+Only the matched leaves are marked. Internal nodes are not affected.
+```
+nwkit mark --pattern "B.*" --insert_txt "#1" --target leaf
+```
+```
+(((A1:2,(B1#1:1,B2#1:1):1):1,(A2:1,C1:1):2):1,C2:4):0.25;
+```
+`B1` and `B2` are marked. Their parent node and other internal nodes are not marked.
+
+### --target mrca
+Only the MRCA node of all matched leaves is marked.
+```
+nwkit mark --pattern "B.*" --insert_txt "#1" --target mrca --target_only_clade yes
+```
+```
+(((A1:2,(B1:1,B2:1)#1:1):1,(A2:1,C1:1):2):1,C2:4):0.25;
+```
+Only the parent node of `B1` and `B2` is marked. The leaves themselves are not marked.
+
+### --target clade
+All nodes in the clade containing the matched leaves are marked (MRCA + all its descendants).
+```
+nwkit mark --pattern "B.*" --insert_txt "#1" --target clade --target_only_clade yes
+```
+```
+(((A1:2,(B1#1:1,B2#1:1)#1:1):1,(A2:1,C1:1):2):1,C2:4):0.25;
+```
+The MRCA of `B1`/`B2` and the leaves `B1`/`B2` are all marked.
+
+### --target_only_clade
+Controls the scope of the MRCA/clade:
+- `--target_only_clade yes` (default): Finds the MRCA whose clade contains **only** target leaves.
+- `--target_only_clade no`: Finds the MRCA that contains **all** target leaves (even if non-target leaves are also included).
+
+## Other options
+
+- `--insert_pos prefix|suffix` (default: `suffix`): Whether to insert the text before or after the existing label.
+- `--insert_sep` (default: `""`): Separator between the existing label and the inserted text.
