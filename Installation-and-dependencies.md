@@ -10,5 +10,8 @@ nwkit -h
 
 ## Dependencies
 NWKIT depends on the following packages. `pip install` automatically installs them, so no separate installation is necessary.
-* [ete3](https://github.com/etetoolkit/ete)
+* [ete4](https://github.com/etetoolkit/ete) (v4.4.0 or later)
 * [biopython](https://biopython.org/)
+* [pandas](https://pandas.pydata.org/)
+* [requests](https://requests.readthedocs.io/)
+* [numpy](https://numpy.org/)
