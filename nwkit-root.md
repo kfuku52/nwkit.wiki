@@ -1,6 +1,8 @@
 ## Overview
 `nwkit root` places or transfers the tree root.
 
+Available methods are `outgroup`, `transfer`, `mad`, `mv`, `midpoint`, and `taxonomy`.
+
 ## 1. Outgroup rooting with a single tip label
 
 Outgroup rooting places the root node at the midpoint of the branch specified by the user with tip label(s).
@@ -130,3 +132,49 @@ nwkit root --method midpoint --infile input.nwk --outfile output.nwk
 ```
 <img width="138" alt="image" src="https://user-images.githubusercontent.com/19270515/224147270-65912e97-4d23-457c-b3ed-087ff638be92.png">
 
+## 7. Taxonomy rooting
+
+`--method taxonomy` derives a reference root split from external taxonomic or guide-tree sources and transfers that split onto `--infile`. Sources are tried in the order specified by `--taxonomy_source`. The default is `ncbi,opentree,timetree`.
+
+This mode is strict. A source is accepted only when:
+
+- the source-derived guide tree has exactly two children at the root
+- the corresponding root [bipartition](https://en.wikipedia.org/wiki/Split_(phylogenetics)) exists in `--infile`
+
+If a source fails these conditions, `nwkit root` tries the next source in `--taxonomy_source`. The command exits with an error only when all specified sources fail.
+
+### Command
+```
+nwkit root --method taxonomy --infile input.nwk --outfile output.nwk
+```
+
+### input.nwk
+```
+((Arabidopsis_thaliana:1,Oryza_sativa:1):1,(Saccharomyces_cerevisiae:1,(Homo_sapiens:1,Pan_troglodytes:1):1):1);
+```
+
+### output.nwk
+```
+((Homo_sapiens:1,Pan_troglodytes:1):0.5,((Arabidopsis_thaliana:1,Oryza_sativa:1):2,Saccharomyces_cerevisiae:1):0.5)Root:0;
+```
+
+In this example, taxonomy rooting moves the root to the branch separating the animal clade (`Homo_sapiens`, `Pan_troglodytes`) from the remaining taxa.
+
+### Optional inputs and cache control
+
+- `--taxonomy_source` accepts a comma-separated source chain such as `ncbi,opentree,timetree`.
+- `--taxid_tsv` can be used with the `ncbi` source to provide exact leaf-label-to-taxid mappings. The `leaf_name` column must match the leaf labels in `--infile` exactly.
+- `--rank` limits the highest retained NCBI rank when building the NCBI-derived reference tree.
+- `--download_dir` controls where the ETE4 NCBI taxonomy database is cached when the `ncbi` source is used. `inferred` stores files under `<outfile_dir>/downloads`, or `./downloads` when writing to STDOUT.
+
+### Example with explicit NCBI taxids
+```
+nwkit root \
+--method taxonomy \
+--taxonomy_source ncbi \
+--taxid_tsv taxid.tsv \
+--rank no \
+--download_dir ./shared_downloads \
+--infile input.nwk \
+--outfile output.nwk
+```
