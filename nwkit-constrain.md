@@ -1,6 +1,8 @@
 ## Overview
 `nwkit constrain` generates a species-tree-like Newick file for topological constraint. This is a function created to introduce species-tree-like constraints in phylogenetic trees where horizontal gene transfers involve (see [Fukushima & Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7)). However, this function should also be useful for a standard species tree inference because it can effectively limit the tree search space, if the rank classification is well-established and unequivocal in taxonomic monophyly.
 
+For species-aware matching, leaf labels may be written as `GENUS SPECIES`, `GENUS_SPECIES`, or `GENUS_SPECIES_SUFFIX`. Only the genus and species fields are used for taxonomic lookup; any remaining suffix is preserved in the output but ignored during species-name parsing.
+
 ## 1. Generating a constrained tree using the rank information from NCBI Taxonomy
 
 ### Command

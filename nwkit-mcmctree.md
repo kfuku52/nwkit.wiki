@@ -9,6 +9,8 @@
 
 Parameters such as tail probability can be specified. See [PAML MANUAL](http://abacus.gene.ucl.ac.uk/software/pamlDOC.pdf) for details.
 
+For `--timetree point` and `--timetree ci`, tip labels are parsed in a species-aware manner. Accepted formats are `GENUS_SPECIES` and `GENUS_SPECIES_SUFFIX`. Fields after the species epithet are ignored when querying taxonomy and timetree.org. Repeated labels for the same species are allowed only when all such tips form a monophyletic clade in the input tree.
+
 ## 1. Introducing pre-selected individual constraints
 
 ### Command
@@ -43,7 +45,7 @@ This is a rooted tree in the Newick format. The input tree can contain support v
 
 ## 2. Automatically obtaining the divergence time estimates from timetree.org
 
-[timetree.org](http://www.timetree.org/) offers the meta-analysis of divergence time estimation in the literature, and `nwkit mcmctree` can utilize their estimates as divergence time constraints. Internet connection is necessary for this function. Expected format of tip labels of `--infile` is `GENUS_SPECIES`. In the example below, many nodes receive the estimates from timetree.org, while a less-studied clade of *Gastrodia* is entirely unconstrained due to the lack of past study.
+[timetree.org](http://www.timetree.org/) offers the meta-analysis of divergence time estimation in the literature, and `nwkit mcmctree` can utilize their estimates as divergence time constraints. Internet connection is necessary for this function. Tip labels are expected to follow `GENUS_SPECIES` or `GENUS_SPECIES_SUFFIX`; suffixes are ignored for species-name parsing. If the same species appears multiple times, those tips must form a monophyletic clade. In the example below, many nodes receive the estimates from timetree.org, while a less-studied clade of *Gastrodia* is entirely unconstrained due to the lack of past study.
 
 ### Command
 ```

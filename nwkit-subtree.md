@@ -5,6 +5,8 @@
 - `--leaves` specifies a comma-separated list of tips (alternative to `--left_leaf`/`--right_leaf`)
 - `--orthogroup yes` extracts orthogroup(s) containing all seed genes, using duplication confidence scores to identify orthologous clades
 
+For `--orthogroup yes`, species-aware parsing expects leaf labels of the form `GENUS_SPECIES` or `GENUS_SPECIES_SUFFIX`. Fields after the species epithet are ignored when assigning species identities to tips.
+
 ## Examples
 
 ### 1. Extract subtree by two tip names
