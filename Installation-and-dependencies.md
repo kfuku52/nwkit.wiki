@@ -15,3 +15,9 @@ NWKIT depends on the following packages. `pip install` automatically installs th
 * [pandas](https://pandas.pydata.org/)
 * [requests](https://requests.readthedocs.io/)
 * [numpy](https://numpy.org/)
+
+## Optional dependencies for `nwkit image`
+Image post-processing options such as `--output_format`, `--max_edge`, `--canvas`, and `--trim` require the optional image extras:
+```
+pip install "nwkit[image]"
+```
