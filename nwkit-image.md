@@ -3,16 +3,6 @@
 
 Leaf names are interpreted as `GENUS_SPECIES[_...]` by default. If your leaf labels do not follow that convention, either provide `--species_regex` or a TSV mapping with `--name_tsv`.
 
-## Custom species parsing
-
-For labels such as `Homo.sapiens|GENE1`, use:
-```
-nwkit image -i tree.nwk --out_dir species_images \
-  --species_regex '^([A-Za-z]+)\.([A-Za-z]+)\|'
-```
-
-When the regex contains capture groups, non-empty captured groups are joined with underscores and then normalized to species names with spaces (for example, `Homo sapiens`).
-
 ## Basic example
 
 ### Command
@@ -119,3 +109,13 @@ nwkit image -i tree.nwk --out_dir species_images --name_tsv names.tsv
 - `--download_dir` can be used to share the ETE4 taxonomy cache and downloaded media across runs
 - `manifest.tsv` records provider, match rank, license, attribution, source URL, and local output path
 - `--fail_on_missing yes` turns unresolved taxa into a non-zero exit status
+
+## Custom species parsing
+
+For labels such as `Homo.sapiens|GENE1`, use:
+```
+nwkit image -i tree.nwk --out_dir species_images \
+  --species_regex '^([A-Za-z]+)\.([A-Za-z]+)\|'
+```
+
+When the regex contains capture groups, non-empty captured groups are joined with underscores and then normalized to species names with spaces (for example, `Homo sapiens`).

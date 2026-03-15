@@ -150,12 +150,6 @@ If a source fails these conditions, `nwkit root` tries the next source in `--tax
 nwkit root --method taxonomy --infile input.nwk --outfile output.nwk
 ```
 
-### Example with custom species parsing
-```
-nwkit root --method taxonomy --infile input.nwk --outfile output.nwk \
-  --species_regex '^([A-Za-z]+)\.([A-Za-z]+)\|'
-```
-
 ### input.nwk
 ```
 ((Arabidopsis_thaliana:1,Oryza_sativa:1):1,(Saccharomyces_cerevisiae:1,(Homo_sapiens:1,Pan_troglodytes:1):1):1);
@@ -185,4 +179,10 @@ nwkit root \
 --download_dir ./shared_downloads \
 --infile input.nwk \
 --outfile output.nwk
+```
+
+## Custom species parsing
+```
+nwkit root --method taxonomy --infile input.nwk --outfile output.nwk \
+  --species_regex '^([A-Za-z]+)\.([A-Za-z]+)\|'
 ```

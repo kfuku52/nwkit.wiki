@@ -7,12 +7,6 @@
 
 For `--orthogroup yes`, species-aware parsing expects leaf labels of the form `GENUS_SPECIES` or `GENUS_SPECIES_SUFFIX` by default. Fields after the species epithet are ignored when assigning species identities to tips. If your labels use a different convention, provide `--species_regex`.
 
-### Custom species parsing
-```
-nwkit subtree --leaves GENE1,GENE2 --orthogroup yes --infile input.nwk --outfile output.nwk \
-  --species_regex '^([A-Za-z]+)\.([A-Za-z]+)\|'
-```
-
 ## Examples
 
 ### 1. Extract subtree by two tip names
@@ -56,3 +50,9 @@ nwkit subtree --leaves a,b,c --infile input.nwk --outfile output.nwk
 ```
 
 The MRCA of all specified tips (`a`, `b`, `c`) defines the subtree.
+
+## Custom species parsing
+```
+nwkit subtree --leaves GENE1,GENE2 --orthogroup yes --infile input.nwk --outfile output.nwk \
+  --species_regex '^([A-Za-z]+)\.([A-Za-z]+)\|'
+```
