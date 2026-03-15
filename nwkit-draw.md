@@ -13,6 +13,9 @@ Support values attached to internal branches are drawn on the corresponding hori
 nwkit draw -i tree.nwk -o tree.svg
 ```
 
+### Output
+![Example output](nwkit_draw_00.png)
+
 ## Species-aware node annotation
 
 ### Command
