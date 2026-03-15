@@ -5,7 +5,13 @@
 - `--leaves` specifies a comma-separated list of tips (alternative to `--left_leaf`/`--right_leaf`)
 - `--orthogroup yes` extracts orthogroup(s) containing all seed genes, using duplication confidence scores to identify orthologous clades
 
-For `--orthogroup yes`, species-aware parsing expects leaf labels of the form `GENUS_SPECIES` or `GENUS_SPECIES_SUFFIX`. Fields after the species epithet are ignored when assigning species identities to tips.
+For `--orthogroup yes`, species-aware parsing expects leaf labels of the form `GENUS_SPECIES` or `GENUS_SPECIES_SUFFIX` by default. Fields after the species epithet are ignored when assigning species identities to tips. If your labels use a different convention, provide `--species_regex`.
+
+### Custom species parsing
+```
+nwkit subtree --leaves GENE1,GENE2 --orthogroup yes --infile input.nwk --outfile output.nwk \
+  --species_regex '^([A-Za-z]+)\.([A-Za-z]+)\|'
+```
 
 ## Examples
 

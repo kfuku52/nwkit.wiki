@@ -1,7 +1,17 @@
 ## Overview
 `nwkit image` retrieves representative media for species in a Newick tree and writes image files plus machine-readable metadata.
 
-Leaf names are interpreted as `GENUS_SPECIES[_...]` by default. If your leaf labels do not follow that convention, provide a TSV mapping with `--name_tsv`.
+Leaf names are interpreted as `GENUS_SPECIES[_...]` by default. If your leaf labels do not follow that convention, either provide `--species_regex` or a TSV mapping with `--name_tsv`.
+
+## Custom species parsing
+
+For labels such as `Homo.sapiens|GENE1`, use:
+```
+nwkit image -i tree.nwk --out_dir species_images \
+  --species_regex '^([A-Za-z]+)\.([A-Za-z]+)\|'
+```
+
+When the regex contains capture groups, non-empty captured groups are joined with underscores and then normalized to species names with spaces (for example, `Homo sapiens`).
 
 ## Basic example
 
@@ -91,7 +101,7 @@ If you want a square crop with no padding, add `--trim_shape square`. This uses 
 `--trim semantic` is a Pillow-only heuristic. It uses alpha when available, otherwise it estimates the main foreground region from the largest border-separated component. It works best when the subject is visually separated from the background.
 
 ## Name mapping
-If tree labels do not contain recognizable species names, prepare a TSV with `leaf_name` and `species_name` columns.
+If tree labels do not contain recognizable species names even after `--species_regex`, prepare a TSV with `leaf_name` and `species_name` columns.
 
 ### names.tsv
 ```

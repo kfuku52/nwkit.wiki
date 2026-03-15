@@ -136,7 +136,7 @@ nwkit root --method midpoint --infile input.nwk --outfile output.nwk
 
 `--method taxonomy` derives a reference root split from external taxonomic or guide-tree sources and transfers that split onto `--infile`. Sources are tried in the order specified by `--taxonomy_source`. The default is `ncbi,opentree,timetree`.
 
-When leaf taxids are inferred from tip labels, species-aware parsing expects `GENUS_SPECIES` or `GENUS_SPECIES_SUFFIX`. Fields after the species epithet are ignored when resolving species names. For `timetree` and `opentree`, repeated labels for the same species are allowed only when all such tips form a monophyletic clade in `--infile`.
+When leaf taxids are inferred from tip labels, species-aware parsing expects `GENUS_SPECIES` or `GENUS_SPECIES_SUFFIX` by default. Fields after the species epithet are ignored when resolving species names. If your labels use another convention, provide `--species_regex`. For `timetree` and `opentree`, repeated labels for the same species are allowed only when all such tips form a monophyletic clade in `--infile`.
 
 This mode is strict. A source is accepted only when:
 
@@ -148,6 +148,12 @@ If a source fails these conditions, `nwkit root` tries the next source in `--tax
 ### Command
 ```
 nwkit root --method taxonomy --infile input.nwk --outfile output.nwk
+```
+
+### Example with custom species parsing
+```
+nwkit root --method taxonomy --infile input.nwk --outfile output.nwk \
+  --species_regex '^([A-Za-z]+)\.([A-Za-z]+)\|'
 ```
 
 ### input.nwk
