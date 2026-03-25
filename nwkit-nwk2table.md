@@ -17,14 +17,14 @@ nwkit nwk2table -i tree.nwk -o tree.tsv --format 0
 ```
 
 ### Example output (`tree.tsv`)
-```text
-branch_id	parent	name	dist	support
-0	-1			
-1	0		3.0	80.0
-2	0	C	4.0	
-3	1	A	1.0	
-4	1	B	2.0	
-```
+
+| branch_id | parent | name | dist | support |
+| --- | --- | --- | --- | --- |
+| 0 | -1 |  |  |  |
+| 1 | 0 |  | 3.0 | 80.0 |
+| 2 | 0 | C | 4.0 |  |
+| 3 | 1 | A | 1.0 |  |
+| 4 | 1 | B | 2.0 |  |
 
 The row with `parent = -1` is the root. In this example, branch `1` is the internal branch subtending `A` and `B`, so its `support` value is `80.0`.
 

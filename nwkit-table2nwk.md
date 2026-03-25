@@ -14,14 +14,14 @@ nwkit table2nwk -i tree.tsv -o tree.nwk
 If the table also contains `name`, `dist`, and `support`, those values are transferred to the output tree.
 
 ### Example input (`tree.tsv`)
-```text
-branch_id	parent	name	dist	support
-0	-1			
-1	0		3	80
-2	0	C	4	
-3	1	A	1	
-4	1	B	2	
-```
+
+| branch_id | parent | name | dist | support |
+| --- | --- | --- | --- | --- |
+| 0 | -1 |  |  |  |
+| 1 | 0 |  | 3 | 80 |
+| 2 | 0 | C | 4 |  |
+| 3 | 1 | A | 1 |  |
+| 4 | 1 | B | 2 |  |
 
 ### Example output (`tree.nwk`)
 ```text
