@@ -13,6 +13,22 @@ nwkit cladefreq -i trees.nwk -o cladefreq.tsv
 
 The input may contain multiple Newick trees in one file, one after another.
 
+### Example input (`trees.nwk`)
+```text
+((A:1,B:1):1,(C:1,D:1):1);
+((A:1,B:1):1,(C:1,D:1):1);
+((A:1,C:1):1,(B:1,D:1):1);
+```
+
+### Example output (`cladefreq.tsv`)
+
+| leaf_set | num_leaves | weight_sum | frequency |
+| --- | --- | --- | --- |
+| A,B | 2 | 2.0 | 66.66666666666666 |
+| C,D | 2 | 2.0 | 66.66666666666666 |
+| A,C | 2 | 1.0 | 33.33333333333333 |
+| B,D | 2 | 1.0 | 33.33333333333333 |
+
 ## Weighted frequencies
 
 ### Command

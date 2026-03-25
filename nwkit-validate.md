@@ -13,6 +13,21 @@ nwkit validate -i trees.nwk -o validate.tsv
 
 The input may contain multiple Newick trees in one file.
 
+### Example input (`trees.nwk`)
+```text
+((A:-1,A:1):1,B:1);
+((A:1,B:1):1,(C:1,E:1):1);
+```
+
+### Example output excerpt (`validate.tsv`)
+
+| tree_id | status | num_duplicate_leaf_names | num_negative_branch_nodes | leaf_set_matches_first | issues |
+| --- | --- | --- | --- | --- | --- |
+| 1 | invalid | 1 | 1 | True | duplicate_leaf_names,negative_branch_length |
+| 2 | invalid | 0 | 0 | False | leaf_set_mismatch |
+
+The actual report also includes parser information, support counts, rooted/ultrametric flags, and other structural summary columns.
+
 ## Requiring rooted, ultrametric, binary trees
 
 ### Command

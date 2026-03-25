@@ -24,6 +24,29 @@ nwkit monophyly -i tree.nwk -o monophyly.tsv \
 
 The trait table must contain a `leaf_name` column and the selected grouping column.
 
+### Example input (`tree.nwk`)
+```text
+(((A:1,B:1):1,C:1):1,(D:1,E:1):1);
+```
+
+### Example input (`traits.tsv`)
+
+| leaf_name | group |
+| --- | --- |
+| A | x |
+| B | x |
+| C | y |
+| D | z |
+| E | y |
+
+### Example output (`monophyly.tsv`)
+
+| group | status | is_monophyletic | num_target_leaves | num_mrca_leaves | num_intruder_leaves | target_leaves | intruder_leaves |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| x | monophyletic | True | 2 | 2 | 0 | A,B |  |
+| y | polyphyletic | False | 2 | 5 | 3 | C,E | A,B,D |
+| z | monophyletic | True | 1 | 1 | 0 | D |  |
+
 ## Unrooted mode
 
 ### Command

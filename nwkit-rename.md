@@ -14,6 +14,23 @@ nwkit rename -i tree.nwk -o renamed.nwk \
 
 The mapping table must contain `old_name` and `new_name` columns.
 
+### Example input (`tree.nwk`)
+```text
+((A:1,B:1):1,(C:1,D:1):1);
+```
+
+### Example input (`names.tsv`)
+
+| old_name | new_name |
+| --- | --- |
+| A | Alpha |
+| C | Charlie |
+
+### Example output (`renamed.nwk`)
+```text
+((Alpha:1,B:1):1,(Charlie:1,D:1):1);
+```
+
 ## Rename internal nodes
 
 ### Command

@@ -11,6 +11,18 @@ nwkit consensus -i trees.nwk -o consensus.nwk
 
 By default, `nwkit consensus` uses the greedy consensus rule with `--min_freq 0.5`.
 
+### Example input (`trees.nwk`)
+```text
+((A:1,B:1):1,(C:1,D:1):1);
+((A:1,B:1):1,(C:1,D:1):1);
+((A:1,C:1):1,(B:1,D:1):1);
+```
+
+### Example output (`consensus.nwk`)
+```text
+((A,B)66.6667,(C,D)66.6667);
+```
+
 ## Strict and majority consensus
 
 ### Command
