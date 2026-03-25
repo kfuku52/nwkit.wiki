@@ -13,6 +13,23 @@ nwkit table2nwk -i tree.tsv -o tree.nwk
 
 If the table also contains `name`, `dist`, and `support`, those values are transferred to the output tree.
 
+### Example input (`tree.tsv`)
+```text
+branch_id	parent	name	dist	support
+0	-1			
+1	0		3	80
+2	0	C	4	
+3	1	A	1	
+4	1	B	2	
+```
+
+### Example output (`tree.nwk`)
+```text
+((A:1,B:2)80:3,C:4);
+```
+
+This table describes the same tree as the `nwk2table` example: branch `1` is the internal branch joining `A` and `B`, and its `support` value becomes the internal support label in the output Newick.
+
 ## Output format selection
 
 ### Command
