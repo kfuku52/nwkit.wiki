@@ -60,6 +60,22 @@ nwkit draw -i tree.nwk -o tree.svg \
 
 The trait table must contain a `leaf_name` column and the selected grouping column.
 
+### Example input (`tree.nwk`)
+```text
+((A:1,B:1):1,(C:1,D:1):1);
+```
+
+### Example input (`traits.tsv`)
+
+| leaf_name | habitat |
+| --- | --- |
+| A | forest |
+| B | forest |
+| C | marine |
+
+### Example output (`tree.svg` / `tree.png`)
+![Trait-colored example output](nwkit_draw_trait_01.png)
+
 ## Filtering support labels
 
 ### Command
