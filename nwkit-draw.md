@@ -5,6 +5,7 @@
 By default, when leaf labels follow `GENUS_SPECIES` or `GENUS_SPECIES_SUFFIX`, internal nodes can be annotated as speciation nodes or duplication nodes. Speciation nodes are shown in blue and duplication nodes in red.
 
 Support values attached to internal branches are drawn on the corresponding horizontal branches.
+Tip labels can also be colored from a trait table.
 
 ## Basic example
 
@@ -46,8 +47,35 @@ nwkit draw -i tree.nwk -o tree.svg \
   --species_overlap_node_plot no
 ```
 
+## Coloring tip labels with a trait table
+
+When `--trait` and `--group_by` are supplied, leaf labels are colored by group and the groups are added to the legend.
+
+### Command
+```
+nwkit draw -i tree.nwk -o tree.svg \
+  --trait traits.tsv \
+  --group_by habitat
+```
+
+The trait table must contain a `leaf_name` column and the selected grouping column.
+
+## Filtering support labels
+
+### Command
+```
+nwkit draw -i tree.nwk -o tree.svg \
+  --species_overlap_node_plot no \
+  --support_min 90
+```
+
 ## Other options
 
 - `--image_format auto|pdf|png|svg`: infer the output format from `--outfile` or set it explicitly
 - `--ladderize yes|no`: ladderize the tree before drawing
 - `--species_overlap_node_plot yes|no|auto`: control speciation/duplication node markers
+- `--trait PATH`: optional TSV used for tip-label coloring
+- `--group_by COLUMN`: trait column used for coloring tip labels
+- `--trait_palette NAME`: matplotlib colormap used for trait-group colors
+- `--support_labels yes|no`: enable or disable support labels
+- `--support_min FLOAT`: show only support labels at or above the threshold

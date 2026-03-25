@@ -1,0 +1,63 @@
+## Overview
+
+`nwkit consensus` builds a consensus tree from a collection of rooted trees or transfers consensus support values onto a reference tree.
+
+## Basic example
+
+### Command
+```
+nwkit consensus -i trees.nwk -o consensus.nwk
+```
+
+By default, `nwkit consensus` uses the greedy consensus rule with `--min_freq 0.5`.
+
+## Strict and majority consensus
+
+### Command
+```
+nwkit consensus -i trees.nwk -o consensus.nwk \
+  --method strict
+```
+
+### Command
+```
+nwkit consensus -i trees.nwk -o consensus.nwk \
+  --method majority
+```
+
+- `strict`: keep only clades present in all trees
+- `majority`: keep clades with frequency greater than `0.5`
+- `greedy`: keep compatible clades above `--min_freq`
+
+## Branch lengths in the consensus tree
+
+### Command
+```
+nwkit consensus -i trees.nwk -o consensus.nwk \
+  --branch_length mean
+```
+
+Use `mean` or `median` to aggregate branch lengths across matching branches. Use `none` to omit them.
+
+## Weighted consensus
+
+### Command
+```
+nwkit consensus -i trees.nwk -o consensus.nwk \
+  --weight_tsv weights.tsv
+```
+
+## Transfer support to a reference tree
+
+### Command
+```
+nwkit consensus -i trees.nwk -o reference_supported.nwk \
+  --reference reference.nwk
+```
+
+This mode keeps the reference topology and writes consensus support values to its internal branches.
+
+## Other options
+
+- `--support_scale percent|proportion`: scale used for output support values
+- `--min_freq FLOAT`: minimum clade frequency used in greedy mode
