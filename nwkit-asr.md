@@ -2,7 +2,7 @@
 
 `nwkit asr` infers categorical ancestral states and imputes missing tip states under a continuous-time Mk model.
 
-The command reads a rooted Newick tree with branch lengths and a TSV trait table with a `leaf_name` column. It reports posterior state probabilities or the maximum a posteriori state for internal nodes, tips, or only missing tips.
+The command reads a rooted Newick tree with branch lengths and a TSV trait table with a `leaf_name` column. It reports posterior state probabilities or the maximum a posteriori state. By default, all nodes are reported, including observed tips, missing tips, and internal nodes.
 
 Supported rate models:
 
@@ -46,6 +46,8 @@ nwkit asr \
 
 Empty trait values, `NA`, `NaN`, `nan`, `?`, `missing`, and `unknown` are treated as missing by default. Leaves absent from the trait table are also treated as missing.
 
+By default, `nwkit asr` writes all nodes. Observed tips are included with their input state in `observed_state`; missing tips have `is_imputed` set to `True`.
+
 ### asr.tsv
 
 | branch_id | parent | node_type | name | observed_state | is_imputed | map_state | map_probability | p_x | p_y |
@@ -53,6 +55,9 @@ Empty trait values, `NA`, `NaN`, `nan`, `?`, `missing`, and `unknown` are treate
 | 0 | -1 | root |  |  | False | x | 0.6431916099 | 0.6431916099 | 0.3568083901 |
 | 1 | 0 | intnode |  |  | False | x | 0.9670246292 | 0.9670246292 | 0.0329753708 |
 | 2 | 0 | intnode |  |  | False | y | 0.6748946273 | 0.3251053727 | 0.6748946273 |
+| 3 | 1 | tip | A | x | False | x | 1.0000000000 | 1.0000000000 | 0.0000000000 |
+| 4 | 1 | tip | B | x | False | x | 1.0000000000 | 1.0000000000 | 0.0000000000 |
+| 5 | 2 | tip | C | y | False | y | 1.0000000000 | 0.0000000000 | 1.0000000000 |
 | 6 | 2 | tip | D |  | True | y | 0.6431916099 | 0.3568083901 | 0.6431916099 |
 
 ## MAP-only output
@@ -181,7 +186,7 @@ nwkit asr \
 - `--rate FLOAT`: fixed ER rate, or initial rate for SYM/ARD optimization.
 - `--rate-bounds MIN,MAX`: positive optimization bounds for Mk rates.
 - `--root-prior equal|empirical`: prior state frequencies at the root.
-- `--target intnode,missing_tip|all|tip`: node classes to report.
+- `--target all|intnode,missing_tip|tip`: node classes to report. The default is `all`; use `intnode,missing_tip` to omit observed tips.
 - `--output probabilities|map`: posterior-probability table or MAP-only table.
 - `--model-out PATH`: optional fitted model metadata TSV.
 - `--tree-out PATH`: optional NHX-annotated Newick output.
