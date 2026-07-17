@@ -1,45 +1,35 @@
 ## Overview
 
-`nwkit sample` selects a representative subset of leaves from a tree. It can run from a tree alone, or it can use a metadata table to filter and rank candidate leaves before sampling.
+`nwkit sample` reduces a tree to a smaller, reproducible set of leaves. You can sample directly from the tree, or use a metadata table to remove unsuitable leaves and control how ties or ranks are handled.
 
-The default method is `max-pd`, a greedy phylogenetic-diversity selector. At each step, it chooses the leaf that adds the largest amount of previously uncovered branch length. If multiple leaves have the same gain, `--rank` order is used as a deterministic tie-breaker.
+The command always follows the same three-stage pipeline:
 
-![Metadata filters retain tips A, C, and E; greedy maximum-phylogenetic-diversity sampling then selects A and C by their newly covered branch lengths.](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/sample-greedy-max-pd.svg)
+1. **Filter** the candidate leaves with zero or more metadata rules.
+2. **Select** `--n` leaves with either `max-pd` or `ranked`.
+3. **Write** the pruned tree and, optionally, an audit table containing the selection order and phylogenetic-diversity (PD) gains.
 
-*Figure 1. Metadata filtering followed by greedy maximum-PD sampling. In the worked example below, the filters exclude B for BUSCO completeness and D for sequence count, leaving A, C, and E. A and C each have an initial PD gain of 2, so the declared rank order breaks the tie in favor of A. Once A is selected, C adds 2 uncovered branch-length units whereas E adds 1; the final subset is therefore A and C with total PD 4.*
+![Workflow for nwkit sample: combine a tree with optional metadata, filter the candidate pool, select leaves with max-pd or ranked, and write a pruned tree plus an optional audit table.](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/sample-workflow.svg)
 
-## Input metadata table
+*Figure 1. The same filtering stage feeds two different selection strategies. `max-pd` uses rank only to resolve equal PD gains; `ranked` uses rank as the selection criterion.*
 
-The metadata table is optional. When provided with `--trait`, it must contain a `leaf_name` column matching the input tree leaves. Other columns can be used by `--filter` and `--rank`.
+### Choose a selection method
 
-### trait.tsv
+| Goal | Method | What determines the next leaf? | Role of `--rank` |
+| --- | --- | --- | --- |
+| Preserve as much branch-length diversity as possible | `max-pd` (default) | Largest amount of branch length not yet covered by selected leaves | Deterministic tie-breaker only |
+| Keep the highest-priority records | `ranked` | Position after filtering and ranking | Primary selection rule |
 
-| leaf_name | busco_complete_pct | num_seq | source |
-| --- | ---: | ---: | --- |
-| A | 92.1 | 50000 | genome |
-| B | 78.5 | 12000 | transcriptome |
-| C | 95.0 | 180000 | genome |
-| D | 91.2 | 450000 | transcriptome |
-| E | 88.0 | 90000 | genome |
+For both methods, the output tree is pruned to the selected leaves while preserving path lengths. The optional `--output-table` reports `pd_gain` and cumulative `pd_total`; with `ranked`, these values describe the result but do not influence which leaves are selected.
 
-## Filter and rank syntax
+## Quick start: sample from a tree
 
-Use `--filter COLUMN:OP:VALUE` to keep leaves whose metadata value passes a condition. The option can be specified multiple times.
+With no metadata table, all leaves are candidates. The default `max-pd` method selects the leaf with the largest root-to-tip branch-length contribution, then repeatedly adds the leaf with the largest uncovered contribution.
 
-Supported operators:
+### input.nwk
 
-| Operator | Meaning |
-| --- | --- |
-| `ge` | greater than or equal to |
-| `gt` | greater than |
-| `le` | less than or equal to |
-| `lt` | less than |
-| `eq` | equal to |
-| `ne` | not equal to |
-
-Use `--rank COLUMN:asc` or `--rank COLUMN:desc` to rank retained leaves. The option can be specified multiple times. For `--method max-pd`, rank order breaks ties. For `--method ranked`, the first `--n` ranked leaves are selected.
-
-## 1. Sample leaves from a tree only
+```text
+(((A:1,B:1):1,C:1):1,(D:1,E:1):1);
+```
 
 ### Command
 
@@ -50,19 +40,37 @@ nwkit sample \
   --n 2
 ```
 
-### input.nwk
-
-```text
-(((A:1,B:1):1,C:1):1,(D:1,E:1):1);
-```
-
 ### sampled.nwk
 
 ```text
 (A:3,D:2);
 ```
 
-## 2. Filter by metadata and select a diverse subset
+Here, `A` contributes 3 branch-length units in the first iteration. After its path is covered, `D` contributes the largest remaining gain, 2 units.
+
+## Worked example: filter, rank, and maximize PD
+
+Suppose the tree contains five candidate leaves, but you want two representatives that meet both a completeness threshold and a sequence-count limit.
+
+### input.nwk
+
+```text
+((A:1,B:1):1,(C:1,D:1):1,E:1);
+```
+
+### trait.tsv
+
+The `leaf_name` column is required and must match names in the input tree. Any other columns may be referenced by `--filter` or `--rank`.
+
+| leaf_name | busco_complete_pct | num_seq | source |
+| --- | ---: | ---: | --- |
+| A | 92.1 | 50,000 | genome |
+| B | 78.5 | 12,000 | transcriptome |
+| C | 95.0 | 180,000 | genome |
+| D | 91.2 | 450,000 | transcriptome |
+| E | 88.0 | 90,000 | genome |
+
+> The TSV file itself should contain plain numeric values such as `50000`, without thousands separators.
 
 ### Command
 
@@ -80,20 +88,27 @@ nwkit sample \
   --rank busco_complete_pct:desc
 ```
 
-This command keeps leaves with BUSCO completeness of at least 80 and at most 200,000 sequences. It then selects two leaves with greedy phylogenetic-diversity maximization. If multiple leaves add the same PD gain, leaves with fewer sequences and then higher BUSCO completeness are preferred.
+The command proceeds as follows:
 
-### input.nwk
+1. The two filters are combined with **AND**. `B` fails the BUSCO threshold and `D` exceeds the sequence-count limit, leaving `A`, `C`, and `E`.
+2. The retained candidates are ranked by lower `num_seq`, then by higher `busco_complete_pct`: `A`, `E`, `C`.
+3. In the first `max-pd` iteration, `A` and `C` each have a gain of 2. `A` wins because it appears earlier in the declared rank order.
+4. After `A` is selected, `C` still adds 2 uncovered units while `E` adds 1, so `C` is selected next.
 
-```text
-((A:1,B:1):1,(C:1,D:1):1,E:1);
-```
+![Worked maximum-PD example: filters retain A, C, and E; A wins an initial tie with C by rank, then C has the largest remaining gain.](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/sample-greedy-max-pd.svg)
+
+*Figure 2. Greedy maximum-PD selection is based on marginal gain at each iteration. Rank decides between equal gains; it does not override a larger gain.*
 
 ### sampled.tsv
 
 | sample_order | leaf_name | pd_gain | pd_total | busco_complete_pct | num_seq | source |
 | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 1 | A | 2.0 | 2.0 | 92.1 | 50000 | genome |
-| 2 | C | 2.0 | 4.0 | 95.0 | 180000 | genome |
+| 1 | A | 2.0 | 2.0 | 92.1 | 50,000 | genome |
+| 2 | C | 2.0 | 4.0 | 95.0 | 180,000 | genome |
+
+- `pd_gain` is the branch length newly covered when that leaf is selected.
+- `pd_total` is the cumulative branch length covered through that selection step.
+- Metadata columns are copied from `trait.tsv` for traceability.
 
 ### sampled.nwk
 
@@ -101,11 +116,9 @@ This command keeps leaves with BUSCO completeness of at least 80 and at most 200
 (A:2,C:2);
 ```
 
-## 3. Select the best ranked candidates
+## Ranked selection instead of maximum PD
 
-Use `--method ranked` when the tree should only be pruned after metadata filtering and ranking, without maximizing phylogenetic diversity.
-
-### Command
+Use `--method ranked` when metadata priority should determine the subset and the tree should be pruned only after selection.
 
 ```bash
 nwkit sample \
@@ -120,14 +133,56 @@ nwkit sample \
   --rank num_seq:asc
 ```
 
-With the example table above, this selects the two retained leaves with the lowest `num_seq` values.
+After filtering, the ascending `num_seq` order is `A`, `E`, `C`. The command therefore selects `A` and `E`, even though `C` would add more phylogenetic diversity than `E`.
+
+### sampled.tsv
+
+| sample_order | leaf_name | pd_gain | pd_total | busco_complete_pct | num_seq | source |
+| ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 1 | A | 2.0 | 2.0 | 92.1 | 50,000 | genome |
+| 2 | E | 1.0 | 3.0 | 88.0 | 90,000 | genome |
+
+### sampled.nwk
+
+```text
+(E:1,A:2);
+```
+
+The leaf order in Newick follows the pruned tree topology; use `sample_order` in `sampled.tsv` when the selection order matters.
+
+## Filter and rank syntax
+
+### Filters
+
+Use `--filter COLUMN:OP:VALUE`. Repeat the option to combine conditions with **AND**. Missing values do not pass a filter.
+
+| Operator | Meaning | Example |
+| --- | --- | --- |
+| `ge` | Greater than or equal to | `--filter busco_complete_pct:ge:80` |
+| `gt` | Greater than | `--filter coverage:gt:10` |
+| `le` | Less than or equal to | `--filter num_seq:le:200000` |
+| `lt` | Less than | `--filter contamination_pct:lt:5` |
+| `eq` | Exact text match | `--filter source:eq:genome` |
+| `ne` | Exact text mismatch | `--filter status:ne:excluded` |
+
+The `ge`, `gt`, `le`, and `lt` operators require numeric column values. The `eq` and `ne` operators compare text exactly.
+
+### Ranks
+
+Use `--rank COLUMN:asc` or `--rank COLUMN:desc`. Multiple rank rules are applied from left to right, and `leaf_name` ascending is the final deterministic fallback. If no `--rank` option is supplied, ties are resolved by `leaf_name` ascending.
+
+```bash
+--rank num_seq:asc --rank busco_complete_pct:desc
+```
+
+This means “prefer fewer sequences; if sequence counts are equal, prefer higher BUSCO completeness.”
 
 ## Options
 
-- `--n INT`: Number of leaves to select.
-- `--method max-pd|ranked`: Sampling method. Default is `max-pd`.
-- `--trait PATH`: Optional metadata TSV with a `leaf_name` column.
-- `--filter COLUMN:OP:VALUE`: Candidate filter. Can be specified multiple times.
-- `--rank COLUMN:asc|desc`: Candidate rank order. Can be specified multiple times.
-- `--allow-fewer yes|no`: Allow fewer than `--n` leaves if filtering leaves too few candidates.
-- `--output-table PATH`: Optional TSV report of selected leaves.
+- `--n INT`: Number of leaves to select. Must be positive.
+- `--method max-pd|ranked`: Selection method. Default: `max-pd`.
+- `--trait PATH`: Optional metadata TSV containing a `leaf_name` column.
+- `--filter COLUMN:OP:VALUE`: Candidate filter. May be specified multiple times.
+- `--rank COLUMN:asc|desc`: Candidate rank order. May be specified multiple times.
+- `--allow-fewer yes|no`: Allow fewer than `--n` leaves when too few candidates pass the filters. Default: `no`.
+- `--output-table PATH`: Optional TSV report containing selection order, PD gains, and metadata.

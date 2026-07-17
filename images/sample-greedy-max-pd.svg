@@ -1,101 +1,135 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 990" role="img" aria-labelledby="title desc">
-  <title id="title">Metadata filtering and greedy maximum phylogenetic diversity sampling</title>
-  <desc id="desc">Metadata filters retain tips A, C, and E while excluding B and D. A and C both have initial phylogenetic diversity gain 2 and A wins the rank tie-breaker. After A is selected, C adds 2 uncovered branch-length units while E adds 1, so the selected subtree contains A and C.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 820" role="img" aria-labelledby="title desc">
+  <title id="title">Worked greedy maximum phylogenetic diversity example</title>
+  <desc id="desc">Metadata filters exclude B and D, retaining A, C, and E. A and C both have initial marginal gain 2, and A wins the rank tie-breaker. After selecting A, C has gain 2 and E has gain 1, so C is selected. Total phylogenetic diversity is 4.</desc>
   <defs>
     <style>
       text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #172033; }
-      .heading { font-size: 31px; font-weight: 500; }
-      .subheading { font-size: 23px; font-weight: 500; }
-      .note { font-size: 18px; fill: #657187; }
-      .table-head { font-size: 16px; font-weight: 500; fill: #657187; }
-      .table-cell { font-size: 18px; }
+      .title { font-size: 34px; font-weight: 650; }
+      .subtitle { font-size: 20px; fill: #60708a; }
+      .panel-title { font-size: 26px; font-weight: 650; }
+      .panel-note { font-size: 18px; fill: #60708a; }
+      .table-head { font-size: 17px; font-weight: 650; fill: #60708a; }
+      .table-cell { font-size: 19px; }
       .tip { font-size: 19px; }
-      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 17px; }
-      .branch { fill: none; stroke: #657187; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-      .covered { fill: none; stroke: #0072b2; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-      .newly-covered { fill: none; stroke: #d55e00; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-      .eligible { fill: #ffffff; stroke: #0072b2; stroke-width: 3; }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 18px; }
+      .card { fill: #ffffff; stroke: #d9e1ec; stroke-width: 2.5; }
+      .soft { fill: #f7f9fc; }
+      .rule { stroke: #d9e1ec; stroke-width: 2; }
+      .branch { fill: none; stroke: #65748a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+      .covered-a { fill: none; stroke: #0f766e; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+      .covered-c { fill: none; stroke: #c2410c; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+      .keep { fill: #0f766e; }
+      .drop { fill: #60708a; }
+      .keep-mark { fill: #e9f6f5; stroke: #0f766e; stroke-width: 2; }
+      .drop-mark { fill: #f2f4f8; stroke: #94a3b8; stroke-width: 2; }
+      .selected-a { fill: #0f766e; stroke: #ffffff; stroke-width: 2.5; }
+      .selected-c { fill: #c2410c; stroke: #ffffff; stroke-width: 2.5; }
+      .candidate { fill: #ffffff; stroke: #2563a8; stroke-width: 3; }
       .filtered { fill: #ffffff; stroke: #94a3b8; stroke-width: 2.5; }
-      .selected-a { fill: #0072b2; stroke: #ffffff; stroke-width: 2; }
-      .selected-c { fill: #d55e00; stroke: #ffffff; stroke-width: 2; }
-      .rule { stroke: #d8dee8; stroke-width: 2; }
-      .guide { fill: none; stroke: #94a3b8; stroke-width: 2.5; marker-end: url(#arrow); }
-      .keep { font-size: 17px; font-weight: 500; fill: #0072b2; }
-      .drop { font-size: 17px; font-weight: 500; fill: #657187; }
-      .gain-box { fill: #f7f9fc; stroke: #d8dee8; stroke-width: 2; }
-      .gain-title { font-size: 17px; font-weight: 500; }
-      .gain { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 17px; }
-      .result-box { fill: #eaf5fb; stroke: #0072b2; stroke-width: 2.5; }
-      .result-title { font-size: 20px; font-weight: 500; fill: #0072b2; }
+      .gain { fill: #f7f9fc; stroke: #d9e1ec; stroke-width: 2; }
+      .gain-best-a { fill: #e9f6f5; stroke: #0f766e; stroke-width: 2.5; }
+      .gain-best-c { fill: #fff3e8; stroke: #c2410c; stroke-width: 2.5; }
+      .gain-name { font-size: 18px; font-weight: 650; }
+      .gain-value { font-size: 27px; font-weight: 700; }
+      .gain-value-c { font-size: 27px; font-weight: 700; fill: #c2410c; }
+      .callout-a { fill: #e9f6f5; stroke: #0f766e; stroke-width: 2.5; }
+      .callout-c { fill: #fff3e8; stroke: #c2410c; stroke-width: 2.5; }
+      .callout-title { font-size: 21px; font-weight: 650; }
+      .result { fill: #eef4ff; stroke: #2563a8; stroke-width: 2.5; }
+      .result-title { font-size: 23px; font-weight: 700; fill: #2563a8; }
+      .arrow { fill: none; stroke: #94a3b8; stroke-width: 3; marker-end: url(#arrowhead); }
     </style>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10Z" fill="#94a3b8"/>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/>
     </marker>
   </defs>
 
-  <rect width="1400" height="990" fill="#ffffff"/>
-  <text class="heading" x="55" y="60">Filter candidates first; then maximize newly covered branch length</text>
-  <text class="note" x="55" y="92">The example follows the Wiki command exactly: two quality filters, deterministic rank tie-breaking, and n=2.</text>
+  <rect width="1400" height="820" fill="#ffffff"/>
+  <text class="title" x="55" y="58">Why max-pd selects A, then C</text>
+  <text class="subtitle" x="55" y="92">Each iteration chooses the candidate with the largest branch length that is not already covered.</text>
 
-  <!-- Metadata filter -->
-  <text class="subheading" x="65" y="150">1 · Candidate filtering</text>
-  <text class="note" x="65" y="181">BUSCO ≥ 80 and num_seq ≤ 200,000</text>
-  <text class="table-head" x="75" y="225">tip</text><text class="table-head" x="145" y="225">BUSCO</text><text class="table-head" x="245" y="225">num_seq</text><text class="table-head" x="365" y="225">result</text>
-  <line class="rule" x1="70" y1="244" x2="535" y2="244"/>
-  <text class="mono" x="82" y="282">A</text><text class="table-cell" x="150" y="282">92.1</text><text class="table-cell" x="250" y="282">50,000</text><text class="keep" x="365" y="282">eligible</text>
-  <text class="mono" x="82" y="328">B</text><text class="table-cell" x="150" y="328">78.5</text><text class="table-cell" x="250" y="328">12,000</text><text class="drop" x="365" y="328">filtered: BUSCO</text>
-  <text class="mono" x="82" y="374">C</text><text class="table-cell" x="150" y="374">95.0</text><text class="table-cell" x="250" y="374">180,000</text><text class="keep" x="365" y="374">eligible</text>
-  <text class="mono" x="82" y="420">D</text><text class="table-cell" x="150" y="420">91.2</text><text class="table-cell" x="250" y="420">450,000</text><text class="drop" x="365" y="420">filtered: num_seq</text>
-  <text class="mono" x="82" y="466">E</text><text class="table-cell" x="150" y="466">88.0</text><text class="table-cell" x="250" y="466">90,000</text><text class="keep" x="365" y="466">eligible</text>
+  <rect class="card" x="55" y="135" width="400" height="620" rx="20"/>
+  <rect class="card" x="500" y="135" width="400" height="620" rx="20"/>
+  <rect class="card" x="945" y="135" width="400" height="620" rx="20"/>
+  <path class="arrow" d="M466 445H489"/>
+  <path class="arrow" d="M911 445H934"/>
 
-  <path class="guide" d="M565 330H625"/>
+  <!-- panel 1: filtering -->
+  <text class="panel-title" x="82" y="182">1 · Filter the candidates</text>
+  <text class="panel-note" x="82" y="214">BUSCO ≥ 80 AND num_seq ≤ 200,000</text>
+  <text class="table-head" x="82" y="259">tip</text>
+  <text class="table-head" x="137" y="259">BUSCO</text>
+  <text class="table-head" x="224" y="259">sequences</text>
+  <text class="table-head" x="342" y="259">keep?</text>
+  <line class="rule" x1="80" y1="277" x2="428" y2="277"/>
 
-  <!-- Ranked candidates -->
-  <text class="subheading" x="655" y="150">2 · Rank retained candidates</text>
-  <text class="note" x="655" y="181">num_seq ascending, then BUSCO descending</text>
-  <rect class="gain-box" x="655" y="215" width="205" height="90" rx="14"/>
-  <text class="gain-title" x="680" y="248">rank 1 · A</text><text class="gain" x="680" y="279">initial gain = 2</text>
-  <rect class="gain-box" x="885" y="215" width="205" height="90" rx="14"/>
-  <text class="gain-title" x="910" y="248">rank 2 · E</text><text class="gain" x="910" y="279">initial gain = 1</text>
-  <rect class="gain-box" x="1115" y="215" width="205" height="90" rx="14"/>
-  <text class="gain-title" x="1140" y="248">rank 3 · C</text><text class="gain" x="1140" y="279">initial gain = 2</text>
-  <text class="note" x="655" y="350">A and C tie for maximum gain; A is earlier in the declared rank order.</text>
-  <rect class="result-box" x="655" y="380" width="300" height="62" rx="15"/>
-  <text class="result-title" x="680" y="418">Step 1 selects A · gain 2</text>
+  <text class="mono" x="86" y="316">A</text><text class="table-cell" x="141" y="316">92.1</text><text class="table-cell" x="228" y="316">50k</text>
+  <circle class="keep-mark" cx="370" cy="309" r="13"/><path d="M363 309L368 314L378 303" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <line class="rule" x1="55" y1="510" x2="1345" y2="510"/>
+  <text class="mono" x="86" y="365">B</text><text class="table-cell" x="141" y="365">78.5</text><text class="table-cell" x="228" y="365">12k</text>
+  <circle class="drop-mark" cx="370" cy="358" r="13"/><path d="M364 352L376 364M376 352L364 364" fill="none" stroke="#60708a" stroke-width="3" stroke-linecap="round"/>
 
-  <!-- Step 1 tree -->
-  <text class="subheading" x="65" y="555">After step 1</text>
-  <text class="note" x="65" y="585">Blue branches are already covered by A.</text>
-  <g transform="translate(55 610)">
-    <path class="branch" d="M20 150H70M70 50V250M70 50H175M175 20V80M175 20H455M175 80H455M70 170H175M175 140V200M175 140H455M175 200H455M70 250H455"/>
-    <path class="covered" d="M70 50H175M175 50V20M175 20H455"/>
-    <circle class="selected-a" cx="455" cy="20" r="7"/><circle class="filtered" cx="455" cy="80" r="6"/>
-    <circle class="eligible" cx="455" cy="140" r="7"/><circle class="filtered" cx="455" cy="200" r="6"/><circle class="eligible" cx="455" cy="250" r="7"/>
-    <text class="tip" x="475" y="27">A · selected</text><text class="tip" x="475" y="87">B · filtered</text>
-    <text class="tip" x="475" y="147">C · candidate</text><text class="tip" x="475" y="207">D · filtered</text><text class="tip" x="475" y="257">E · candidate</text>
-    <text class="mono" x="112" y="40">1</text><text class="mono" x="310" y="13">1</text>
+  <text class="mono" x="86" y="414">C</text><text class="table-cell" x="141" y="414">95.0</text><text class="table-cell" x="228" y="414">180k</text>
+  <circle class="keep-mark" cx="370" cy="407" r="13"/><path d="M363 407L368 412L378 401" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text class="mono" x="86" y="463">D</text><text class="table-cell" x="141" y="463">91.2</text><text class="table-cell" x="228" y="463">450k</text>
+  <circle class="drop-mark" cx="370" cy="456" r="13"/><path d="M364 450L376 462M376 450L364 462" fill="none" stroke="#60708a" stroke-width="3" stroke-linecap="round"/>
+
+  <text class="mono" x="86" y="512">E</text><text class="table-cell" x="141" y="512">88.0</text><text class="table-cell" x="228" y="512">90k</text>
+  <circle class="keep-mark" cx="370" cy="505" r="13"/><path d="M363 505L368 510L378 499" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect class="soft" x="82" y="557" width="346" height="75" rx="14"/>
+  <text class="panel-note" x="102" y="585">Retained rank order</text>
+  <text class="mono" x="102" y="616">A  →  E  →  C</text>
+  <text class="panel-note" x="82" y="681">B fails BUSCO; D exceeds num_seq.</text>
+  <text class="panel-note" x="82" y="710">Only A, C, and E enter selection.</text>
+
+  <!-- panel 2: first selection -->
+  <text class="panel-title" x="527" y="182">2 · Select A</text>
+  <text class="panel-note" x="527" y="214">Compare initial marginal gains</text>
+  <g transform="translate(515 248)">
+    <path class="branch" d="M18 140H55M55 48V232M55 48H120M120 20V76M120 20H250M120 76H250M55 148H120M120 120V176M120 120H250M120 176H250M55 232H250"/>
+    <path class="covered-a" d="M55 48H120M120 48V20M120 20H250"/>
+    <circle class="selected-a" cx="250" cy="20" r="7"/><circle class="filtered" cx="250" cy="76" r="6"/>
+    <circle class="candidate" cx="250" cy="120" r="7"/><circle class="filtered" cx="250" cy="176" r="6"/><circle class="candidate" cx="250" cy="232" r="7"/>
+    <text class="tip" x="268" y="27">A · selected</text>
+    <text class="tip drop" x="268" y="83">B · filtered</text>
+    <text class="tip" x="268" y="127">C · candidate</text>
+    <text class="tip drop" x="268" y="183">D · filtered</text>
+    <text class="tip" x="268" y="239">E · candidate</text>
   </g>
 
-  <path class="guide" d="M650 745H735"/>
+  <rect class="gain-best-a" x="527" y="516" width="102" height="72" rx="13"/>
+  <rect class="gain" x="642" y="516" width="102" height="72" rx="13"/>
+  <rect class="gain" x="757" y="516" width="102" height="72" rx="13"/>
+  <text class="gain-name" x="546" y="544">A</text><text class="gain-value keep" x="582" y="571">2</text>
+  <text class="gain-name" x="661" y="544">C</text><text class="gain-value" x="697" y="571">2</text>
+  <text class="gain-name" x="776" y="544">E</text><text class="gain-value" x="812" y="571">1</text>
+  <rect class="callout-a" x="527" y="615" width="332" height="92" rx="14"/>
+  <text class="callout-title keep" x="549" y="649">A wins the 2-versus-2 tie</text>
+  <text class="panel-note" x="549" y="679">A appears before C in rank order.</text>
 
-  <!-- Step 2 tree -->
-  <text class="subheading" x="760" y="555">Step 2 selects C</text>
-  <text class="note" x="760" y="585">C adds 2 uncovered units; E would add only 1.</text>
-  <g transform="translate(750 610)">
-    <path class="branch" d="M20 150H70M70 50V250M70 50H175M175 20V80M175 20H455M175 80H455M70 170H175M175 140V200M175 140H455M175 200H455M70 250H455"/>
-    <path class="covered" d="M70 50H175M175 50V20M175 20H455"/>
-    <path class="newly-covered" d="M70 170H175M175 170V140M175 140H455"/>
-    <circle class="selected-a" cx="455" cy="20" r="7"/><circle class="filtered" cx="455" cy="80" r="6"/>
-    <circle class="selected-c" cx="455" cy="140" r="7"/><circle class="filtered" cx="455" cy="200" r="6"/><circle class="eligible" cx="455" cy="250" r="7"/>
-    <text class="tip" x="475" y="27">A · selected 1</text><text class="tip" x="475" y="87">B · filtered</text>
-    <text class="tip" x="475" y="147">C · selected 2</text><text class="tip" x="475" y="207">D · filtered</text><text class="tip" x="475" y="257">E · gain 1</text>
-    <text class="mono" x="112" y="160">1</text><text class="mono" x="310" y="133">1</text>
+  <!-- panel 3: second selection -->
+  <text class="panel-title" x="972" y="182">3 · Recompute and select C</text>
+  <text class="panel-note" x="972" y="214">A's path is already covered</text>
+  <g transform="translate(960 248)">
+    <path class="branch" d="M18 140H55M55 48V232M55 48H120M120 20V76M120 20H250M120 76H250M55 148H120M120 120V176M120 120H250M120 176H250M55 232H250"/>
+    <path class="covered-a" d="M55 48H120M120 48V20M120 20H250"/>
+    <path class="covered-c" d="M55 148H120M120 148V120M120 120H250"/>
+    <circle class="selected-a" cx="250" cy="20" r="7"/><circle class="filtered" cx="250" cy="76" r="6"/>
+    <circle class="selected-c" cx="250" cy="120" r="7"/><circle class="filtered" cx="250" cy="176" r="6"/><circle class="candidate" cx="250" cy="232" r="7"/>
+    <text class="tip" x="268" y="27">A · selected 1</text>
+    <text class="tip drop" x="268" y="83">B · filtered</text>
+    <text class="tip" x="268" y="127">C · selected 2</text>
+    <text class="tip drop" x="268" y="183">D · filtered</text>
+    <text class="tip" x="268" y="239">E · gain 1</text>
   </g>
 
-  <!-- Result -->
-  <rect class="result-box" x="365" y="905" width="670" height="58" rx="16"/>
-  <text class="result-title" x="395" y="941">sampled.nwk: (A:2,C:2);</text>
-  <text class="mono" x="690" y="941">A: gain 2, total 2 · C: gain 2, total 4</text>
+  <rect class="gain-best-c" x="972" y="516" width="160" height="72" rx="13"/>
+  <rect class="gain" x="1145" y="516" width="160" height="72" rx="13"/>
+  <text class="gain-name" x="994" y="544">C</text><text class="gain-value-c" x="1040" y="571">2</text>
+  <text class="gain-name" x="1167" y="544">E</text><text class="gain-value" x="1213" y="571">1</text>
+  <rect class="result" x="972" y="615" width="333" height="92" rx="14"/>
+  <text class="result-title" x="994" y="650">Selected: A, C</text>
+  <text class="mono" x="994" y="681">total PD = 2 + 2 = 4</text>
 </svg>

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 640" role="img" aria-labelledby="title desc">
+  <title id="title">nwkit sample workflow</title>
+  <desc id="desc">An input tree and optional metadata are filtered into a candidate pool. Maximum-PD selection uses branch-length gain and rank as a tie-breaker, while ranked selection takes the first n ranked candidates. Both methods write a pruned tree and can write an audit table.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #172033; }
+      .title { font-size: 34px; font-weight: 650; }
+      .subtitle { font-size: 20px; fill: #60708a; }
+      .stage { font-size: 17px; font-weight: 700; letter-spacing: 1.5px; fill: #60708a; }
+      .heading { font-size: 25px; font-weight: 650; }
+      .body { font-size: 19px; }
+      .small { font-size: 17px; fill: #60708a; }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 18px; }
+      .card { fill: #ffffff; stroke: #d9e1ec; stroke-width: 2.5; }
+      .soft { fill: #f7f9fc; }
+      .maxpd { fill: #e9f6f5; stroke: #0f766e; stroke-width: 2.5; }
+      .ranked { fill: #fff3e8; stroke: #c2410c; stroke-width: 2.5; }
+      .output { fill: #eef4ff; stroke: #2563a8; stroke-width: 2.5; }
+      .chip-keep { fill: #e9f6f5; stroke: #0f766e; stroke-width: 2; }
+      .chip-drop { fill: #f2f4f8; stroke: #94a3b8; stroke-width: 2; }
+      .keep-text { font-size: 18px; font-weight: 650; fill: #0f766e; }
+      .drop-text { font-size: 18px; font-weight: 650; fill: #60708a; }
+      .rule { stroke: #d9e1ec; stroke-width: 2; }
+      .branch { fill: none; stroke: #52627a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .grid { stroke: #94a3b8; stroke-width: 2; }
+      .arrow { fill: none; stroke: #94a3b8; stroke-width: 3; marker-end: url(#arrowhead); }
+      .number { font-size: 30px; font-weight: 700; fill: #2563a8; }
+    </style>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="640" fill="#ffffff"/>
+  <text class="title" x="55" y="58">From a full tree to a smaller, auditable subset</text>
+  <text class="subtitle" x="55" y="92">Filter once, choose one selection strategy, and keep both the tree and the reasoning behind it.</text>
+
+  <!-- stage labels -->
+  <text class="stage" x="55" y="137">1 · INPUTS</text>
+  <text class="stage" x="366" y="137">2 · FILTER</text>
+  <text class="stage" x="678" y="137">3 · SELECT</text>
+  <text class="stage" x="1143" y="137">4 · WRITE</text>
+
+  <!-- inputs -->
+  <rect class="card" x="55" y="155" width="260" height="405" rx="20"/>
+  <text class="heading" x="82" y="200">Tree</text>
+  <text class="small" x="82" y="229">required · Newick</text>
+  <g transform="translate(80 250)">
+    <path class="branch" d="M0 65H35M35 25V105M35 25H85M85 10V40M85 10H155M85 40H155M35 105H155"/>
+    <circle cx="155" cy="10" r="5" fill="#2563a8"/>
+    <circle cx="155" cy="40" r="5" fill="#2563a8"/>
+    <circle cx="155" cy="105" r="5" fill="#2563a8"/>
+    <text class="mono" x="170" y="17">A</text>
+    <text class="mono" x="170" y="47">B</text>
+    <text class="mono" x="170" y="112">C</text>
+  </g>
+  <line class="rule" x1="82" y1="388" x2="288" y2="388"/>
+  <text class="heading" x="82" y="430">Metadata</text>
+  <text class="small" x="82" y="459">optional · TSV</text>
+  <g transform="translate(82 480)">
+    <rect x="0" y="0" width="118" height="54" rx="5" fill="#f7f9fc" stroke="#94a3b8" stroke-width="2"/>
+    <line class="grid" x1="39" y1="0" x2="39" y2="54"/>
+    <line class="grid" x1="78" y1="0" x2="78" y2="54"/>
+    <line class="grid" x1="0" y1="27" x2="118" y2="27"/>
+  </g>
+  <text class="mono" x="216" y="505">leaf_name</text>
+  <text class="small" x="216" y="531">+ any traits</text>
+
+  <path class="arrow" d="M326 355H350"/>
+
+  <!-- filter -->
+  <rect class="card" x="365" y="155" width="270" height="405" rx="20"/>
+  <text class="heading" x="392" y="200">Candidate pool</text>
+  <text class="small" x="392" y="231">All repeated rules must pass</text>
+  <rect class="soft" x="392" y="260" width="216" height="54" rx="12"/>
+  <text class="mono" x="409" y="294">BUSCO ≥ 80</text>
+  <rect class="soft" x="392" y="327" width="216" height="54" rx="12"/>
+  <text class="mono" x="409" y="361">num_seq ≤ 200k</text>
+  <text class="number" x="392" y="429">5 → 3</text>
+  <text class="body" x="487" y="428">leaves retained</text>
+  <rect class="chip-keep" x="392" y="459" width="40" height="45" rx="20"/>
+  <rect class="chip-drop" x="441" y="459" width="40" height="45" rx="20"/>
+  <rect class="chip-keep" x="490" y="459" width="40" height="45" rx="20"/>
+  <rect class="chip-drop" x="539" y="459" width="40" height="45" rx="20"/>
+  <rect class="chip-keep" x="588" y="459" width="40" height="45" rx="20"/>
+  <text class="keep-text" x="405" y="488">A</text>
+  <text class="drop-text" x="454" y="488">B</text>
+  <text class="keep-text" x="503" y="488">C</text>
+  <text class="drop-text" x="552" y="488">D</text>
+  <text class="keep-text" x="601" y="488">E</text>
+  <text class="small" x="392" y="537">A, C, E continue</text>
+
+  <path class="arrow" d="M646 355H664"/>
+
+  <!-- selection -->
+  <rect class="card" x="677" y="155" width="430" height="405" rx="20"/>
+  <rect class="maxpd" x="704" y="184" width="376" height="161" rx="16"/>
+  <text class="heading" x="729" y="226">max-pd</text>
+  <text class="body" x="729" y="258">Choose the largest marginal PD gain</text>
+  <text class="small" x="729" y="288">Rank breaks equal-gain ties only</text>
+  <text class="mono" x="729" y="321">example: A → C</text>
+  <rect class="ranked" x="704" y="370" width="376" height="161" rx="16"/>
+  <text class="heading" x="729" y="412">ranked</text>
+  <text class="body" x="729" y="444">Choose the first n ranked leaves</text>
+  <text class="small" x="729" y="474">Rank is the selection rule</text>
+  <text class="mono" x="729" y="507">example: A → E</text>
+
+  <path class="arrow" d="M1118 355H1132"/>
+
+  <!-- outputs -->
+  <rect class="output" x="1143" y="155" width="202" height="405" rx="20"/>
+  <text class="heading" x="1168" y="200">Outputs</text>
+  <text class="small" x="1168" y="231">tree + optional report</text>
+  <g transform="translate(1168 267)">
+    <path class="branch" d="M0 50H38M38 20V80M38 20H110M38 80H110"/>
+    <circle cx="110" cy="20" r="6" fill="#0f766e"/>
+    <circle cx="110" cy="80" r="6" fill="#c2410c"/>
+    <text class="mono" x="125" y="27">A</text>
+    <text class="mono" x="125" y="87">C</text>
+  </g>
+  <text class="body" x="1168" y="388">Pruned tree</text>
+  <text class="mono" x="1168" y="417">sampled.nwk</text>
+  <line class="rule" x1="1168" y1="446" x2="1320" y2="446"/>
+  <text class="small" x="1168" y="483">Audit table · optional</text>
+  <text class="mono" x="1168" y="512">sampled.tsv</text>
+  <text class="small" x="1168" y="540">order · gain · traits</text>
+</svg>
