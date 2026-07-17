@@ -15,6 +15,10 @@ These rules are shared by `transfer`, `compose`, and `diff`. Root transfer uses 
 
 `--taxon-mode intersection` forms correspondence keys from the tips shared by both trees. NWKIT calls the result a `projected_match` when it is unique in both trees. “Projected” is deliberate: uniqueness after unshared taxa are ignored does not prove that the original branches are identical.
 
+![Two pairs of rectangular phylogenetic trees showing a unique projected match and an ambiguous projection in which two target branches collapse onto the same shared-tip key.](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/projected-match-phylogenetic-trees.svg)
+
+*Figure 1. Unique and nonunique shared-tip projections. (A) Target branch `eT` and source branch `eS` have different original descendant-tip sets but each uniquely projects to `{A,B}`, producing a `projected_match`. (B) The target branches immediately ancestral and descendant to the divergence of target-only tip `X` both project to `{A,B}`. Because the target correspondence is not unique, NWKIT reports `target_projection_not_unique` and selects neither branch.*
+
 ## Examples
 
 ### Command
@@ -76,7 +80,7 @@ After X is ignored, both branch 1 and branch 2 project to {A,B}.
 Source: ((A,B),(C,D));
 ```
 
-NWKIT does not choose the branch before X joins or the branch after X joins. The target projection is nonunique, so both candidate correspondences are withheld and the report reason is `target_projection_not_unique`. The analogous source-side condition is `source_projection_not_unique`.
+NWKIT does not choose either the edge immediately ancestral to the divergence of X or the descendant edge leading to `{A,B}`. The target projection is nonunique, so both candidate correspondences are withheld and the report reason is `target_projection_not_unique`. The analogous source-side condition is `source_projection_not_unique`.
 
 ## Ambiguity and usability checks
 
