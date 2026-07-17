@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 960" role="img" aria-labelledby="title desc">
+  <title id="title">Clade frequencies and consensus from a collection of phylogenetic trees</title>
+  <desc id="desc">Two of three rooted trees contain clades AB and CD, while one contains AC and BD. The four clade frequencies are reported, and the default consensus retains AB and CD at 66.7 percent support because they exceed the 0.5 frequency threshold.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #172033; }
+      .heading { font-size: 31px; font-weight: 500; }
+      .subheading { font-size: 23px; font-weight: 500; }
+      .note { font-size: 18px; fill: #657187; }
+      .tip { font-size: 20px; }
+      .tree-id { font-size: 18px; font-weight: 500; }
+      .tree-key { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 17px; fill: #657187; }
+      .branch { fill: none; stroke: #657187; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+      .frequent-branch { fill: none; stroke: #0072b2; stroke-width: 8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+      .minor-branch { fill: none; stroke: #d55e00; stroke-width: 8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+      .guide { fill: none; stroke: #94a3b8; stroke-width: 2.5; marker-end: url(#arrow); }
+      .rule { stroke: #d8dee8; stroke-width: 2; }
+      .table-head { font-size: 17px; font-weight: 500; fill: #657187; }
+      .table-cell { font-size: 19px; }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 18px; }
+      .bar-bg { fill: #e8edf4; }
+      .bar-frequent { fill: #0072b2; }
+      .bar-minor { fill: #d55e00; }
+      .threshold { stroke: #172033; stroke-width: 2; stroke-dasharray: 6 5; }
+      .support { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 19px; font-weight: 500; fill: #0072b2; }
+      .selected-box { fill: #eaf5fb; stroke: #0072b2; stroke-width: 2; }
+      .excluded-box { fill: #fbf2e9; stroke: #d55e00; stroke-width: 2; }
+      .status { font-size: 17px; font-weight: 500; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="960" fill="#ffffff"/>
+  <text class="heading" x="55" y="60">Repeated clades become frequencies and consensus support</text>
+  <text class="note" x="55" y="92">Each internal branch contributes one rooted descendant clade; no single input tree is treated as the answer.</text>
+
+  <!-- Three input trees -->
+  <text class="subheading" x="65" y="150">Input tree collection</text>
+
+  <g transform="translate(55 175)">
+    <text class="tree-id" x="10" y="24">Tree 1</text><text class="tree-key" x="10" y="50">AB|CD</text>
+    <path class="branch" d="M20 155H70M70 100V210M70 100H155M155 65V135M155 65H315M155 135H315M70 210H155M155 175V245M155 175H315M155 245H315"/>
+    <path class="frequent-branch" d="M70 100H155M70 210H155"/>
+    <text class="tip" x="330" y="72">A</text><text class="tip" x="330" y="142">B</text><text class="tip" x="330" y="182">C</text><text class="tip" x="330" y="252">D</text>
+  </g>
+
+  <g transform="translate(505 175)">
+    <text class="tree-id" x="10" y="24">Tree 2</text><text class="tree-key" x="10" y="50">AB|CD</text>
+    <path class="branch" d="M20 155H70M70 100V210M70 100H155M155 65V135M155 65H315M155 135H315M70 210H155M155 175V245M155 175H315M155 245H315"/>
+    <path class="frequent-branch" d="M70 100H155M70 210H155"/>
+    <text class="tip" x="330" y="72">A</text><text class="tip" x="330" y="142">B</text><text class="tip" x="330" y="182">C</text><text class="tip" x="330" y="252">D</text>
+  </g>
+
+  <g transform="translate(955 175)">
+    <text class="tree-id" x="10" y="24">Tree 3</text><text class="tree-key" x="10" y="50">AC|BD</text>
+    <path class="branch" d="M20 155H70M70 100V210M70 100H155M155 65V135M155 65H315M155 135H315M70 210H155M155 175V245M155 175H315M155 245H315"/>
+    <path class="minor-branch" d="M70 100H155M70 210H155"/>
+    <text class="tip" x="330" y="72">A</text><text class="tip" x="330" y="142">C</text><text class="tip" x="330" y="182">B</text><text class="tip" x="330" y="252">D</text>
+  </g>
+
+  <path class="guide" d="M700 455V515"/>
+  <text class="note" x="728" y="492">count identical rooted clades</text>
+  <line class="rule" x1="55" y1="525" x2="1345" y2="525"/>
+
+  <!-- Frequency table -->
+  <text class="subheading" x="65" y="575">cladefreq.tsv</text>
+  <text class="table-head" x="80" y="620">clade</text><text class="table-head" x="190" y="620">count</text><text class="table-head" x="285" y="620">frequency</text>
+  <line class="rule" x1="75" y1="638" x2="675" y2="638"/>
+
+  <text class="mono" x="80" y="676">{A,B}</text><text class="table-cell" x="205" y="676">2 / 3</text><text class="table-cell" x="300" y="676">66.7%</text>
+  <rect class="bar-bg" x="400" y="658" width="240" height="22" rx="7"/><rect class="bar-frequent" x="400" y="658" width="160" height="22" rx="7"/>
+  <text class="mono" x="80" y="726">{C,D}</text><text class="table-cell" x="205" y="726">2 / 3</text><text class="table-cell" x="300" y="726">66.7%</text>
+  <rect class="bar-bg" x="400" y="708" width="240" height="22" rx="7"/><rect class="bar-frequent" x="400" y="708" width="160" height="22" rx="7"/>
+  <text class="mono" x="80" y="776">{A,C}</text><text class="table-cell" x="205" y="776">1 / 3</text><text class="table-cell" x="300" y="776">33.3%</text>
+  <rect class="bar-bg" x="400" y="758" width="240" height="22" rx="7"/><rect class="bar-minor" x="400" y="758" width="80" height="22" rx="7"/>
+  <text class="mono" x="80" y="826">{B,D}</text><text class="table-cell" x="205" y="826">1 / 3</text><text class="table-cell" x="300" y="826">33.3%</text>
+  <rect class="bar-bg" x="400" y="808" width="240" height="22" rx="7"/><rect class="bar-minor" x="400" y="808" width="80" height="22" rx="7"/>
+  <line class="threshold" x1="520" y1="646" x2="520" y2="840"/>
+  <text class="note" x="486" y="866">0.5 threshold</text>
+
+  <path class="guide" d="M685 735H790"/>
+
+  <!-- Consensus output -->
+  <text class="subheading" x="820" y="575">Default greedy consensus</text>
+  <text class="note" x="820" y="607">--min_freq 0.5</text>
+  <path class="branch" d="M835 735H900M900 675V795M900 675H1015M1015 635V715M1015 635H1235M1015 715H1235M900 795H1015M1015 755V835M1015 755H1235M1015 835H1235"/>
+  <path class="frequent-branch" d="M900 675H1015M900 795H1015"/>
+  <text class="support" x="925" y="665">66.7</text><text class="support" x="925" y="785">66.7</text>
+  <text class="tip" x="1250" y="642">A</text><text class="tip" x="1250" y="722">B</text><text class="tip" x="1250" y="762">C</text><text class="tip" x="1250" y="842">D</text>
+  <rect class="selected-box" x="835" y="885" width="225" height="44" rx="12"/><text class="status" x="858" y="913">AB and CD retained</text>
+  <rect class="excluded-box" x="1080" y="885" width="250" height="44" rx="12"/><text class="status" x="1100" y="913">AC and BD excluded</text>
+</svg>

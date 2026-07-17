@@ -2,6 +2,10 @@
 
 `nwkit consensus` builds a consensus tree from a collection of rooted trees or transfers consensus support values onto a reference tree.
 
+![Three rooted phylogenetic trees are summarized into clade frequencies, which also determine the support values and retained clades of a consensus tree.](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/tree-collection-consensus-cladefreq.svg)
+
+*Figure 1. Building a supported consensus from repeated clades. Clades `{A,B}` and `{C,D}` occur in two of three input trees and exceed the default `--min_freq 0.5`; the conflicting `{A,C}` and `{B,D}` clades occur once and are excluded. The retained clade frequencies become branch support values in the consensus tree.*
+
 ## Basic example
 
 ### Command

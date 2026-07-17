@@ -4,6 +4,10 @@
 
 The output is a tab-separated table with the clade leaf set, clade size, weighted count, and frequency.
 
+![Three rooted phylogenetic trees are summarized into clade frequencies, which also determine the support values and retained clades of a consensus tree.](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/tree-collection-consensus-cladefreq.svg)
+
+*Figure 1. From a tree collection to clade frequencies and consensus support. Clades `{A,B}` and `{C,D}` occur in two of three trees, whereas `{A,C}` and `{B,D}` occur once. `nwkit cladefreq` reports all four frequencies; the default `nwkit consensus` analysis retains the compatible clades above `--min_freq 0.5` and writes their 66.7% frequencies as support.*
+
 ## Basic example
 
 ### Command

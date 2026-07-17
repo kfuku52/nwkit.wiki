@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 990" role="img" aria-labelledby="title desc">
+  <title id="title">Metadata filtering and greedy maximum phylogenetic diversity sampling</title>
+  <desc id="desc">Metadata filters retain tips A, C, and E while excluding B and D. A and C both have initial phylogenetic diversity gain 2 and A wins the rank tie-breaker. After A is selected, C adds 2 uncovered branch-length units while E adds 1, so the selected subtree contains A and C.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #172033; }
+      .heading { font-size: 31px; font-weight: 500; }
+      .subheading { font-size: 23px; font-weight: 500; }
+      .note { font-size: 18px; fill: #657187; }
+      .table-head { font-size: 16px; font-weight: 500; fill: #657187; }
+      .table-cell { font-size: 18px; }
+      .tip { font-size: 19px; }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 17px; }
+      .branch { fill: none; stroke: #657187; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+      .covered { fill: none; stroke: #0072b2; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+      .newly-covered { fill: none; stroke: #d55e00; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+      .eligible { fill: #ffffff; stroke: #0072b2; stroke-width: 3; }
+      .filtered { fill: #ffffff; stroke: #94a3b8; stroke-width: 2.5; }
+      .selected-a { fill: #0072b2; stroke: #ffffff; stroke-width: 2; }
+      .selected-c { fill: #d55e00; stroke: #ffffff; stroke-width: 2; }
+      .rule { stroke: #d8dee8; stroke-width: 2; }
+      .guide { fill: none; stroke: #94a3b8; stroke-width: 2.5; marker-end: url(#arrow); }
+      .keep { font-size: 17px; font-weight: 500; fill: #0072b2; }
+      .drop { font-size: 17px; font-weight: 500; fill: #657187; }
+      .gain-box { fill: #f7f9fc; stroke: #d8dee8; stroke-width: 2; }
+      .gain-title { font-size: 17px; font-weight: 500; }
+      .gain { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 17px; }
+      .result-box { fill: #eaf5fb; stroke: #0072b2; stroke-width: 2.5; }
+      .result-title { font-size: 20px; font-weight: 500; fill: #0072b2; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="990" fill="#ffffff"/>
+  <text class="heading" x="55" y="60">Filter candidates first; then maximize newly covered branch length</text>
+  <text class="note" x="55" y="92">The example follows the Wiki command exactly: two quality filters, deterministic rank tie-breaking, and n=2.</text>
+
+  <!-- Metadata filter -->
+  <text class="subheading" x="65" y="150">1 · Candidate filtering</text>
+  <text class="note" x="65" y="181">BUSCO ≥ 80 and num_seq ≤ 200,000</text>
+  <text class="table-head" x="75" y="225">tip</text><text class="table-head" x="145" y="225">BUSCO</text><text class="table-head" x="245" y="225">num_seq</text><text class="table-head" x="365" y="225">result</text>
+  <line class="rule" x1="70" y1="244" x2="535" y2="244"/>
+  <text class="mono" x="82" y="282">A</text><text class="table-cell" x="150" y="282">92.1</text><text class="table-cell" x="250" y="282">50,000</text><text class="keep" x="365" y="282">eligible</text>
+  <text class="mono" x="82" y="328">B</text><text class="table-cell" x="150" y="328">78.5</text><text class="table-cell" x="250" y="328">12,000</text><text class="drop" x="365" y="328">filtered: BUSCO</text>
+  <text class="mono" x="82" y="374">C</text><text class="table-cell" x="150" y="374">95.0</text><text class="table-cell" x="250" y="374">180,000</text><text class="keep" x="365" y="374">eligible</text>
+  <text class="mono" x="82" y="420">D</text><text class="table-cell" x="150" y="420">91.2</text><text class="table-cell" x="250" y="420">450,000</text><text class="drop" x="365" y="420">filtered: num_seq</text>
+  <text class="mono" x="82" y="466">E</text><text class="table-cell" x="150" y="466">88.0</text><text class="table-cell" x="250" y="466">90,000</text><text class="keep" x="365" y="466">eligible</text>
+
+  <path class="guide" d="M565 330H625"/>
+
+  <!-- Ranked candidates -->
+  <text class="subheading" x="655" y="150">2 · Rank retained candidates</text>
+  <text class="note" x="655" y="181">num_seq ascending, then BUSCO descending</text>
+  <rect class="gain-box" x="655" y="215" width="205" height="90" rx="14"/>
+  <text class="gain-title" x="680" y="248">rank 1 · A</text><text class="gain" x="680" y="279">initial gain = 2</text>
+  <rect class="gain-box" x="885" y="215" width="205" height="90" rx="14"/>
+  <text class="gain-title" x="910" y="248">rank 2 · E</text><text class="gain" x="910" y="279">initial gain = 1</text>
+  <rect class="gain-box" x="1115" y="215" width="205" height="90" rx="14"/>
+  <text class="gain-title" x="1140" y="248">rank 3 · C</text><text class="gain" x="1140" y="279">initial gain = 2</text>
+  <text class="note" x="655" y="350">A and C tie for maximum gain; A is earlier in the declared rank order.</text>
+  <rect class="result-box" x="655" y="380" width="300" height="62" rx="15"/>
+  <text class="result-title" x="680" y="418">Step 1 selects A · gain 2</text>
+
+  <line class="rule" x1="55" y1="510" x2="1345" y2="510"/>
+
+  <!-- Step 1 tree -->
+  <text class="subheading" x="65" y="555">After step 1</text>
+  <text class="note" x="65" y="585">Blue branches are already covered by A.</text>
+  <g transform="translate(55 610)">
+    <path class="branch" d="M20 150H70M70 50V250M70 50H175M175 20V80M175 20H455M175 80H455M70 170H175M175 140V200M175 140H455M175 200H455M70 250H455"/>
+    <path class="covered" d="M70 50H175M175 50V20M175 20H455"/>
+    <circle class="selected-a" cx="455" cy="20" r="7"/><circle class="filtered" cx="455" cy="80" r="6"/>
+    <circle class="eligible" cx="455" cy="140" r="7"/><circle class="filtered" cx="455" cy="200" r="6"/><circle class="eligible" cx="455" cy="250" r="7"/>
+    <text class="tip" x="475" y="27">A · selected</text><text class="tip" x="475" y="87">B · filtered</text>
+    <text class="tip" x="475" y="147">C · candidate</text><text class="tip" x="475" y="207">D · filtered</text><text class="tip" x="475" y="257">E · candidate</text>
+    <text class="mono" x="112" y="40">1</text><text class="mono" x="310" y="13">1</text>
+  </g>
+
+  <path class="guide" d="M650 745H735"/>
+
+  <!-- Step 2 tree -->
+  <text class="subheading" x="760" y="555">Step 2 selects C</text>
+  <text class="note" x="760" y="585">C adds 2 uncovered units; E would add only 1.</text>
+  <g transform="translate(750 610)">
+    <path class="branch" d="M20 150H70M70 50V250M70 50H175M175 20V80M175 20H455M175 80H455M70 170H175M175 140V200M175 140H455M175 200H455M70 250H455"/>
+    <path class="covered" d="M70 50H175M175 50V20M175 20H455"/>
+    <path class="newly-covered" d="M70 170H175M175 170V140M175 140H455"/>
+    <circle class="selected-a" cx="455" cy="20" r="7"/><circle class="filtered" cx="455" cy="80" r="6"/>
+    <circle class="selected-c" cx="455" cy="140" r="7"/><circle class="filtered" cx="455" cy="200" r="6"/><circle class="eligible" cx="455" cy="250" r="7"/>
+    <text class="tip" x="475" y="27">A · selected 1</text><text class="tip" x="475" y="87">B · filtered</text>
+    <text class="tip" x="475" y="147">C · selected 2</text><text class="tip" x="475" y="207">D · filtered</text><text class="tip" x="475" y="257">E · gain 1</text>
+    <text class="mono" x="112" y="160">1</text><text class="mono" x="310" y="133">1</text>
+  </g>
+
+  <!-- Result -->
+  <rect class="result-box" x="365" y="905" width="670" height="58" rx="16"/>
+  <text class="result-title" x="395" y="941">sampled.nwk: (A:2,C:2);</text>
+  <text class="mono" x="690" y="941">A: gain 2, total 2 · C: gain 2, total 4</text>
+</svg>

@@ -4,6 +4,10 @@
 
 The default method is `max-pd`, a greedy phylogenetic-diversity selector. At each step, it chooses the leaf that adds the largest amount of previously uncovered branch length. If multiple leaves have the same gain, `--rank` order is used as a deterministic tie-breaker.
 
+![Metadata filters retain tips A, C, and E; greedy maximum-phylogenetic-diversity sampling then selects A and C by their newly covered branch lengths.](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/sample-greedy-max-pd.svg)
+
+*Figure 1. Metadata filtering followed by greedy maximum-PD sampling. In the worked example below, the filters exclude B for BUSCO completeness and D for sequence count, leaving A, C, and E. A and C each have an initial PD gain of 2, so the declared rank order breaks the tie in favor of A. Once A is selected, C adds 2 uncovered branch-length units whereas E adds 1; the final subset is therefore A and C with total PD 4.*
+
 ## Input metadata table
 
 The metadata table is optional. When provided with `--trait`, it must contain a `leaf_name` column matching the input tree leaves. Other columns can be used by `--filter` and `--rank`.
