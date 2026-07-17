@@ -1,0 +1,67 @@
+## Overview
+
+`nwkit diff` compares two trees and writes a machine-readable TSV rather than reducing the result to one distance. It reports leaf-set overlap, the projected root split, clade or edge correspondence, node names, support, branch lengths, and selected NHX properties.
+
+## Basic comparison
+
+```
+nwkit diff \
+  --infile target.nwk \
+  --infile2 source.nwk \
+  --comparison rooted \
+  --target intnode \
+  --outfile differences.tsv
+```
+
+`--comparison rooted` compares rooted descendant clades. `--comparison unrooted` compares canonical edge splits and is appropriate when root placement itself should not determine edge correspondence.
+
+`--target all|root|leaf|intnode` controls which node class appears in detailed rows. Summary rows for the leaf set and root split are always included.
+
+## Different taxon sets
+
+The default `--taxon-mode exact` requires identical unique tip labels. With `--taxon-mode intersection`, correspondence is evaluated on shared tips and unique results are labelled `projected_match`. A projected row is deliberately marked `transferable=false`: it documents shared-tip equivalence without asserting original-edge identity.
+
+```
+nwkit diff \
+  --infile target.nwk \
+  --infile2 source.nwk \
+  --taxon-mode intersection \
+  --comparison unrooted \
+  --outfile shared-tip-diff.tsv
+```
+
+Ambiguous projections are reported rather than resolved by position. See [Tree matching and projected matches](https://github.com/kfuku52/nwkit/wiki/Tree-matching-and-projected-matches).
+
+## Comparing NHX properties
+
+Repeat `--property` to include arbitrary properties as JSON objects in `target_properties` and `source_properties`:
+
+```
+nwkit diff \
+  --infile annotated_a.nwk \
+  --infile2 annotated_b.nwk \
+  --property state \
+  --property posterior \
+  --outfile annotation-diff.tsv
+```
+
+## Report fields
+
+The TSV contains two record types:
+
+- `summary` rows describe the leaf set and root split;
+- `node` rows describe exact, projected, target-only, source-only, ambiguous, or unmatched clades or splits.
+
+Detailed rows retain node identifiers, source and target taxon sets, the shared clade or split, names, support and its delta, lengths and their delta, requested properties, status, and reason. Numeric deltas are `target - source`.
+
+## Use as a workflow gate
+
+`--fail-on-difference yes` writes the TSV and then exits nonzero if it contains a different, unresolved, target-only, source-only, ambiguous, or unmatched result. This is useful before composition or in continuous integration:
+
+```
+nwkit diff \
+  --infile expected.nwk \
+  --infile2 observed.nwk \
+  --fail-on-difference yes \
+  --outfile verification.tsv
+```

@@ -1,0 +1,44 @@
+## Overview
+
+Every NWKIT subcommand accepts `--audit PATH`. When supplied, the command appends one JSON object to a JSON Lines file after execution. Reusing the same path across a pipeline creates an ordered, machine-readable execution history without changing the primary tree or table stream.
+
+```
+nwkit sanitize --audit pipeline.audit.jsonl < raw.nwk |
+nwkit rename --name-tsv names.tsv --audit pipeline.audit.jsonl |
+nwkit rescale --factor 0.001 --audit pipeline.audit.jsonl \
+  --outfile final.nwk
+```
+
+`--audit` requires a file path; `--audit -` is rejected because standard output is reserved for the command's primary result. Missing parent directories are created, and existing audit files are appended rather than overwritten.
+
+## Record contents
+
+The current schema is `nwkit-audit-v1`. Each record contains:
+
+- UTC start time, duration, NWKIT version, command, argument vector, and parsed arguments;
+- execution `status` and structured error information;
+- random-seed arguments;
+- external-resource settings such as download directory, taxonomy source, rank, and species parser;
+- input file paths, byte counts, and SHA-256 hashes;
+- a primary-input summary including Newick format interpretation, ambiguity, tree count, first-tree tip count, and structural rootedness when available;
+- standard-input byte count and SHA-256 hash when the primary input is piped;
+- output file or directory paths, sizes, file counts where applicable, and SHA-256 hashes;
+- standard-output byte count and SHA-256 hash;
+- warnings and up to 500 standard-error message lines.
+
+An audit record is also attempted when the command fails. This makes a failed validation, strict transfer, or external-resource lookup visible in the same history as successful steps.
+
+## Audits and operation-specific reports
+
+The JSONL audit records execution provenance. Operation-specific TSV reports record biological or structural decisions. For example:
+
+- `transfer --report` and `compose --report` describe exact, projected, ambiguous, transferred, and rejected values;
+- `diff --outfile` describes tree differences;
+- `annotate --report` describes table joins and aggregations;
+- `validate --outfile` describes input conditions and issues.
+
+For a reconstructable workflow, retain both layers with the output: the audit answers “what command ran on which bytes?”, while the report answers “why was this clade or value accepted, skipped, or rejected?”
+
+## Sharing considerations
+
+Audit records include command arguments and resolved local paths. Review them before public deposition if paths, labels, or arguments contain sensitive information. Input files are represented by summaries and hashes rather than copied, but inline input supplied directly as an argument remains visible in `argv` and `arguments`.

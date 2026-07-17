@@ -44,11 +44,22 @@ nwkit root --method outgroup --outgroup a,b --infile input.nwk --outfile output.
 
 ## 3. Transferring the root position from one tree to another
 
-`--infile` and `--infile2` do not have to be identical in tree topology, but the [bipartition](https://en.wikipedia.org/wiki/Split_(phylogenetics)) of the branch where the root is placed should be the same. The root position is transferred from `--infile2` to `--infile`, and therefore, the branch lengths are inherited from `--infile` rather than `--infile2`. The length of the branch where the new root node is placed is split into two at the midpoint.
+`--infile` and `--infile2` do not have to be identical in topology, but the [bipartition](https://en.wikipedia.org/wiki/Split_(phylogenetics)) at the source root must occur in the target tree. The root position is transferred from `--infile2` to `--infile`; branch lengths therefore come from `--infile`, and the target branch is divided at its midpoint.
+
+The default `--taxon-mode exact` requires identical tip sets. With `--taxon-mode intersection`, the source root split is projected onto shared tips. Transfer proceeds only if that projection defines a usable source split and exactly one target edge has the same projected split. If zero or multiple target edges qualify, the command stops instead of choosing an edge. Target-only tips are retained.
+
+See [Tree matching and projected matches](https://github.com/kfuku52/nwkit/wiki/Tree-matching-and-projected-matches) for diagrams and the ambiguity rules.
 
 ### Command
 ```
 nwkit root --method transfer --infile input1.nwk --infile2 input2.nwk --outfile output.nwk
+```
+
+For partial taxon overlap:
+
+```
+nwkit root --method transfer --taxon-mode intersection \
+  --infile target.nwk --infile2 rooted_source.nwk --outfile rooted_target.nwk
 ```
 
 ### input1.nwk

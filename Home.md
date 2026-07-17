@@ -2,13 +2,21 @@
 
 - [Installation and dependencies](https://github.com/kfuku52/nwkit/wiki/Installation-and-dependencies)
 
+## Concepts and workflows
+
+- [Tree matching and projected matches](https://github.com/kfuku52/nwkit/wiki/Tree-matching-and-projected-matches): Exact and shared-tip correspondence, ambiguity handling, and transfer safety
+- [Provenance audit records](https://github.com/kfuku52/nwkit/wiki/Provenance-audit-records): Appending machine-readable arguments, hashes, warnings, and execution status to JSON Lines
+
 ## Subcommands
 
+- [`annotate`](https://github.com/kfuku52/nwkit/wiki/nwkit-annotate): Joining tabular tip data to a tree and aggregating values onto internal nodes
 - [`asr`](https://github.com/kfuku52/nwkit/wiki/nwkit-asr): Inferring categorical ancestral states and imputing missing tip states under an Mk model
+- [`compose`](https://github.com/kfuku52/nwkit/wiki/nwkit-compose): Building one tree from topology, root, labels, support, lengths, and properties supplied by related trees
 - [`constrain`](https://github.com/kfuku52/nwkit/wiki/nwkit-constrain): Generating a species-tree-like Newick file for topological constraint
 - [`collapse`](https://github.com/kfuku52/nwkit/wiki/nwkit-collapse): Collapsing internal branches by support and/or branch length
 - [`cladefreq`](https://github.com/kfuku52/nwkit/wiki/nwkit-cladefreq): Summarizing clade frequencies across a tree collection
 - [`consensus`](https://github.com/kfuku52/nwkit/wiki/nwkit-consensus): Generating a consensus tree or transferring consensus support to a reference tree
+- [`diff`](https://github.com/kfuku52/nwkit/wiki/nwkit-diff): Reporting leaf-set, rooting, clade or split, value, and property differences between trees
 - [`dist`](https://github.com/kfuku52/nwkit/wiki/nwkit-dist): Calculating topological distance between two trees
 - [`draw`](https://github.com/kfuku52/nwkit/wiki/nwkit-draw): Drawing a phylogenetic tree with optional speciation/duplication node markers
 - [`drop`](https://github.com/kfuku52/nwkit/wiki/nwkit-drop): Removing node and branch information

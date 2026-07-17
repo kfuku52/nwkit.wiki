@@ -28,6 +28,8 @@ nwkit intersection --infile input1.nwk --infile2 input2.nwk --outfile output.nwk
 
 ## 2. Taking the intersection between a tree and an alignment
 
+NWKIT 0.29.0 and later use a built-in FASTA reader; Biopython is not required. `--seqformat` currently accepts only `fasta`. Retained FASTA records keep their input order, headers, wrapping, and sequence text. Empty headers, duplicated sequence identifiers, content before the first header, and zero overlap are rejected.
+
 ### Command
 ```
 nwkit intersection --infile input.nwk --outfile output.nwk --seqin input.fasta --seqout output.fasta
@@ -69,6 +71,10 @@ ATGGATTAA
 ATGAGGTAA
 ```
 
+If both tree and sequence output would otherwise go to standard output, set either `--outfile` or `--seqout` to a file path.
 
+## Label matching
+
+`--match complete` is the default and requires identical identifiers. `--match prefix` accepts a prefix relation in either direction, and `--match backward` does the same from the end of each identifier. Partial matching can be useful for suffix-bearing labels, but it is less strict than complete matching and should be checked for unintended correspondences.
 
 

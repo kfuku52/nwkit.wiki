@@ -1,61 +1,107 @@
 ## Overview
 
-`nwkit transfer` transfers information (node names, support values, or branch lengths) from one tree (`--infile2`) to another (`--infile`). The two trees must have the same set of leaf names, but their topologies may differ. Nodes are matched by comparing the sets of descendant leaf names.
+`nwkit transfer` maps information from a source tree (`--infile2`) onto a target tree (`--infile`). The target topology is retained. Nodes are matched by their biological content rather than traversal position.
 
-- `--name yes` transfers node names
-- `--support yes` transfers support values
-- `--length yes` transfers branch lengths
-- `--target` specifies which nodes to update: `all`, `root`, `leaf`, or `intnode`
-- `--fill` specifies a fill value for nodes that have no corresponding match in `--infile2`
+Transferable fields are:
 
-## Examples
+- `--name yes`: node names
+- `--support yes`: support values
+- `--length yes`: branch lengths
+- `--property KEY`: an arbitrary NHX property, without renaming it
+- `--property-map SOURCE=TARGET`: an arbitrary NHX property, renamed on output
 
-### Transfer node names
+`--target all|root|leaf|intnode` selects the target node class. Multiple `--property` and `--property-map` options may be supplied. `--fill` assigns a fallback value when a correspondence or requested source value is absent.
 
-#### Command
+## Exact matches
+
+The default `--taxon-mode exact` requires the source and target to have identical, unique tip labels. `--match-basis clade` matches rooted descendant-tip sets. `--match-basis split` instead matches canonical, root-independent edge splits and is useful when the trees have different roots.
+
+### Transfer internal node names
+
 ```
-nwkit transfer --infile input1.nwk --infile2 input2.nwk --name yes --target intnode --outfile output.nwk
+nwkit transfer \
+  --infile target.nwk \
+  --infile2 names.nwk \
+  --name yes \
+  --target intnode \
+  --report name-transfer.tsv \
+  --outfile output.nwk
 ```
 
-#### input1.nwk
-```
-((A:1,B:2):3,(C:4,D:5):6);
-```
+For example, names from:
 
-#### input2.nwk
 ```
 ((A:0.1,B:0.2)clade_AB:0.3,(C:0.4,D:0.5)clade_CD:0.6)root;
 ```
 
-#### output.nwk
+can be transferred to:
+
 ```
-((A:1,B:2)clade_AB:3,(C:4,D:5)clade_CD:6)root:0;
+((A:1,B:2):3,(C:4,D:5):6);
 ```
 
-Internal node names (`clade_AB`, `clade_CD`, `root`) are transferred from `input2.nwk` to `input1.nwk`. Leaf names and branch lengths from `input1.nwk` are preserved.
+while retaining the target topology and branch lengths.
 
-### Transfer branch lengths with --fill
+### Transfer arbitrary properties
 
-When the two trees have different topologies, some nodes in `--infile` may not have a corresponding node in `--infile2`. The `--fill` option specifies a value to use for those unmatched nodes.
-
-#### Command
 ```
-nwkit transfer --infile input1.nwk --infile2 input2.nwk --length yes --fill 0.0 --outfile output.nwk
-```
-
-#### input1.nwk
-```
-(((A:1,B:1)n1:1,C:1)n2:1,(D:1,E:1)n3:1)root;
+nwkit transfer \
+  --infile target.nwk \
+  --infile2 annotated_source.nwk \
+  --property event \
+  --property-map posterior=node_posterior \
+  --outfile annotated_target.nwk
 ```
 
-#### input2.nwk
+## Different tip sets and projected matches
+
+`--taxon-mode intersection` compares the trees after restricting correspondence keys to their shared tips. A correspondence that is unique only in these induced trees is reported as `projected_match`, not `exact_match`.
+
 ```
-(((A:2,C:3)x:4,B:5)y:6,(D:7,E:8)z:9)root;
+nwkit transfer \
+  --infile target.nwk \
+  --infile2 source.nwk \
+  --taxon-mode intersection \
+  --name yes \
+  --report transfer.tsv \
+  --outfile output.nwk
 ```
 
-#### output.nwk
+Projected matching never guesses between multiple candidate branches. If removing an unshared tip makes two branches produce the same key, the match is `ambiguous` and neither branch is selected. See [Tree matching and projected matches](https://github.com/kfuku52/nwkit/wiki/Tree-matching-and-projected-matches) for diagrams, exact rules, and report fields.
+
+## Safety policy
+
+Under the default `--policy compatible-only`:
+
+- node names and arbitrary NHX properties may pass through a unique projected match;
+- support and branch lengths do not pass through a projected match unless `--allow-projected-values yes` is supplied;
+- ambiguous and unmatched requests are skipped and recorded in `--report`.
+
+Support and length are restricted because a shared-tip projection does not establish that the original branches are identical. Opt in only when shared-tip equivalence is sufficient for the intended analysis:
+
 ```
-(((A:2,B:5)n1:0,C:3)n2:7.5,(D:7,E:8)n3:7.5)root:0;
+nwkit transfer \
+  --infile target.nwk \
+  --infile2 support_source.nwk \
+  --taxon-mode intersection \
+  --support yes \
+  --allow-projected-values yes \
+  --report support-transfer.tsv \
+  --outfile output.nwk
 ```
 
-Branch lengths from `input2.nwk` are transferred where possible. The clade `(A,B)` in `input1.nwk` has no matching clade in `input2.nwk` (which groups `(A,C)` instead), so its branch length is filled with `0.0`.
+`--policy strict` requires every requested value to have an exact match and a source value. It rejects projected, ambiguous, unmatched, and missing-value requests.
+
+## Transfer report
+
+`--report PATH` writes one TSV row per target-node/property request. Important columns include:
+
+- `target_taxa`, `source_taxa`, and `shared_descendant_taxa`
+- `shared_split` and `match_basis`
+- `match_status`: `exact_match`, `projected_match`, `ambiguous`, or `unmatched`
+- `projection_only` and `projected_value_allowed`
+- `source_value`, `previous_target_value`, and `output_value`
+- `status` and `reason`
+- shared, target-only, and source-only taxon counts
+
+Keep this report with the output tree when the transfer is part of an analysis record.
