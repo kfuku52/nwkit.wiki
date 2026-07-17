@@ -12,11 +12,9 @@ Transferable fields are:
 
 `--target all|root|leaf|intnode` selects the target node class. Multiple `--property` and `--property-map` options may be supplied. `--fill` assigns a fallback value when a correspondence or requested source value is absent.
 
-## Exact matches
+## Examples
 
-The default `--taxon-mode exact` requires the source and target to have identical, unique tip labels. `--match-basis clade` matches rooted descendant-tip sets. `--match-basis split` instead matches canonical, root-independent edge splits and is useful when the trees have different roots.
-
-### Transfer internal node names
+### Command
 
 ```
 nwkit transfer \
@@ -28,19 +26,33 @@ nwkit transfer \
   --outfile output.nwk
 ```
 
-For example, names from:
+### Input
 
-```
-((A:0.1,B:0.2)clade_AB:0.3,(C:0.4,D:0.5)clade_CD:0.6)root;
-```
-
-can be transferred to:
+#### target.nwk
 
 ```
 ((A:1,B:2):3,(C:4,D:5):6);
 ```
 
-while retaining the target topology and branch lengths.
+#### names.nwk
+
+```
+((A:0.1,B:0.2)clade_AB:0.3,(C:0.4,D:0.5)clade_CD:0.6)root;
+```
+
+### Output
+
+#### output.nwk
+
+```
+((A:1,B:2)clade_AB:3,(C:4,D:5)clade_CD:6)root;
+```
+
+The target topology and branch lengths are retained, while the three internal names are taken from `names.nwk`. `name-transfer.tsv` records each exact match and transferred value.
+
+## Exact matches
+
+The default `--taxon-mode exact` requires the source and target to have identical, unique tip labels. `--match-basis clade` matches rooted descendant-tip sets. `--match-basis split` instead matches canonical, root-independent edge splits and is useful when the trees have different roots.
 
 ### Transfer arbitrary properties
 

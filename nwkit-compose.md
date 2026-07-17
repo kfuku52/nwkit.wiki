@@ -13,21 +13,50 @@ The target tree is read from `--infile` or standard input. Each source is option
 
 `--property-source` may be repeated. The `SOURCE=TARGET` form renames the property in the composed tree.
 
-## Command-line composition
+## Examples
+
+### Command
 
 ```
 nwkit compose \
   --infile topology.nwk \
-  --root-source rooted.nwk \
   --name-source node_names.nwk \
-  --support-source bootstrap.nwk \
   --length-source dated_lengths.nwk \
-  --property-source state=asr_state@states.nwk \
   --report composition.tsv \
   --outfile composed.nwk
 ```
 
-The target topology remains the organizing tree. The root source is applied first, followed by names, support, lengths, and property sources. Later requests can therefore be audited against the already composed target.
+### Input
+
+#### topology.nwk
+
+```
+((A:1,B:1):1,(C:1,D:1):1);
+```
+
+#### node_names.nwk
+
+```
+((A:1,B:1)AB:1,(C:1,D:1)CD:1)R;
+```
+
+#### dated_lengths.nwk
+
+```
+((A:2,B:3):4,(C:5,D:6):7);
+```
+
+### Output
+
+#### composed.nwk
+
+```
+((A:2,B:3)AB:4,(C:5,D:6)CD:7)R;
+```
+
+The topology comes from `topology.nwk`, node names come from `node_names.nwk`, and branch lengths come from `dated_lengths.nwk`. The optional `composition.tsv` report records the source and match used for every requested value.
+
+The target topology remains the organizing tree. When supplied, the root source is applied first, followed by names, support, lengths, and property sources. Later requests can therefore be audited against the already composed target.
 
 ## JSON manifest
 

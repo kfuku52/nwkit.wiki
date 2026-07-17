@@ -2,11 +2,49 @@
 
 Every NWKIT subcommand accepts `--audit PATH`. When supplied, the command appends one JSON object to a JSON Lines file after execution. Reusing the same path across a pipeline creates an ordered, machine-readable execution history without changing the primary tree or table stream.
 
+## Examples
+
+### Command
+
 ```
 nwkit sanitize --audit pipeline.audit.jsonl < raw.nwk |
 nwkit rename --name-tsv names.tsv --audit pipeline.audit.jsonl |
 nwkit rescale --factor 0.001 --audit pipeline.audit.jsonl \
   --outfile final.nwk
+```
+
+### Input
+
+#### raw.nwk
+
+```
+((A:1000,B:2000):3000,C:4000);
+```
+
+#### names.tsv
+
+```tsv
+old_name	new_name
+A	Alpha
+B	Beta
+```
+
+### Output
+
+#### final.nwk
+
+```
+((Alpha:1,Beta:2):3,C:4);
+```
+
+#### pipeline.audit.jsonl
+
+The audit contains three complete JSON objects. Selecting only the command, version, and status fields gives:
+
+```json
+{"command":"sanitize","nwkit_version":"0.29.0","status":"ok"}
+{"command":"rename","nwkit_version":"0.29.0","status":"ok"}
+{"command":"rescale","nwkit_version":"0.29.0","status":"ok"}
 ```
 
 `--audit` requires a file path; `--audit -` is rejected because standard output is reserved for the command's primary result. Missing parent directories are created, and existing audit files are appended rather than overwritten.

@@ -3,14 +3,25 @@
 
 Leaf names are interpreted as `GENUS_SPECIES[_...]` by default. If your leaf labels do not follow that convention, either provide `--species_regex` or a TSV mapping with `--name_tsv`.
 
-## Basic example
+## Examples
 
 ### Command
 ```
 nwkit image -i tree.nwk --out_dir species_images
 ```
 
-### Output files
+### Input
+
+#### tree.nwk
+
+```
+(Oryza_sativa:1,Arabidopsis_thaliana:1);
+```
+
+### Output
+
+#### species_images/
+
 - `images/`: downloaded image files
 - `manifest.tsv`: one row per retained image
 - `unmatched.tsv`: unresolved taxa and filtering/download failures

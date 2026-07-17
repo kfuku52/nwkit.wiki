@@ -15,19 +15,53 @@ These rules are shared by `transfer`, `compose`, and `diff`. Root transfer uses 
 
 `--taxon-mode intersection` forms correspondence keys from the tips shared by both trees. NWKIT calls the result a `projected_match` when it is unique in both trees. “Projected” is deliberate: uniqueness after unshared taxa are ignored does not prove that the original branches are identical.
 
-### A unique projection
+## Examples
+
+### Command
 
 ```
-Target: ((A,(B,X)),(C,D));
-                    remove target-only X
-        ((A,B),(C,D));
-
-Source: ((A,(B,Y)),(C,D));
-                    remove source-only Y
-        ((A,B),(C,D));
+nwkit transfer \
+  --infile target.nwk \
+  --infile2 source.nwk \
+  --taxon-mode intersection \
+  --name yes \
+  --target intnode \
+  --report transfer.tsv \
+  --outfile output.nwk
 ```
 
-The target branch subtending `{A,B,X}` and the source branch subtending `{A,B,Y}` both project to `{A,B}`. If each projected key occurs once in its tree, NWKIT reports a `projected_match`. Reports retain both original taxon sets, the shared key, and the fact that the match is projection-only.
+### Input
+
+#### target.nwk
+
+```
+((A:1,(B:1,X:1):1):1,(C:1,D:1):1);
+```
+
+#### source.nwk
+
+```
+((A:1,(B:1,Y:1):1)ABY:1,(C:1,D:1):1);
+```
+
+### Output
+
+#### output.nwk
+
+```
+((A:1,(B:1,X:1):1)ABY:1,(C:1,D:1):1);
+```
+
+#### transfer.tsv
+
+The relevant report fields are:
+
+```tsv
+target_taxa	shared_descendant_taxa	source_taxa	match_status	status	reason
+A,B,X	A,B	A,B,Y	projected_match	transferred	matching_descendant_taxa
+```
+
+The target branch subtending `{A,B,X}` and the source branch subtending `{A,B,Y}` both project to `{A,B}`. Because each projected key occurs once in its tree, NWKIT transfers the name but continues to label the correspondence `projected_match`.
 
 ### A nonunique projection: neither side of X is selected
 

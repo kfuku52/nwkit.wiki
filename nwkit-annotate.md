@@ -2,21 +2,9 @@
 
 `nwkit annotate` joins a TSV table to uniquely named tree tips through an exact `leaf_name` key. It can attach table columns to tips, rename output properties, and aggregate descendant-tip values onto internal nodes. The result is an annotated Newick/NHX tree plus an optional per-value report.
 
-## Input table
+## Examples
 
-The table must contain one unique `leaf_name` row per represented tip:
-
-```tsv
-leaf_name	habitat	mass
-A	forest	2.1
-B	forest	2.5
-C	wetland	3.0
-D	wetland	NA
-```
-
-Duplicated `leaf_name` rows are rejected. By default, all columns except `leaf_name` are attached under their original names. Use `--columns` to select columns or repeat `--property-map COLUMN=PROPERTY` to rename them.
-
-## Attach and aggregate values
+### Command
 
 ```
 nwkit annotate \
@@ -29,6 +17,40 @@ nwkit annotate \
   --report annotation.tsv \
   --outfile annotated.nwk
 ```
+
+### Input
+
+#### tree.nwk
+
+```
+((A:1,B:1):1,(C:1,D:1):1);
+```
+
+#### traits.tsv
+
+```tsv
+leaf_name	habitat	mass
+A	forest	2.1
+B	forest	2.5
+C	wetland	3.0
+D	wetland	NA
+```
+
+### Output
+
+#### annotated.nwk
+
+```
+((A:1[&&NHX:body_mass=2.1:tip_habitat=forest],B:1[&&NHX:body_mass=2.5:tip_habitat=forest]):1[&&NHX:clade_habitat=forest:mean_mass=2.3],(C:1[&&NHX:body_mass=3.0:tip_habitat=wetland],D:1[&&NHX:tip_habitat=wetland]):1[&&NHX:clade_habitat=wetland:mean_mass=3.0])[&&NHX:mean_mass=2.533333333333333];
+```
+
+The tip properties come directly from `traits.tsv`. Internal-node properties summarize the nonmissing descendant values.
+
+## Input table
+
+The table must contain one unique `leaf_name` row per represented tip. Duplicated `leaf_name` rows are rejected. By default, all columns except `leaf_name` are attached under their original names. Use `--columns` to select columns or repeat `--property-map COLUMN=PROPERTY` to rename them.
+
+## Aggregation methods
 
 `--aggregate COLUMN:METHOD[:PROPERTY]` may be repeated. If the output property is omitted, it defaults to `COLUMN_METHOD`.
 

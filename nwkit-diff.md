@@ -2,7 +2,9 @@
 
 `nwkit diff` compares two trees and writes a machine-readable TSV rather than reducing the result to one distance. It reports leaf-set overlap, the projected root split, clade or edge correspondence, node names, support, branch lengths, and selected NHX properties.
 
-## Basic comparison
+## Examples
+
+### Command
 
 ```
 nwkit diff \
@@ -12,6 +14,34 @@ nwkit diff \
   --target intnode \
   --outfile differences.tsv
 ```
+
+### Input
+
+#### target.nwk
+
+```
+((A:1,B:1)AB:2,C:3);
+```
+
+#### source.nwk
+
+```
+((A:1,B:1)XY:4,C:3);
+```
+
+### Output
+
+#### differences.tsv
+
+The excerpt below shows the columns most relevant to this comparison.
+
+| record_type | comparison | status | reason | target_name | source_name | target_length | source_length | length_delta |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| summary | leaf_set | same | shared=3,target_only=0,source_only=0 |  |  |  |  |  |
+| summary | root_split | same | projected_root_bipartition |  |  |  |  |  |
+| node | rooted_clade | exact_match | matching_descendant_taxa | AB | XY | 2.0 | 4.0 | -2.0 |
+
+The two trees contain the same rooted clade, but that clade has different names and branch lengths. The complete output also retains node identifiers, taxon sets, support values, and requested NHX properties.
 
 `--comparison rooted` compares rooted descendant clades. `--comparison unrooted` compares canonical edge splits and is appropriate when root placement itself should not determine edge correspondence.
 
