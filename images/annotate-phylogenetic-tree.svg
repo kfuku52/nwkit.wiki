@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 930" role="img" aria-labelledby="title desc">
+  <title id="title">Annotating a phylogenetic tree from a trait table</title>
+  <desc id="desc">A trait table is joined to tips A through D by exact leaf name. Habitat and mass are attached to tips, then unique habitat and mean mass are aggregated over descendant tips at internal nodes.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #172033; }
+      .heading { font-size: 31px; font-weight: 500; }
+      .subheading { font-size: 23px; font-weight: 500; }
+      .note { font-size: 18px; fill: #657187; }
+      .table-head { font-size: 17px; font-weight: 500; fill: #657187; }
+      .table-cell { font-size: 19px; }
+      .key { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 19px; font-weight: 500; }
+      .branch { fill: none; stroke: #657187; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+      .node { fill: #ffffff; stroke: #657187; stroke-width: 3; }
+      .aggregate-node { fill: #009e73; stroke: #ffffff; stroke-width: 3; }
+      .tip { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 21px; font-weight: 500; }
+      .property { font-size: 17px; }
+      .forest-mark { fill: #0072b2; }
+      .wetland-mark { fill: #d55e00; }
+      .missing { fill: #657187; font-style: italic; }
+      .arrow { fill: none; stroke: #94a3b8; stroke-width: 2.5; marker-end: url(#arrowhead); }
+      .box { fill: #f7f9fc; stroke: #d8dee8; stroke-width: 2; }
+      .aggregate-box { fill: #edf8f4; stroke: #009e73; stroke-width: 2; }
+      .box-title { font-size: 16px; font-weight: 500; fill: #27745d; }
+      .box-value { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 16px; }
+      .rule { stroke: #d8dee8; stroke-width: 2; }
+      .step-number { font-size: 18px; font-weight: 500; fill: #ffffff; }
+    </style>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#94a3b8" />
+    </marker>
+  </defs>
+
+  <rect width="1400" height="930" fill="#ffffff" />
+  <text class="heading" x="55" y="60">Tip observations and clade summaries remain in one tree</text>
+  <text class="note" x="55" y="92">The table-to-tree join is explicit, missing values are retained as missing, and aggregation rules are named.</text>
+
+  <!-- Trait table -->
+  <text class="subheading" x="65" y="155">Trait table</text>
+  <text class="note" x="65" y="184">traits.tsv</text>
+  <rect class="box" x="65" y="210" width="430" height="330" rx="16" />
+  <text class="table-head" x="95" y="250">leaf_name</text><text class="table-head" x="235" y="250">habitat</text><text class="table-head" x="375" y="250">mass</text>
+  <line class="rule" x1="90" y1="270" x2="470" y2="270" />
+
+  <text class="key" x="110" y="315">A</text><circle class="forest-mark" cx="220" cy="309" r="7"/><text class="table-cell" x="238" y="315">forest</text><text class="table-cell" x="390" y="315">2.1</text>
+  <text class="key" x="110" y="375">B</text><circle class="forest-mark" cx="220" cy="369" r="7"/><text class="table-cell" x="238" y="375">forest</text><text class="table-cell" x="390" y="375">2.5</text>
+  <text class="key" x="110" y="435">C</text><circle class="wetland-mark" cx="220" cy="429" r="7"/><text class="table-cell" x="238" y="435">wetland</text><text class="table-cell" x="390" y="435">3.0</text>
+  <text class="key" x="110" y="495">D</text><circle class="wetland-mark" cx="220" cy="489" r="7"/><text class="table-cell" x="238" y="495">wetland</text><text class="table-cell missing" x="390" y="495">NA</text>
+
+  <path class="arrow" d="M520 375H665" />
+  <text class="note" x="535" y="345">exact join on</text>
+  <text class="key" x="535" y="370">leaf_name</text>
+
+  <!-- Annotated tree -->
+  <text class="subheading" x="690" y="155">Annotated Newick/NHX tree</text>
+  <path class="branch" d="M690 410H770M770 300V610M770 300H875M875 230V370M875 230H1070M875 370H1070M770 610H875M875 540V680M875 540H1070M875 680H1070" />
+  <circle class="aggregate-node" cx="770" cy="410" r="7"/><circle class="aggregate-node" cx="875" cy="300" r="7"/><circle class="aggregate-node" cx="875" cy="610" r="7"/>
+
+  <text class="tip" x="1088" y="236">A</text><circle class="forest-mark" cx="1128" cy="229" r="7"/><text class="property" x="1145" y="218">tip_habitat=forest</text><text class="property" x="1145" y="242">body_mass=2.1</text>
+  <text class="tip" x="1088" y="376">B</text><circle class="forest-mark" cx="1128" cy="369" r="7"/><text class="property" x="1145" y="358">tip_habitat=forest</text><text class="property" x="1145" y="382">body_mass=2.5</text>
+  <text class="tip" x="1088" y="546">C</text><circle class="wetland-mark" cx="1128" cy="539" r="7"/><text class="property" x="1145" y="528">tip_habitat=wetland</text><text class="property" x="1145" y="552">body_mass=3.0</text>
+  <text class="tip" x="1088" y="686">D</text><circle class="wetland-mark" cx="1128" cy="679" r="7"/><text class="property" x="1145" y="672">tip_habitat=wetland</text><text class="property missing" x="1145" y="696">body_mass=missing</text>
+
+  <!-- Aggregation callouts -->
+  <path class="arrow" d="M880 295L945 282" />
+  <rect class="aggregate-box" x="945" y="260" width="365" height="62" rx="13" />
+  <text class="box-title" x="965" y="284">AB DESCENDANT AGGREGATION</text>
+  <text class="box-value" x="965" y="308">clade_habitat=forest · mean_mass=2.3</text>
+
+  <path class="arrow" d="M880 610L945 615" />
+  <rect class="aggregate-box" x="945" y="596" width="385" height="62" rx="13" />
+  <text class="box-title" x="965" y="620">CD DESCENDANT AGGREGATION</text>
+  <text class="box-value" x="965" y="644">clade_habitat=wetland · mean_mass=3.0</text>
+
+  <path class="arrow" d="M775 410L810 430" />
+  <rect class="aggregate-box" x="810" y="420" width="295" height="62" rx="13" />
+  <text class="box-title" x="830" y="444">ROOT AGGREGATION</text>
+  <text class="box-value" x="830" y="468">mean_mass=2.533</text>
+
+  <!-- Rules -->
+  <line class="rule" x1="55" y1="760" x2="1345" y2="760" />
+  <text class="subheading" x="65" y="810">Two explicit operations</text>
+  <circle cx="330" cy="804" r="19" fill="#172033"/><text class="step-number" x="324" y="811">1</text>
+  <text class="property" x="365" y="797">Attach selected columns to matching tips</text>
+  <text class="note" x="365" y="825">habitat → tip_habitat · mass → body_mass</text>
+  <circle cx="820" cy="804" r="19" fill="#172033"/><text class="step-number" x="814" y="811">2</text>
+  <text class="property" x="855" y="797">Aggregate nonmissing descendant values</text>
+  <text class="note" x="855" y="825">habitat:unique; mass:mean</text>
+
+  <circle class="forest-mark" cx="70" cy="885" r="7"/><text class="note" x="88" y="891">forest</text>
+  <circle class="wetland-mark" cx="175" cy="885" r="7"/><text class="note" x="193" y="891">wetland</text>
+  <circle class="aggregate-node" cx="315" cy="885" r="7"/><text class="note" x="333" y="891">internal-node property derived from descendants</text>
+</svg>

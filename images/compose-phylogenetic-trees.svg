@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 980" role="img" aria-labelledby="title desc">
+  <title id="title">Composing one phylogenetic tree from several Newick sources</title>
+  <desc id="desc">Three source trees provide the target topology, internal node names, and branch lengths. NWKIT compose retains the target topology and transfers the selected fields onto corresponding branches, producing one composed tree and an audit report.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #172033; }
+      .heading { font-size: 31px; font-weight: 500; }
+      .source-title { font-size: 23px; font-weight: 500; }
+      .filename, .note { font-size: 18px; fill: #657187; }
+      .tip { font-size: 20px; }
+      .name { font-size: 19px; font-weight: 500; fill: #0072b2; }
+      .length { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 18px; font-weight: 500; fill: #b45309; }
+      .branch { fill: none; stroke: #657187; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+      .node { fill: #ffffff; stroke: #657187; stroke-width: 3; }
+      .guide { fill: none; stroke: #94a3b8; stroke-width: 2.5; marker-end: url(#arrow); }
+      .divider { stroke: #d8dee8; stroke-width: 2; }
+      .compose-box { fill: #eaf5fb; stroke: #0072b2; stroke-width: 2.5; }
+      .compose-text { font-size: 23px; font-weight: 500; fill: #0072b2; }
+      .report-box { fill: #f7f9fc; stroke: #94a3b8; stroke-width: 2; }
+      .report-title { font-size: 19px; font-weight: 500; }
+      .report-text { font-size: 17px; fill: #657187; }
+      .legend { font-size: 18px; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#94a3b8" />
+    </marker>
+  </defs>
+
+  <rect width="1400" height="980" fill="#ffffff" />
+  <text class="heading" x="55" y="60">Selected evidence remains traceable to its source tree</text>
+  <text class="note" x="55" y="92">Corresponding branches are matched explicitly; the target topology remains the organizing tree.</text>
+
+  <!-- Source 1: topology -->
+  <text class="source-title" x="65" y="150">1 · Target topology</text>
+  <text class="filename" x="65" y="178">topology.nwk</text>
+  <path class="branch" d="M75 300H125M125 240V360M125 240H210M210 208V272M210 208H340M210 272H340M125 360H210M210 328V392M210 328H340M210 392H340" />
+  <circle class="node" cx="125" cy="300" r="4"/><circle class="node" cx="210" cy="240" r="4"/><circle class="node" cx="210" cy="360" r="4"/>
+  <text class="tip" x="353" y="215">A</text><text class="tip" x="353" y="279">B</text>
+  <text class="tip" x="353" y="335">C</text><text class="tip" x="353" y="399">D</text>
+  <text class="note" x="65" y="440">Defines which branches exist</text>
+
+  <!-- Source 2: node names -->
+  <text class="source-title" x="515" y="150">2 · Node-name source</text>
+  <text class="filename" x="515" y="178">node_names.nwk</text>
+  <path class="branch" d="M525 300H575M575 240V360M575 240H660M660 208V272M660 208H790M660 272H790M575 360H660M660 328V392M660 328H790M660 392H790" />
+  <circle class="node" cx="575" cy="300" r="4"/><circle class="node" cx="660" cy="240" r="4"/><circle class="node" cx="660" cy="360" r="4"/>
+  <text class="name" x="548" y="292">R</text><text class="name" x="670" y="232">AB</text><text class="name" x="670" y="352">CD</text>
+  <text class="tip" x="803" y="215">A</text><text class="tip" x="803" y="279">B</text>
+  <text class="tip" x="803" y="335">C</text><text class="tip" x="803" y="399">D</text>
+  <text class="note" x="515" y="440">Provides R, AB, and CD</text>
+
+  <!-- Source 3: branch lengths -->
+  <text class="source-title" x="965" y="150">3 · Branch-length source</text>
+  <text class="filename" x="965" y="178">dated_lengths.nwk</text>
+  <path class="branch" d="M975 300H1025M1025 240V360M1025 240H1110M1110 208V272M1110 208H1240M1110 272H1240M1025 360H1110M1110 328V392M1110 328H1240M1110 392H1240" />
+  <text class="length" x="1058" y="230">4</text><text class="length" x="1058" y="350">7</text>
+  <text class="length" x="1170" y="198">2</text><text class="length" x="1170" y="262">3</text>
+  <text class="length" x="1170" y="318">5</text><text class="length" x="1170" y="382">6</text>
+  <text class="tip" x="1253" y="215">A</text><text class="tip" x="1253" y="279">B</text>
+  <text class="tip" x="1253" y="335">C</text><text class="tip" x="1253" y="399">D</text>
+  <text class="note" x="965" y="440">Provides lengths 2–7</text>
+
+  <!-- Convergence on compose -->
+  <path class="guide" d="M240 465C240 510 490 510 590 558" />
+  <path class="guide" d="M690 465V548" />
+  <path class="guide" d="M1140 465C1140 510 890 510 790 558" />
+  <rect class="compose-box" x="570" y="548" width="240" height="64" rx="18" />
+  <text class="compose-text" x="604" y="588">nwkit compose</text>
+  <path class="guide" d="M690 612V662" />
+
+  <line class="divider" x1="55" y1="640" x2="1345" y2="640" />
+
+  <!-- Composed output -->
+  <text class="source-title" x="65" y="705">Composed output</text>
+  <text class="filename" x="65" y="733">composed.nwk</text>
+  <path class="branch" d="M90 830H190M190 770V890M190 770H370M370 728V812M370 728H720M370 812H720M190 890H370M370 848V932M370 848H720M370 932H720" />
+  <circle class="node" cx="190" cy="830" r="5"/><circle class="node" cx="370" cy="770" r="5"/><circle class="node" cx="370" cy="890" r="5"/>
+  <text class="name" x="163" y="820">R</text><text class="name" x="382" y="761">AB</text><text class="name" x="382" y="881">CD</text>
+  <text class="length" x="270" y="760">4</text><text class="length" x="270" y="880">7</text>
+  <text class="length" x="535" y="718">2</text><text class="length" x="535" y="802">3</text>
+  <text class="length" x="535" y="838">5</text><text class="length" x="535" y="922">6</text>
+  <text class="tip" x="734" y="735">A</text><text class="tip" x="734" y="819">B</text>
+  <text class="tip" x="734" y="855">C</text><text class="tip" x="734" y="939">D</text>
+
+  <rect class="report-box" x="910" y="735" width="420" height="155" rx="18" />
+  <text class="report-title" x="940" y="775">composition.tsv</text>
+  <text class="report-text" x="940" y="810">For each requested value:</text>
+  <text class="report-text" x="940" y="840">source · matched branch · status · reason</text>
+  <text class="report-text" x="940" y="870">including exact and projected matches</text>
+  <path class="guide" d="M800 820H895" />
+
+  <line x1="920" y1="930" x2="960" y2="930" stroke="#657187" stroke-width="3" />
+  <text class="legend" x="975" y="936">retained topology</text>
+  <text class="name" x="1130" y="936">node names</text>
+  <text class="length" x="1260" y="936">lengths</text>
+</svg>

@@ -13,6 +13,10 @@ The target tree is read from `--infile` or standard input. Each source is option
 
 `--property-source` may be repeated. The `SOURCE=TARGET` form renames the property in the composed tree.
 
+![Three phylogenetic source trees provide a target topology, internal node names, and branch lengths that are combined into one auditable output tree.](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/compose-phylogenetic-trees.svg)
+
+*Figure 1. Composing selected evidence from related phylogenetic trees. The target tree remains the organizing topology, while corresponding branches receive node names and branch lengths from their declared sources. The optional report records the provenance and match status of every requested value. Rooting, support values, and arbitrary NHX properties can be composed by the same mechanism.*
+
 ## Examples
 
 ### Command

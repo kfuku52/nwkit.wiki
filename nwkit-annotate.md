@@ -2,6 +2,10 @@
 
 `nwkit annotate` joins a TSV table to uniquely named tree tips through an exact `leaf_name` key. It can attach table columns to tips, rename output properties, and aggregate descendant-tip values onto internal nodes. The result is an annotated Newick/NHX tree plus an optional per-value report.
 
+![A trait table is joined to phylogenetic tips by leaf name, and habitat and mass values are aggregated onto internal nodes.](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/annotate-phylogenetic-tree.svg)
+
+*Figure 1. Table-to-tree annotation and descendant aggregation. Trait-table rows are joined to terminal nodes by exact `leaf_name`; selected columns become tip properties, and explicit aggregation rules derive clade-level properties from nonmissing descendant values. In this example, `unique` assigns habitat only within uniform clades, whereas `mean` summarizes body mass.*
+
 ## Examples
 
 ### Command
