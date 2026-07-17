@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 920" role="img" aria-labelledby="title desc">
+  <title id="title">Ancestral-state reconstruction and missing-tip imputation under an Mk model</title>
+  <desc id="desc">A trait table contains observed state x for tips A and B, observed state y for C, and a missing observation for D. Under the ER Mk model with rate 0.1, internal nodes and D receive posterior state distributions. D is explicitly marked as imputed and has probability 0.357 for x and 0.643 for y, so its MAP state is y but it is not treated as certain.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #172033; }
+      .heading { font-size: 31px; font-weight: 500; }
+      .subheading { font-size: 23px; font-weight: 500; }
+      .note { font-size: 18px; fill: #657187; }
+      .table-head { font-size: 17px; font-weight: 500; fill: #657187; }
+      .table-cell { font-size: 20px; }
+      .tip { font-size: 20px; font-weight: 500; }
+      .node-title { font-size: 18px; font-weight: 500; }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 17px; }
+      .branch { fill: none; stroke: #657187; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+      .state-x { fill: #0072b2; }
+      .state-y { fill: #d55e00; }
+      .pie-outline { fill: none; stroke: #ffffff; stroke-width: 3; }
+      .imputed-ring { fill: none; stroke: #657187; stroke-width: 3; stroke-dasharray: 9 6; }
+      .table-box { fill: #f7f9fc; stroke: #d8dee8; stroke-width: 2; }
+      .model-box { fill: #eaf5fb; stroke: #0072b2; stroke-width: 2.5; }
+      .model-title { font-size: 22px; font-weight: 500; fill: #0072b2; }
+      .rule { stroke: #d8dee8; stroke-width: 2; }
+      .guide { fill: none; stroke: #94a3b8; stroke-width: 2.5; marker-end: url(#arrow); }
+      .missing-box { fill: #ffffff; stroke: #657187; stroke-width: 2; stroke-dasharray: 7 5; }
+      .missing-text { font-size: 18px; font-weight: 500; fill: #657187; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="920" fill="#ffffff"/>
+  <text class="heading" x="55" y="60">Missing observations produce posterior distributions, not invented certainty</text>
+  <text class="note" x="55" y="92">The figure reproduces the basic ER example: observed tips constrain the model; internal nodes and missing tip D are inferred.</text>
+
+  <!-- Input trait table -->
+  <text class="subheading" x="65" y="155">Input observations</text>
+  <text class="note" x="65" y="184">traits.tsv</text>
+  <rect class="table-box" x="65" y="210" width="370" height="360" rx="16"/>
+  <text class="table-head" x="95" y="252">leaf_name</text><text class="table-head" x="255" y="252">habitat</text>
+  <line class="rule" x1="90" y1="273" x2="410" y2="273"/>
+
+  <text class="mono" x="110" y="325">A</text><circle class="state-x" cx="255" cy="318" r="11"/><text class="table-cell" x="278" y="325">x</text>
+  <text class="mono" x="110" y="390">B</text><circle class="state-x" cx="255" cy="383" r="11"/><text class="table-cell" x="278" y="390">x</text>
+  <text class="mono" x="110" y="455">C</text><circle class="state-y" cx="255" cy="448" r="11"/><text class="table-cell" x="278" y="455">y</text>
+  <text class="mono" x="110" y="520">D</text><rect class="missing-box" x="242" y="495" width="128" height="38" rx="10"/><text class="missing-text" x="263" y="521">missing</text>
+
+  <!-- Model -->
+  <path class="guide" d="M455 390H510"/>
+  <rect class="model-box" x="520" y="325" width="210" height="130" rx="18"/>
+  <text class="model-title" x="566" y="366">nwkit asr</text>
+  <text class="mono" x="566" y="400">model = ER</text>
+  <text class="mono" x="566" y="430">rate = 0.1</text>
+  <path class="guide" d="M740 390H785"/>
+
+  <!-- Posterior tree -->
+  <text class="subheading" x="800" y="155">Posterior reconstruction</text>
+  <text class="note" x="800" y="184">probabilities reported in asr.tsv</text>
+  <path class="branch" d="M785 430H820M820 270V600M820 270H940M940 210V330M940 210H1100M940 330H1100M820 600H940M940 540V660M940 540H1100M940 660H1100"/>
+
+  <!-- Root posterior: x=.6431916099, y=.3568083901 -->
+  <circle class="state-y" cx="820" cy="430" r="20"/>
+  <path class="state-x" d="M820 430L820 410A20 20 0 1 1 804.3 442.4Z"/>
+  <circle class="pie-outline" cx="820" cy="430" r="20"/>
+  <text class="node-title" x="850" y="417">root · MAP x</text>
+  <text class="mono" x="850" y="444">P(x)=0.643 · P(y)=0.357</text>
+
+  <!-- AB internal posterior: x=.9670246292, y=.0329753708 -->
+  <circle class="state-y" cx="940" cy="270" r="20"/>
+  <path class="state-x" d="M940 270L940 250A20 20 0 1 1 935.9 250.4Z"/>
+  <circle class="pie-outline" cx="940" cy="270" r="20"/>
+  <text class="node-title" x="970" y="258">AB ancestor · MAP x</text>
+  <text class="mono" x="970" y="285">P(x)=0.967 · P(y)=0.033</text>
+
+  <!-- CD internal posterior: x=.3251053727, y=.6748946273 -->
+  <circle class="state-y" cx="940" cy="600" r="20"/>
+  <path class="state-x" d="M940 600L940 580A20 20 0 0 1 957.8 609.1Z"/>
+  <circle class="pie-outline" cx="940" cy="600" r="20"/>
+  <text class="node-title" x="970" y="588">CD ancestor · MAP y</text>
+  <text class="mono" x="970" y="615">P(x)=0.325 · P(y)=0.675</text>
+
+  <!-- Observed tips -->
+  <circle class="state-x" cx="1120" cy="210" r="14"/><text class="tip" x="1148" y="217">A · observed x</text>
+  <circle class="state-x" cx="1120" cy="330" r="14"/><text class="tip" x="1148" y="337">B · observed x</text>
+  <circle class="state-y" cx="1120" cy="540" r="14"/><text class="tip" x="1148" y="547">C · observed y</text>
+
+  <!-- D posterior: x=.3568083901, y=.6431916099; dashed ring marks imputation -->
+  <circle class="state-y" cx="1120" cy="660" r="20"/>
+  <path class="state-x" d="M1120 660L1120 640A20 20 0 0 1 1135.7 672.4Z"/>
+  <circle class="pie-outline" cx="1120" cy="660" r="20"/>
+  <circle class="imputed-ring" cx="1120" cy="660" r="28"/>
+  <text class="tip" x="1160" y="648">D · imputed posterior</text>
+  <text class="mono" x="1160" y="675">P(x)=0.357 · P(y)=0.643</text>
+  <text class="note" x="1160" y="701">MAP y</text>
+  <text class="note" x="1160" y="726">observed state missing</text>
+
+  <!-- Legend -->
+  <line class="rule" x1="55" y1="755" x2="1345" y2="755"/>
+  <circle class="state-x" cx="80" cy="805" r="9"/><text class="note" x="100" y="812">state x</text>
+  <circle class="state-y" cx="210" cy="805" r="9"/><text class="note" x="230" y="812">state y</text>
+  <circle class="state-x" cx="355" cy="805" r="12"/><text class="note" x="380" y="812">single-color tip = observed state</text>
+  <circle class="state-y" cx="700" cy="805" r="14"/><path class="state-x" d="M700 805L700 791A14 14 0 0 1 711 813.7Z"/><circle class="pie-outline" cx="700" cy="805" r="14"/>
+  <text class="note" x="725" y="812">pie = posterior probability</text>
+  <circle class="state-y" cx="1010" cy="805" r="12"/><path class="state-x" d="M1010 805L1010 793A12 12 0 0 1 1019.4 812.5Z"/><circle class="pie-outline" cx="1010" cy="805" r="12"/><circle class="imputed-ring" cx="1010" cy="805" r="19"/>
+  <text class="note" x="1040" y="812">dashed ring = imputed missing tip</text>
+
+  <text class="note" x="65" y="875">MAP labels identify the most probable state; the pie and numerical probabilities retain uncertainty.</text>
+</svg>

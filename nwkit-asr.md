@@ -46,6 +46,10 @@ nwkit asr \
 
 Empty trait values, `NA`, `NaN`, `nan`, `?`, `missing`, and `unknown` are treated as missing by default. Leaves absent from the trait table are also treated as missing.
 
+![A trait table with observed states x and y and a missing value for tip D is analyzed under an ER Mk model; internal nodes and D are displayed as posterior-probability pies, with D marked as imputed.](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/asr-posterior-imputation.svg)
+
+*Figure 1. Posterior ancestral-state reconstruction and missing-tip imputation for the basic ER example. Observed tips have single-color states, whereas internal nodes and D show posterior probabilities as proportional sectors. The dashed ring marks D as imputed because its observed state was missing. Its MAP state is y, but the retained posterior probabilities—`P(x)=0.357` and `P(y)=0.643`—make the uncertainty explicit.*
+
 By default, `nwkit asr` writes all nodes. Observed tips are included with their input state in `observed_state`; missing tips have `is_imputed` set to `True`.
 
 ### asr.tsv
