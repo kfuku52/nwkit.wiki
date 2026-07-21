@@ -8,9 +8,9 @@ The command follows three stages:
 2. **Select** `--n` leaves with either `max-pd` or `ranked`.
 3. **Write** the pruned tree and, optionally, a TSV selection report containing selection order, phylogenetic diversity (PD) gain, cumulative PD, and input metadata.
 
-![Workflow for nwkit sample: combine a tree with optional metadata, filter the candidate pool, select leaves with max-pd or ranked, and write a pruned tree plus an optional selection report.](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/sample-workflow.svg)
+![Worked maximum-PD example: the input tree and trait table contain ten leaves; metadata filters retain seven candidates; greedy maximum phylogenetic diversity selects G, I, A, E, and C. Selected paths are blue, while filtered or unselected paths are gray.](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/sample-greedy-max-pd.svg)
 
-*Figure 1. Both methods use the same filtering stage. `max-pd` uses rank only to resolve equal PD gains; `ranked` uses rank as the selection criterion.*
+*Figure 1. The same topology is followed from 10 input leaves to 7 filtered candidates and 5 selected representatives. Blue paths are retained or selected; gray paths are filtered or not selected. Numbered circles show greedy order, and PD gain is the newly covered branch length. For completeness, gray ranks 6 and 7 show how the greedy order would continue beyond the `--n 5` cutoff: `J` would add 2 units and `H` would add 1. They are not written to the actual five-leaf output table.*
 
 ### Choose a selection method
 
@@ -109,9 +109,7 @@ The tie-breaker is used at every round in this deliberately symmetric tree:
 | 4 | `E` | 2 | `E`, `C`, `J` |
 | 5 | `C` | 2 | `C`, `J` |
 
-![Worked maximum-PD example: the input tree and trait table contain ten leaves; metadata filters retain seven candidates; greedy maximum phylogenetic diversity selects G, I, A, E, and C. Selected paths are blue, while filtered or unselected paths are gray.](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/sample-greedy-max-pd.svg)
-
-*Figure 2. The same topology is followed from 10 input leaves to 7 filtered candidates and 5 selected representatives. Blue paths are retained or selected; gray paths are filtered or not selected. Numbered circles show greedy order, and PD gain is the newly covered branch length. For completeness, gray ranks 6 and 7 show how the greedy order would continue beyond the `--n 5` cutoff: `J` would add 2 units and `H` would add 1. They are not written to the actual five-leaf output table.*
+Figure 1 visualizes these inputs, the three excluded leaves, the five selected leaves, and the gray continuation of the greedy order beyond the cutoff.
 
 ### sampled.tsv
 
