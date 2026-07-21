@@ -1,135 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 820" role="img" aria-labelledby="title desc">
-  <title id="title">Worked greedy maximum phylogenetic diversity example</title>
-  <desc id="desc">Metadata filters exclude B and D, retaining A, C, and E. A and C both have initial marginal gain 2, and A wins the rank tie-breaker. After selecting A, C has gain 2 and E has gain 1, so C is selected. Total phylogenetic diversity is 4.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 850" role="img" aria-labelledby="title desc">
+  <title id="title">From ten input leaves to five maximum-phylogenetic-diversity representatives</title>
+  <desc id="desc">The input tree and trait table contain ten matching leaves. Metadata filters retain seven candidates. Greedy maximum phylogenetic diversity selects G, I, A, E, and C. Selected or retained paths are blue. Filtered or unselected paths are gray. Gray ranks six and seven show how selection would continue beyond the five-leaf cutoff.</desc>
   <defs>
     <style>
       text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #172033; }
-      .title { font-size: 34px; font-weight: 650; }
-      .subtitle { font-size: 20px; fill: #60708a; }
-      .panel-title { font-size: 26px; font-weight: 650; }
-      .panel-note { font-size: 18px; fill: #60708a; }
-      .table-head { font-size: 17px; font-weight: 650; fill: #60708a; }
-      .table-cell { font-size: 19px; }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+      .panel-title { font-size: 27px; font-weight: 650; }
+      .panel-note { font-size: 18px; fill: #64748b; }
+      .file-name { font-size: 18px; font-weight: 650; }
+      .head { font-size: 16px; font-weight: 650; }
       .tip { font-size: 19px; }
-      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 18px; }
-      .card { fill: #ffffff; stroke: #d9e1ec; stroke-width: 2.5; }
-      .soft { fill: #f7f9fc; }
-      .rule { stroke: #d9e1ec; stroke-width: 2; }
-      .branch { fill: none; stroke: #65748a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-      .covered-a { fill: none; stroke: #0f766e; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-      .covered-c { fill: none; stroke: #c2410c; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-      .keep { fill: #0f766e; }
-      .drop { fill: #60708a; }
-      .keep-mark { fill: #e9f6f5; stroke: #0f766e; stroke-width: 2; }
-      .drop-mark { fill: #f2f4f8; stroke: #94a3b8; stroke-width: 2; }
-      .selected-a { fill: #0f766e; stroke: #ffffff; stroke-width: 2.5; }
-      .selected-c { fill: #c2410c; stroke: #ffffff; stroke-width: 2.5; }
-      .candidate { fill: #ffffff; stroke: #2563a8; stroke-width: 3; }
-      .filtered { fill: #ffffff; stroke: #94a3b8; stroke-width: 2.5; }
-      .gain { fill: #f7f9fc; stroke: #d9e1ec; stroke-width: 2; }
-      .gain-best-a { fill: #e9f6f5; stroke: #0f766e; stroke-width: 2.5; }
-      .gain-best-c { fill: #fff3e8; stroke: #c2410c; stroke-width: 2.5; }
-      .gain-name { font-size: 18px; font-weight: 650; }
-      .gain-value { font-size: 27px; font-weight: 700; }
-      .gain-value-c { font-size: 27px; font-weight: 700; fill: #c2410c; }
-      .callout-a { fill: #e9f6f5; stroke: #0f766e; stroke-width: 2.5; }
-      .callout-c { fill: #fff3e8; stroke: #c2410c; stroke-width: 2.5; }
-      .callout-title { font-size: 21px; font-weight: 650; }
-      .result { fill: #eef4ff; stroke: #2563a8; stroke-width: 2.5; }
-      .result-title { font-size: 23px; font-weight: 700; fill: #2563a8; }
-      .arrow { fill: none; stroke: #94a3b8; stroke-width: 3; marker-end: url(#arrowhead); }
+      .meta { font-size: 19px; fill: #64748b; }
+      .inactive-text { font-size: 19px; fill: #64748b; }
+      .branch { fill: none; stroke: #94a3b8; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+      .active-branch { fill: none; stroke: #2563a8; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+      .input-dot, .inactive-dot { fill: #ffffff; stroke: #94a3b8; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+      .active-dot { fill: #2563a8; stroke: #ffffff; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+      .cross { fill: none; stroke: #64748b; stroke-width: 3.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+      .order { fill: #2563a8; stroke: #ffffff; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+      .inactive-order { fill: #ffffff; stroke: #64748b; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+      .order-text { font-size: 17px; font-weight: 700; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+      .inactive-order-text { font-size: 17px; font-weight: 700; fill: #64748b; text-anchor: middle; dominant-baseline: central; }
+      .badge { fill: #eaf2fb; }
+      .badge-text { font-size: 18px; font-weight: 650; fill: #1d4f80; text-anchor: middle; dominant-baseline: central; }
+      .flow-arrow { font-size: 28px; fill: #94a3b8; text-anchor: middle; dominant-baseline: central; }
+      .legend { font-size: 17px; fill: #64748b; }
     </style>
-    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/>
-    </marker>
   </defs>
 
-  <rect width="1400" height="820" fill="#ffffff"/>
-  <text class="title" x="55" y="58">Why max-pd selects A, then C</text>
-  <text class="subtitle" x="55" y="92">Each iteration chooses the candidate with the largest branch length that is not already covered.</text>
+  <rect width="1600" height="850" fill="#ffffff"/>
 
-  <rect class="card" x="55" y="135" width="400" height="620" rx="20"/>
-  <rect class="card" x="500" y="135" width="400" height="620" rx="20"/>
-  <rect class="card" x="945" y="135" width="400" height="620" rx="20"/>
-  <path class="arrow" d="M466 445H489"/>
-  <path class="arrow" d="M911 445H934"/>
-
-  <!-- panel 1: filtering -->
-  <text class="panel-title" x="82" y="182">1 · Filter the candidates</text>
-  <text class="panel-note" x="82" y="214">BUSCO ≥ 80 AND num_seq ≤ 200,000</text>
-  <text class="table-head" x="82" y="259">tip</text>
-  <text class="table-head" x="137" y="259">BUSCO</text>
-  <text class="table-head" x="224" y="259">sequences</text>
-  <text class="table-head" x="342" y="259">keep?</text>
-  <line class="rule" x1="80" y1="277" x2="428" y2="277"/>
-
-  <text class="mono" x="86" y="316">A</text><text class="table-cell" x="141" y="316">92.1</text><text class="table-cell" x="228" y="316">50k</text>
-  <circle class="keep-mark" cx="370" cy="309" r="13"/><path d="M363 309L368 314L378 303" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <text class="mono" x="86" y="365">B</text><text class="table-cell" x="141" y="365">78.5</text><text class="table-cell" x="228" y="365">12k</text>
-  <circle class="drop-mark" cx="370" cy="358" r="13"/><path d="M364 352L376 364M376 352L364 364" fill="none" stroke="#60708a" stroke-width="3" stroke-linecap="round"/>
-
-  <text class="mono" x="86" y="414">C</text><text class="table-cell" x="141" y="414">95.0</text><text class="table-cell" x="228" y="414">180k</text>
-  <circle class="keep-mark" cx="370" cy="407" r="13"/><path d="M363 407L368 412L378 401" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <text class="mono" x="86" y="463">D</text><text class="table-cell" x="141" y="463">91.2</text><text class="table-cell" x="228" y="463">450k</text>
-  <circle class="drop-mark" cx="370" cy="456" r="13"/><path d="M364 450L376 462M376 450L364 462" fill="none" stroke="#60708a" stroke-width="3" stroke-linecap="round"/>
-
-  <text class="mono" x="86" y="512">E</text><text class="table-cell" x="141" y="512">88.0</text><text class="table-cell" x="228" y="512">90k</text>
-  <circle class="keep-mark" cx="370" cy="505" r="13"/><path d="M363 505L368 510L378 499" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <rect class="soft" x="82" y="557" width="346" height="75" rx="14"/>
-  <text class="panel-note" x="102" y="585">Retained rank order</text>
-  <text class="mono" x="102" y="616">A  →  E  →  C</text>
-  <text class="panel-note" x="82" y="681">B fails BUSCO; D exceeds num_seq.</text>
-  <text class="panel-note" x="82" y="710">Only A, C, and E enter selection.</text>
-
-  <!-- panel 2: first selection -->
-  <text class="panel-title" x="527" y="182">2 · Select A</text>
-  <text class="panel-note" x="527" y="214">Compare initial marginal gains</text>
-  <g transform="translate(515 248)">
-    <path class="branch" d="M18 140H55M55 48V232M55 48H120M120 20V76M120 20H250M120 76H250M55 148H120M120 120V176M120 120H250M120 176H250M55 232H250"/>
-    <path class="covered-a" d="M55 48H120M120 48V20M120 20H250"/>
-    <circle class="selected-a" cx="250" cy="20" r="7"/><circle class="filtered" cx="250" cy="76" r="6"/>
-    <circle class="candidate" cx="250" cy="120" r="7"/><circle class="filtered" cx="250" cy="176" r="6"/><circle class="candidate" cx="250" cy="232" r="7"/>
-    <text class="tip" x="268" y="27">A · selected</text>
-    <text class="tip drop" x="268" y="83">B · filtered</text>
-    <text class="tip" x="268" y="127">C · candidate</text>
-    <text class="tip drop" x="268" y="183">D · filtered</text>
-    <text class="tip" x="268" y="239">E · candidate</text>
+  <g aria-label="Ten input leaves become seven retained candidates, then five selected leaves">
+    <rect class="badge" x="515" y="35" width="170" height="42" rx="21"/>
+    <text class="badge-text" x="600" y="56">10 input leaves</text>
+    <text class="flow-arrow" x="712" y="56">→</text>
+    <rect class="badge" x="740" y="35" width="150" height="42" rx="21"/>
+    <text class="badge-text" x="815" y="56">7 retained</text>
+    <text class="flow-arrow" x="917" y="56">→</text>
+    <rect class="badge" x="945" y="35" width="150" height="42" rx="21"/>
+    <text class="badge-text" x="1020" y="56">5 selected</text>
   </g>
 
-  <rect class="gain-best-a" x="527" y="516" width="102" height="72" rx="13"/>
-  <rect class="gain" x="642" y="516" width="102" height="72" rx="13"/>
-  <rect class="gain" x="757" y="516" width="102" height="72" rx="13"/>
-  <text class="gain-name" x="546" y="544">A</text><text class="gain-value keep" x="582" y="571">2</text>
-  <text class="gain-name" x="661" y="544">C</text><text class="gain-value" x="697" y="571">2</text>
-  <text class="gain-name" x="776" y="544">E</text><text class="gain-value" x="812" y="571">1</text>
-  <rect class="callout-a" x="527" y="615" width="332" height="92" rx="14"/>
-  <text class="callout-title keep" x="549" y="649">A wins the 2-versus-2 tie</text>
-  <text class="panel-note" x="549" y="679">A appears before C in rank order.</text>
-
-  <!-- panel 3: second selection -->
-  <text class="panel-title" x="972" y="182">3 · Recompute and select C</text>
-  <text class="panel-note" x="972" y="214">A's path is already covered</text>
-  <g transform="translate(960 248)">
-    <path class="branch" d="M18 140H55M55 48V232M55 48H120M120 20V76M120 20H250M120 76H250M55 148H120M120 120V176M120 120H250M120 176H250M55 232H250"/>
-    <path class="covered-a" d="M55 48H120M120 48V20M120 20H250"/>
-    <path class="covered-c" d="M55 148H120M120 148V120M120 120H250"/>
-    <circle class="selected-a" cx="250" cy="20" r="7"/><circle class="filtered" cx="250" cy="76" r="6"/>
-    <circle class="selected-c" cx="250" cy="120" r="7"/><circle class="filtered" cx="250" cy="176" r="6"/><circle class="candidate" cx="250" cy="232" r="7"/>
-    <text class="tip" x="268" y="27">A · selected 1</text>
-    <text class="tip drop" x="268" y="83">B · filtered</text>
-    <text class="tip" x="268" y="127">C · selected 2</text>
-    <text class="tip drop" x="268" y="183">D · filtered</text>
-    <text class="tip" x="268" y="239">E · gain 1</text>
+  <!-- Panel 1: input files -->
+  <g transform="translate(50 0)">
+    <text class="panel-title" x="0" y="130">1 · Input files</text>
+    <text class="panel-note" x="0" y="165">Tree tips match the required leaf_name column.</text>
+    <g transform="translate(0 195)">
+      <text class="file-name" x="12" y="25">tree.nwk</text>
+      <text class="file-name" x="190" y="25">trait.tsv</text>
+      <text class="head mono" x="190" y="53">leaf_name</text>
+      <text class="head" x="300" y="53">BUSCO</text>
+      <text class="head mono" x="460" y="53" text-anchor="end">num_seq</text>
+      <path class="branch" d="M10 345H35 M35 230V460 M35 230H55 M35 460H100 M55 140V320 M55 140H75 M55 320H75 M75 100V180 M75 100H95 M75 180H95 M95 80V120 M95 80H125 M95 120H125 M95 160V200 M95 160H125 M95 200H125 M75 280V360 M75 280H95 M75 360H95 M95 260V300 M95 260H125 M95 300H125 M95 340V380 M95 340H125 M95 380H125 M100 440V480 M100 440H125 M100 480H125"/>
+      <g><circle class="input-dot" cx="125" cy="80" r="5"/><text class="tip mono" x="138" y="87">A</text><text class="tip mono" x="205" y="87">A</text><text class="meta" x="303" y="87">96.8</text><text class="meta" x="460" y="87" text-anchor="end">50000</text></g>
+      <g><circle class="input-dot" cx="125" cy="120" r="5"/><text class="tip mono" x="138" y="127">B</text><text class="tip mono" x="205" y="127">B</text><text class="meta" x="303" y="127">78.4</text><text class="meta" x="460" y="127" text-anchor="end">12000</text></g>
+      <g><circle class="input-dot" cx="125" cy="160" r="5"/><text class="tip mono" x="138" y="167">C</text><text class="tip mono" x="205" y="167">C</text><text class="meta" x="303" y="167">92.3</text><text class="meta" x="460" y="167" text-anchor="end">180000</text></g>
+      <g><circle class="input-dot" cx="125" cy="200" r="5"/><text class="tip mono" x="138" y="207">D</text><text class="tip mono" x="205" y="207">D</text><text class="meta" x="303" y="207">88.7</text><text class="meta" x="460" y="207" text-anchor="end">450000</text></g>
+      <g><circle class="input-dot" cx="125" cy="260" r="5"/><text class="tip mono" x="138" y="267">E</text><text class="tip mono" x="205" y="267">E</text><text class="meta" x="303" y="267">94.6</text><text class="meta" x="460" y="267" text-anchor="end">90000</text></g>
+      <g><circle class="input-dot" cx="125" cy="300" r="5"/><text class="tip mono" x="138" y="307">F</text><text class="tip mono" x="205" y="307">F</text><text class="meta" x="303" y="307">76.9</text><text class="meta" x="460" y="307" text-anchor="end">150000</text></g>
+      <g><circle class="input-dot" cx="125" cy="340" r="5"/><text class="tip mono" x="138" y="347">G</text><text class="tip mono" x="205" y="347">G</text><text class="meta" x="303" y="347">98.2</text><text class="meta" x="460" y="347" text-anchor="end">160000</text></g>
+      <g><circle class="input-dot" cx="125" cy="380" r="5"/><text class="tip mono" x="138" y="387">H</text><text class="tip mono" x="205" y="387">H</text><text class="meta" x="303" y="387">85.1</text><text class="meta" x="460" y="387" text-anchor="end">110000</text></g>
+      <g><circle class="input-dot" cx="125" cy="440" r="5"/><text class="tip mono" x="138" y="447">I</text><text class="tip mono" x="205" y="447">I</text><text class="meta" x="303" y="447">91.5</text><text class="meta" x="460" y="447" text-anchor="end">70000</text></g>
+      <g><circle class="input-dot" cx="125" cy="480" r="5"/><text class="tip mono" x="138" y="487">J</text><text class="tip mono" x="205" y="487">J</text><text class="meta" x="303" y="487">89.8</text><text class="meta" x="460" y="487" text-anchor="end">120000</text></g>
+    </g>
   </g>
 
-  <rect class="gain-best-c" x="972" y="516" width="160" height="72" rx="13"/>
-  <rect class="gain" x="1145" y="516" width="160" height="72" rx="13"/>
-  <text class="gain-name" x="994" y="544">C</text><text class="gain-value-c" x="1040" y="571">2</text>
-  <text class="gain-name" x="1167" y="544">E</text><text class="gain-value" x="1213" y="571">1</text>
-  <rect class="result" x="972" y="615" width="333" height="92" rx="14"/>
-  <text class="result-title" x="994" y="650">Selected: A, C</text>
-  <text class="mono" x="994" y="681">total PD = 2 + 2 = 4</text>
+  <!-- Panel 2: filtering -->
+  <g transform="translate(555 0)">
+    <text class="panel-title" x="0" y="130">2 · Apply metadata filters</text>
+    <text class="panel-note" x="0" y="165">Keep BUSCO ≥ 80 AND num_seq ≤ 200000;</text>
+    <text class="panel-note" x="0" y="190">gray tips show the failed condition.</text>
+    <g transform="translate(0 195)">
+      <text class="head" x="300" y="30">exclusion condition</text>
+      <path class="branch" d="M20 345H60 M60 230V460 M60 230H100 M60 460H180 M100 140V320 M100 140H140 M100 320H140 M140 100V180 M140 100H180 M140 180H180 M180 80V120 M180 80H220 M180 120H220 M180 160V200 M180 160H220 M180 200H220 M140 280V360 M140 280H180 M140 360H180 M180 260V300 M180 260H220 M180 300H220 M180 340V380 M180 340H220 M180 380H220 M180 440V480 M180 440H220 M180 480H220"/>
+      <path class="active-branch" d="M20 345H60 M60 230V460 M60 230H100 M60 460H180 M100 140V320 M100 140H140 M100 320H140 M140 100V180 M140 100H180 M140 180H180 M180 80V100 M180 80H220 M180 160V180 M180 160H220 M140 280V360 M140 280H180 M140 360H180 M180 260V280 M180 260H220 M180 340V380 M180 340H220 M180 380H220 M180 440V480 M180 440H220 M180 480H220"/>
+      <g><circle class="active-dot" cx="220" cy="80" r="7"/><text class="tip mono" x="238" y="87">A</text></g>
+      <g><path class="cross" d="M214 114L226 126M226 114L214 126"/><text class="inactive-text mono" x="238" y="127">B</text><text class="inactive-text" x="300" y="127">BUSCO &lt; 80</text></g>
+      <g><circle class="active-dot" cx="220" cy="160" r="7"/><text class="tip mono" x="238" y="167">C</text></g>
+      <g><path class="cross" d="M214 194L226 206M226 194L214 206"/><text class="inactive-text mono" x="238" y="207">D</text><text class="inactive-text" x="300" y="207">num_seq &gt; 200000</text></g>
+      <g><circle class="active-dot" cx="220" cy="260" r="7"/><text class="tip mono" x="238" y="267">E</text></g>
+      <g><path class="cross" d="M214 294L226 306M226 294L214 306"/><text class="inactive-text mono" x="238" y="307">F</text><text class="inactive-text" x="300" y="307">BUSCO &lt; 80</text></g>
+      <g><circle class="active-dot" cx="220" cy="340" r="7"/><text class="tip mono" x="238" y="347">G</text></g>
+      <g><circle class="active-dot" cx="220" cy="380" r="7"/><text class="tip mono" x="238" y="387">H</text></g>
+      <g><circle class="active-dot" cx="220" cy="440" r="7"/><text class="tip mono" x="238" y="447">I</text></g>
+      <g><circle class="active-dot" cx="220" cy="480" r="7"/><text class="tip mono" x="238" y="487">J</text></g>
+    </g>
+  </g>
+
+  <!-- Panel 3: maximum PD -->
+  <g transform="translate(1060 0)">
+    <text class="panel-title" x="0" y="130">3 · Maximize diversity</text>
+    <text class="panel-note" x="0" y="165">Greedy maximum phylogenetic diversity (PD);</text>
+    <text class="panel-note" x="0" y="190">gray ranks 6–7 continue beyond the n=5 cutoff.</text>
+    <g transform="translate(0 195)">
+      <text class="head" x="305" y="30" text-anchor="middle">BUSCO</text>
+      <text class="head" x="370" y="19" text-anchor="middle">PD</text>
+      <text class="head" x="370" y="42" text-anchor="middle">gain</text>
+      <text class="head" x="438" y="30" text-anchor="middle">order</text>
+      <path class="branch" d="M20 315H60 M60 190V440 M60 190H100 M60 440H180 M100 110V270 M100 110H160 M100 270H140 M160 80V140 M160 80H220 M160 140H220 M140 220V320 M140 220H220 M140 320H180 M180 300V340 M180 300H220 M180 340H220 M180 420V460 M180 420H220 M180 460H220"/>
+      <path class="active-branch" d="M20 315H60 M60 190V440 M60 190H100 M60 440H180 M100 110V270 M100 110H160 M100 270H140 M160 80V140 M160 80H220 M160 140H220 M140 220V320 M140 220H220 M140 320H180 M180 300V320 M180 300H220 M180 420V440 M180 420H220"/>
+      <g><circle class="active-dot" cx="220" cy="80" r="7"/><text class="tip mono" x="238" y="87">A</text><text class="meta" x="292" y="87">96.8</text><text class="meta" x="360" y="87">+3</text><circle class="order" cx="438" cy="80" r="15"/><text class="order-text" x="438" y="80">3</text></g>
+      <g><circle class="active-dot" cx="220" cy="140" r="7"/><text class="tip mono" x="238" y="147">C</text><text class="meta" x="292" y="147">92.3</text><text class="meta" x="360" y="147">+2</text><circle class="order" cx="438" cy="140" r="15"/><text class="order-text" x="438" y="140">5</text></g>
+      <g><circle class="active-dot" cx="220" cy="220" r="7"/><text class="tip mono" x="238" y="227">E</text><text class="meta" x="292" y="227">94.6</text><text class="meta" x="360" y="227">+2</text><circle class="order" cx="438" cy="220" r="15"/><text class="order-text" x="438" y="220">4</text></g>
+      <g><circle class="active-dot" cx="220" cy="300" r="7"/><text class="tip mono" x="238" y="307">G</text><text class="meta" x="292" y="307">98.2</text><text class="meta" x="360" y="307">+4</text><circle class="order" cx="438" cy="300" r="15"/><text class="order-text" x="438" y="300">1</text></g>
+      <g><circle class="inactive-dot" cx="220" cy="340" r="6"/><text class="inactive-text mono" x="238" y="347">H</text><text class="inactive-text" x="292" y="347">85.1</text><text class="inactive-text" x="360" y="347">+1</text><circle class="inactive-order" cx="438" cy="340" r="15"/><text class="inactive-order-text" x="438" y="340">7</text></g>
+      <g><circle class="active-dot" cx="220" cy="420" r="7"/><text class="tip mono" x="238" y="427">I</text><text class="meta" x="292" y="427">91.5</text><text class="meta" x="360" y="427">+4</text><circle class="order" cx="438" cy="420" r="15"/><text class="order-text" x="438" y="420">2</text></g>
+      <g><circle class="inactive-dot" cx="220" cy="460" r="6"/><text class="inactive-text mono" x="238" y="467">J</text><text class="inactive-text" x="292" y="467">89.8</text><text class="inactive-text" x="360" y="467">+2</text><circle class="inactive-order" cx="438" cy="460" r="15"/><text class="inactive-order-text" x="438" y="460">6</text></g>
+    </g>
+  </g>
+
+  <g aria-label="Legend">
+    <line class="active-branch" x1="300" y1="775" x2="330" y2="775"/><circle class="active-dot" cx="342" cy="775" r="7"/>
+    <text class="legend" x="357" y="781">retained in step 2 / selected in step 3</text>
+    <line class="branch" x1="720" y1="775" x2="750" y2="775"/><circle class="inactive-dot" cx="762" cy="775" r="6"/>
+    <text class="legend" x="777" y="781">filtered or not selected</text>
+    <text class="legend" x="250" y="820">numbered circle = greedy order; gray 6–7 are beyond n=5</text>
+    <text class="legend" x="800" y="820">PD = phylogenetic diversity</text>
+    <text class="legend" x="1080" y="820">PD gain = newly covered branch length</text>
+  </g>
 </svg>
