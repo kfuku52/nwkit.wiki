@@ -54,15 +54,15 @@ By default, `nwkit asr` writes all nodes. Observed tips are included with their 
 
 ### asr.tsv
 
-| branch_id | parent | node_type | name | observed_state | is_imputed | map_state | map_probability | p_x | p_y |
+| branch_id | parent | node_class | name | observed_state | is_imputed | map_state | map_probability | p_x | p_y |
 | ---: | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: |
 | 0 | -1 | root |  |  | False | x | 0.6431916099 | 0.6431916099 | 0.3568083901 |
 | 1 | 0 | intnode |  |  | False | x | 0.9670246292 | 0.9670246292 | 0.0329753708 |
 | 2 | 0 | intnode |  |  | False | y | 0.6748946273 | 0.3251053727 | 0.6748946273 |
-| 3 | 1 | tip | A | x | False | x | 1.0000000000 | 1.0000000000 | 0.0000000000 |
-| 4 | 1 | tip | B | x | False | x | 1.0000000000 | 1.0000000000 | 0.0000000000 |
-| 5 | 2 | tip | C | y | False | y | 1.0000000000 | 0.0000000000 | 1.0000000000 |
-| 6 | 2 | tip | D |  | True | y | 0.6431916099 | 0.3568083901 | 0.6431916099 |
+| 3 | 1 | leaf | A | x | False | x | 1.0000000000 | 1.0000000000 | 0.0000000000 |
+| 4 | 1 | leaf | B | x | False | x | 1.0000000000 | 1.0000000000 | 0.0000000000 |
+| 5 | 2 | leaf | C | y | False | y | 1.0000000000 | 0.0000000000 | 1.0000000000 |
+| 6 | 2 | leaf | D |  | True | y | 0.6431916099 | 0.3568083901 | 0.6431916099 |
 
 ## MAP-only output
 
@@ -85,7 +85,7 @@ The output columns are:
 | --- | --- |
 | `branch_id` | Node/branch identifier matching `nwkit nwk2table` traversal order. |
 | `parent` | Parent branch ID, or `-1` for the root. |
-| `node_type` | `root`, `intnode`, or `tip`. |
+| `node_class` | `root`, `intnode`, or `leaf`. |
 | `name` | Node name when available. |
 | `observed_state` | Observed tip state; blank for internal nodes and missing tips. |
 | `is_imputed` | `True` for missing tips. |
@@ -190,7 +190,7 @@ nwkit asr \
 - `--rate FLOAT`: fixed ER rate, or initial rate for SYM/ARD optimization.
 - `--rate-bounds MIN,MAX`: positive optimization bounds for Mk rates.
 - `--root-prior equal|empirical`: prior state frequencies at the root.
-- `--target all|intnode,missing_tip|tip`: node classes to report. The default is `all`; use `intnode,missing_tip` to omit observed tips.
+- `--target all|intnode,missing-leaf|leaf`: comma-separated node classes to report. The default is `all`; use `intnode,missing-leaf` to omit observed leaves. Legacy values `tip` and `missing_tip` remain accepted.
 - `--output probabilities|map`: posterior-probability table or MAP-only table.
 - `--model-out PATH`: optional fitted model metadata TSV.
 - `--tree-out PATH`: optional NHX-annotated Newick output.
@@ -198,3 +198,5 @@ nwkit asr \
 - `--stochastic-map-out PATH`: optional stochastic-map summary TSV.
 - `--n-sim INT`: number of stochastic-map simulations.
 - `--seed INT`: random seed for stochastic mapping.
+
+The `leaf_name` input key and output identifiers follow the shared [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions).

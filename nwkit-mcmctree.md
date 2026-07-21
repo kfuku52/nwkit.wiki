@@ -1,33 +1,33 @@
 ## Overview
 
-**nwkit mcmctree** is a tool to prepare input tree files for **mcmctree** in the [**PAML**](http://web.mit.edu/6.891/www/lab/paml.html) package. This program allows introducing fossil constraints in a command-line interface for the divergence time estimation subsequently done by **mcmctree**. This function has been tested with **PAML 4.9** and supports:
+`nwkit mcmctree` prepares tree input for `mcmctree` in the [PAML](https://github.com/abacus-gene/paml) package. It adds divergence-time constraints selected on the command line and removes incompatible support values and branch lengths. Supported constraint forms are:
 
 * Lower bound
 * Upper bound
 * Pair bound
 * Point estimate
 
-Parameters such as tail probability can be specified. See [PAML MANUAL](http://abacus.gene.ucl.ac.uk/software/pamlDOC.pdf) for details.
+Parameters such as tail probability can also be specified. See the [PAML manual](https://github.com/abacus-gene/paml/blob/master/doc/pamlDOC.pdf) for the constraint syntax interpreted by `mcmctree`.
 
 For `--timetree point` and `--timetree ci`, tip labels are parsed in a species-aware manner. Accepted formats are `GENUS_SPECIES` and `GENUS_SPECIES_SUFFIX`. Fields after the species epithet are ignored when querying taxonomy and timetree.org. Repeated labels for the same species are allowed only when all such tips form a monophyletic clade in the input tree.
 
 ## 1. Introducing pre-selected individual constraints
 
 ### Command
-You can use pipes to add multiple constraints. **--add_header** should be specified only in the final step.
+You can use pipes to add multiple constraints. Specify `--add-header` only in the final step so that the intermediate stream contains Newick alone.
 ```
 nwkit mcmctree \
---left_species Populus_trichocarpa \
---right_species Arabidopsis_thaliana \
---lower_bound 100 \
---upper_bound 120 \
+--left-species Populus_trichocarpa \
+--right-species Arabidopsis_thaliana \
+--lower-bound 100 \
+--upper-bound 120 \
 --infile input.nwk \
 | nwkit mcmctree \
---left_species Aquilegia_coerulea \
---right_species Arabidopsis_thaliana \
---lower_bound 130 \
---upper_bound 130 \
---add_header \
+--left-species Aquilegia_coerulea \
+--right-species Arabidopsis_thaliana \
+--lower-bound 130 \
+--upper-bound 130 \
+--add-header \
 > output.nwk
 ```
 ### input.nwk
@@ -49,7 +49,7 @@ This is a rooted tree in the Newick format. The input tree can contain support v
 
 ### Command
 ```
-nwkit mcmctree --infile input.nwk --timetree ci --add_header --outfile output.nwk
+nwkit mcmctree --infile input.nwk --timetree ci --add-header --outfile output.nwk
 ```
 
 ### input.nwk

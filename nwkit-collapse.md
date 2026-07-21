@@ -10,7 +10,7 @@ This is useful for simplifying weakly supported regions before plotting or downs
 ```
 nwkit collapse -i tree.nwk -o collapsed.nwk \
   --format 0 \
-  --min_support 70
+  --min-support 70
 ```
 
 Internal branches with support smaller than `70` are deleted.
@@ -32,11 +32,11 @@ In this example, the weakly supported `A+B` clade is collapsed and its deleted b
 ### Command
 ```
 nwkit collapse -i tree.nwk -o collapsed.nwk \
-  --max_dist 1e-6
+  --max-dist 1e-6
 ```
 
 Internal branches with branch length less than or equal to the threshold are deleted.
 
 ## Other options
 
-- `--preserve_branch_length yes|no`: when `yes`, the deleted branch length is added to descendant branches
+- `--preserve-branch-length yes|no`: when `yes`, the deleted branch length is added to descendant branches

@@ -145,16 +145,16 @@ nwkit root --method midpoint --infile input.nwk --outfile output.nwk
 
 ## 7. Taxonomy rooting
 
-`--method taxonomy` derives a reference root split from external taxonomic or guide-tree sources and transfers that split onto `--infile`. Sources are tried in the order specified by `--taxonomy_source`. The default is `ncbi,opentree,timetree`.
+`--method taxonomy` derives a reference root split from external taxonomic or guide-tree sources and transfers that split onto `--infile`. Sources are tried in the order specified by `--taxonomy-source`. The default is `ncbi,opentree,timetree`.
 
-When leaf taxids are inferred from tip labels, species-aware parsing expects `GENUS_SPECIES` or `GENUS_SPECIES_SUFFIX` by default. Fields after the species epithet are ignored when resolving species names. If your labels use another convention, provide `--species_regex`. For `timetree` and `opentree`, repeated labels for the same species are allowed only when all such tips form a monophyletic clade in `--infile`.
+When leaf taxids are inferred from tip labels, species-aware parsing expects `GENUS_SPECIES` or `GENUS_SPECIES_SUFFIX` by default. Fields after the species epithet are ignored when resolving species names. If your labels use another convention, provide `--species-regex`, choose another `--species-parser` preset, or provide `--species-map-tsv`. For `timetree` and `opentree`, repeated labels for the same species are allowed only when all such tips form a monophyletic clade in `--infile`.
 
 This mode is strict. A source is accepted only when:
 
 - the source-derived guide tree has exactly two children at the root
 - the corresponding root [bipartition](https://en.wikipedia.org/wiki/Split_(phylogenetics)) exists in `--infile`
 
-If a source fails these conditions, `nwkit root` tries the next source in `--taxonomy_source`. The command exits with an error only when all specified sources fail.
+If a source fails these conditions, `nwkit root` tries the next source in `--taxonomy-source`. The command exits with an error only when all specified sources fail.
 
 ### Command
 ```
@@ -175,19 +175,19 @@ In this example, taxonomy rooting moves the root to the branch separating the an
 
 ### Optional inputs and cache control
 
-- `--taxonomy_source` accepts a comma-separated source chain such as `ncbi,opentree,timetree`.
-- `--taxid_tsv` can be used with the `ncbi` source to provide exact leaf-label-to-taxid mappings. The `leaf_name` column must match the leaf labels in `--infile` exactly.
+- `--taxonomy-source` accepts a comma-separated source chain such as `ncbi,opentree,timetree`.
+- `--taxid-tsv` can be used with the `ncbi` source to provide exact leaf-label-to-taxid mappings. The `leaf_name` column must match the leaf labels in `--infile` exactly.
 - `--rank` limits the highest retained NCBI rank when building the NCBI-derived reference tree.
-- `--download_dir` controls where the ETE4 NCBI taxonomy database is cached when the `ncbi` source is used. `inferred` stores files under `<outfile_dir>/downloads`, or `./downloads` when writing to STDOUT.
+- `--download-dir` controls where the ETE4 NCBI taxonomy database is cached when the `ncbi` source is used. `inferred` stores files under `<outfile_dir>/downloads`, or `./downloads` when writing to standard output.
 
 ### Example with explicit NCBI taxids
 ```
 nwkit root \
 --method taxonomy \
---taxonomy_source ncbi \
---taxid_tsv taxid.tsv \
+--taxonomy-source ncbi \
+--taxid-tsv taxid.tsv \
 --rank no \
---download_dir ./shared_downloads \
+--download-dir ./shared_downloads \
 --infile input.nwk \
 --outfile output.nwk
 ```
@@ -195,5 +195,5 @@ nwkit root \
 ## Custom species parsing
 ```
 nwkit root --method taxonomy --infile input.nwk --outfile output.nwk \
-  --species_regex '^([A-Za-z]+)\.([A-Za-z]+)\|'
+  --species-regex '^([A-Za-z]+)\.([A-Za-z]+)\|'
 ```

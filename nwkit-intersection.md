@@ -73,8 +73,9 @@ ATGAGGTAA
 
 If both tree and sequence output would otherwise go to standard output, set either `--outfile` or `--seqout` to a file path.
 
+Both `--infile2` and `--seqin` may use `-` for standard input, but only one input option in a command may do so. See [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions).
+
 ## Label matching
 
 `--match complete` is the default and requires identical identifiers. `--match prefix` accepts a prefix relation in either direction, and `--match backward` does the same from the end of each identifier. Partial matching can be useful for suffix-bearing labels, but it is less strict than complete matching and should be checked for unintended correspondences.
-
 

@@ -1,9 +1,9 @@
 ## Overview
 `nwkit sanitize` eliminates non-standard Newick flavors and standardizes the format. It performs three operations:
 
-- **Singleton removal** (`--remove_singleton yes`, default): Collapses singleton nodes (internal nodes with only one child). The branch lengths of the singleton and its child are summed.
-- **Polytomy resolution** (`--resolve_polytomy yes`, default: no): Resolves multifurcation (polytomy) nodes into a series of dichotomies with zero-length branches.
-- **Name quoting** (`--name_quote`): Adds quote characters around leaf names. Options: `single`, `double`, or `none` (default).
+- **Singleton removal** (`--remove-singleton yes`, default): collapses singleton nodes (internal nodes with only one child). The branch lengths of the singleton and its child are summed.
+- **Polytomy resolution** (`--resolve-polytomy yes`, default: `no`): resolves multifurcations into a series of dichotomies with zero-length branches.
+- **Name quoting** (`--name-quote`): adds quote characters around leaf names. Values are `single`, `double`, or `none` (default).
 
 ## Examples
 
@@ -13,7 +13,7 @@ In this example, the singleton node between `(a,b)` and the root is collapsed, a
 
 #### Command
 ```
-nwkit sanitize --name_quote single --infile input.nwk --outfile output.nwk
+nwkit sanitize --name-quote single --infile input.nwk --outfile output.nwk
 ```
 
 #### input.nwk
@@ -34,7 +34,7 @@ The singleton `((a:1,b:1):1):1` is collapsed and its branch lengths are summed (
 
 #### Command
 ```
-nwkit sanitize --name_quote double --remove_singleton no --infile input.nwk --outfile output.nwk
+nwkit sanitize --name-quote double --remove-singleton no --infile input.nwk --outfile output.nwk
 ```
 
 This adds double quotes around leaf names while preserving singleton nodes.
@@ -45,7 +45,7 @@ Polytomy nodes (internal nodes with more than 2 children) can be resolved into a
 
 #### Command
 ```
-nwkit sanitize --resolve_polytomy yes --remove_singleton no --infile input.nwk --outfile output.nwk
+nwkit sanitize --resolve-polytomy yes --remove-singleton no --infile input.nwk --outfile output.nwk
 ```
 
 #### input.nwk

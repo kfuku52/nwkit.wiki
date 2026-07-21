@@ -1,5 +1,5 @@
 ## Overview
-`nwkit constrain` generates a species-tree-like Newick file for topological constraint. This is a function created to introduce species-tree-like constraints in phylogenetic trees where horizontal gene transfers involve (see [Fukushima & Pollock (2023)](https://www.nature.com/articles/s41559-022-01932-7)). However, this function should also be useful for a standard species tree inference because it can effectively limit the tree search space, if the rank classification is well-established and unequivocal in taxonomic monophyly.
+`nwkit constrain` generates a species-tree-like Newick tree for use as a topological constraint. It was developed for phylogenetic analyses involving horizontal gene transfer (see [Fukushima & Pollock 2023](https://www.nature.com/articles/s41559-022-01932-7)), but it can also reduce the search space in standard tree inference when the selected taxonomic ranks are reliably monophyletic.
 
 For species-aware matching, leaf labels may be written as `GENUS SPECIES`, `GENUS_SPECIES`, or `GENUS_SPECIES_SUFFIX`. Only the genus and species fields are used for taxonomic lookup; any remaining suffix is preserved in the output but ignored during species-name parsing.
 
@@ -7,7 +7,7 @@ For species-aware matching, leaf labels may be written as `GENUS SPECIES`, `GENU
 
 ### Command
 ```
-nwkit constrain --backbone ncbi --species_list gene_list.txt --rank family --outfile output.nwk
+nwkit constrain --backbone ncbi --species-list gene_list.txt --rank family --outfile output.nwk
 ```
 
 ### gene_list.txt
@@ -51,7 +51,7 @@ In the above example, `--rank family` was specified. If this is changed to `--ra
 
 ### Command
 ```
-nwkit constrain --infile user_tree.nwk --species_list gene_list.txt --backbone user --outfile output.nwk
+nwkit constrain --infile user_tree.nwk --species-list gene_list.txt --backbone user --outfile output.nwk
 ```
 
 ### gene_list.txt
@@ -116,5 +116,6 @@ Ursus_thibetanus_ussuricus__EF681884.1
 ```
 <img width="442" alt="image" src="https://user-images.githubusercontent.com/19270515/223768270-d99af348-f005-46c7-a798-9d6c5884d3a3.png">
 
-## Combining NCBI Taxonomy and user-provided tree to improve phylogenetic resolution
-In the above example, `--backbone user` was specified. By specifying `--backbone ncbi_user` instead (and combined with `--rank`), multifurcations may be resolved by additionally introducing the rank information in NCBI Taxonomy.
+## Combining NCBI Taxonomy and a user-provided tree
+
+The second example uses `--backbone user`, which preserves the resolution present in the supplied tree. Use `--backbone ncbi_user` together with `--rank` to add compatible NCBI Taxonomy ranks and potentially resolve multifurcations. The added resolution reflects the selected taxonomy and should be treated as a constraint assumption, not as evidence inferred from the sequence data.

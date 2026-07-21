@@ -39,3 +39,5 @@ nwkit table2nwk -i tree.tsv -o tree.nwk \
 ```
 
 When `--outformat auto` is used, NWKIT chooses a suitable Newick format based on whether the table defines internal support values or internal node names.
+
+`branch_id` values must be unique integers, every non-root `parent` must exist, the graph must be acyclic and connected, and exactly one row must have `parent = -1`. See [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions) for the complete shared schema summary.

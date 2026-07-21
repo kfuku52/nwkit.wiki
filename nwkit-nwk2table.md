@@ -43,3 +43,4 @@ nwkit nwk2table -i tree.nwk -o tree.tsv \
 
 - `parent = -1` indicates the root row
 - `support` is blank when the tree does not define a meaningful internal support value
+- `branch_id` uses the shared 0-based level-order node numbering described in [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions)

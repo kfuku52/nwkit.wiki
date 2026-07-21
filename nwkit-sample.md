@@ -19,7 +19,7 @@ The command follows three stages:
 | Preserve as much branch-length diversity as possible | `max-pd` (default) | Largest amount of branch length not yet covered by selected leaves | Deterministic tie-breaker only |
 | Keep the highest-priority records | `ranked` | Position after filtering and ranking | Primary selection rule |
 
-Both methods prune the output tree to the selected leaves while preserving path lengths. The optional `--output-table` records `pd_gain` and `pd_total`; with `ranked`, these values describe the selected set but do not influence it.
+Both methods prune the output tree to the selected leaves while preserving path lengths. The optional `--report` records `pd_gain` and `pd_total`; with `ranked`, these values describe the selected set but do not influence it.
 
 ## Quick start: sample from a tree
 
@@ -60,7 +60,7 @@ This example starts with 10 leaves, applies two quality filters, and selects 5 p
 
 ### trait.tsv
 
-The metadata file is tab-delimited. The first column must be named exactly `leaf_name`, and its values must match leaf names in the input tree. Other columns may be referenced by `--filter` and `--rank`.
+The metadata file is tab-delimited. It must contain a column named exactly `leaf_name`, whose values match leaf names in the input tree. Other columns may be referenced by `--filter` and `--rank`.
 
 ```text
 leaf_name	busco_complete_pct	num_seq
@@ -85,7 +85,7 @@ nwkit sample \
   --infile input.nwk \
   --trait trait.tsv \
   --outfile sampled.nwk \
-  --output-table sampled.tsv \
+  --report sampled.tsv \
   --n 5 \
   --method max-pd \
   --filter busco_complete_pct:ge:80 \
@@ -142,7 +142,7 @@ nwkit sample \
   --infile input.nwk \
   --trait trait.tsv \
   --outfile ranked.nwk \
-  --output-table ranked.tsv \
+  --report ranked.tsv \
   --n 5 \
   --method ranked \
   --filter busco_complete_pct:ge:80 \
@@ -204,10 +204,12 @@ This means “prefer fewer sequences; if sequence counts are equal, prefer highe
 - `-o, --outfile PATH`: Output Newick tree pruned to the selected leaves.
 - `--n INT`: Number of leaves to select. Default: `1`.
 - `--method max-pd|ranked`: Selection method. Default: `max-pd`.
-- `--trait PATH`: Optional metadata TSV. When supplied, it must contain a non-empty, unique `leaf_name` column. Every listed name must occur in the input tree. Tree leaves omitted from the table are treated as having missing metadata and therefore fail filters on missing values.
+- `--trait PATH`: Optional metadata TSV. When supplied, it must contain a non-empty, unique `leaf_name` column. Table-only rows and tree-only leaves follow `--unmatched`; tree-only leaves are retained with missing metadata and therefore fail filters on missing values.
 - `--filter COLUMN:OP:VALUE`: Candidate filter. Repeat to combine conditions with AND.
 - `--rank COLUMN:asc|desc`: Candidate priority. Repeat to define successive tie-break keys.
 - `--allow-fewer yes|no`: Allow fewer than `--n` leaves if too few pass the filters. Default: `no`.
-- `--output-table PATH`: Optional TSV report containing selection order, PD values, and copied metadata.
+- `--report PATH`: Optional TSV report containing selection order, PD values, and copied metadata.
 
 Run `nwkit sample --help` for common tree-format, quoted-name, and provenance-audit options.
+
+The metadata table follows the shared `leaf_name`, missing-value, and unmatched-row rules described in [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions). The former `--output-table` name remains a deprecated compatibility alias for `--report`.

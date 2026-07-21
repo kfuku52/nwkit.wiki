@@ -1,29 +1,40 @@
 ## Overview
-`nwkit dist` calculates topological distances between two trees that have the same set of tip names.
 
-## Examples
+`nwkit dist` calculates the rooted Robinson–Foulds (RF) distance between two trees. Both inputs must be rooted and must contain the same unique, non-empty leaf labels. Branch lengths and node names do not affect the RF distance.
+
+Use [`nwkit diff`](https://github.com/kfuku52/nwkit/wiki/nwkit-diff) instead when you need to inspect which clades, values, properties, taxon sets, or root splits differ.
+
+## Example
 
 ### Command
-```
-nwkit dist --infile input1.nwk --infile2 input2.nwk
+
+```bash
+nwkit dist \
+  --infile tree1.nwk \
+  --infile2 tree2.nwk \
+  --outfile distance.tsv
 ```
 
-### input1.nwk
-```
-((Danio_rerio_ENSDARG00000100798:0.8044372294,(((((Danio_rerio_ENSDARG00000103943:0.0009448852,Danio_rerio_ENSDARG00000099418:2.0264e-06):0.4494101957,Danio_rerio_ENSDARG00000099521:0.4957661738):0.2564825853,Danio_rerio_ENSDARG00000102549:0.769510673):0.0738909462,((((Danio_rerio_ENSDARG00000102489:0.0016576708,Danio_rerio_ENSDARG00000100925:2.2364e-06):0.5421548561,(Danio_rerio_ENSDARG00000089651:2.9583e-06,Danio_rerio_ENSDARG00000103401:0.0003327676):0.5234047729):0.1151183549,(Danio_rerio_ENSDARG00000105300:0.4699990106,((Danio_rerio_ENSDARG00000099710:0.0013870373,Danio_rerio_ENSDARG00000100234:0.0025704758):0.396859236,Danio_rerio_ENSDARG00000103841:0.420570403):0.0911460587):0.1174671672):0.5857763176,(((((Danio_rerio_ENSDARG00000105157:0.0016517267,Danio_rerio_ENSDARG00000101505:2.2387e-06):0.3585710542,Danio_rerio_ENSDARG00000102429:0.4647120183):0.0579684019,((Danio_rerio_ENSDARG00000101795:0.0048915857,Danio_rerio_ENSDARG00000102112:2.3973e-06):0.3682568383,Gadus_morhua_ENSGMOG00000001470:0.4325059286):0.065146268):0.0641645982,Danio_rerio_ENSDARG00000098779:0.4044100403):0.1743594996,((Danio_rerio_ENSDARG00000104855:0.0082265785,Danio_rerio_ENSDARG00000104067:0.0020280017):0.5386213323,(Danio_rerio_ENSDARG00000098323:2.1205e-06,Danio_rerio_ENSDARG00000100303:0.0029424137):0.600922462):0.1524987331):0.7220525282):0.4980944821):0.0428838065,(Danio_rerio_ENSDARG00000088493:0.4864962549,Danio_rerio_ENSDARG00000103249:0.4534218717):0.1719761715):0.1426994824):0.275287038,((Xenopus_tropicalis_ENSXETG00000002021:0.2910794532,Xenopus_tropicalis_ENSXETG00000031149:0.2757747777):0.4209727416,Xenopus_tropicalis_ENSXETG00000031094:0.6686195444):0.275287038);
-```
-<img width="319" alt="image" src="https://user-images.githubusercontent.com/19270515/223773086-152ab9e3-ced3-4263-93e2-b7d77676e357.png">
+### tree1.nwk
 
-### input2.nwk
+```text
+((A:1,B:1):1,(C:1,D:1):1);
 ```
-((((((Danio_rerio_ENSDARG00000099521:0.487004,(Danio_rerio_ENSDARG00000099418:1e-06,Danio_rerio_ENSDARG00000103943:0.000889)n35:0.431913)n38:0.257627,Danio_rerio_ENSDARG00000102549:0.777339)n41:0.075529,((((Danio_rerio_ENSDARG00000100925:1e-06,Danio_rerio_ENSDARG00000102489:0.001572)n44:0.534811,(Danio_rerio_ENSDARG00000103401:0.000319,Danio_rerio_ENSDARG00000089651:1e-06)n47:0.522245)n50:0.125951,(Danio_rerio_ENSDARG00000105300:0.449822,((Danio_rerio_ENSDARG00000100234:0.002427,Danio_rerio_ENSDARG00000099710:0.001343)n53:0.387586,Danio_rerio_ENSDARG00000103841:0.405965)n56:0.098549)n59:0.110601)n62:0.615062,((((((Danio_rerio_ENSDARG00000101505:1e-06,Danio_rerio_ENSDARG00000105157:0.001564)n65:0.359105,(Danio_rerio_ENSDARG00000102112:1e-06,Danio_rerio_ENSDARG00000101795:0.004604)n68:0.357884)n71:0.054209,Danio_rerio_ENSDARG00000102429:0.463278)n74:0.035075,Gadus_morhua_ENSGMOG00000001470:0.422558)n77:0.05473,Danio_rerio_ENSDARG00000098779:0.38942)n80:0.169932,((Danio_rerio_ENSDARG00000104067:0.001974,Danio_rerio_ENSDARG00000104855:0.007683)n83:0.519938,(Danio_rerio_ENSDARG00000100303:0.0028,Danio_rerio_ENSDARG00000098323:1e-06)n86:0.593412)n89:0.160459)n92:0.742952)n95:0.532705)n98:0.055957,(Danio_rerio_ENSDARG00000103249:0.451966,Danio_rerio_ENSDARG00000088493:0.481649)n101:0.168137)n104:0.16289,Danio_rerio_ENSDARG00000100798:0.835645)n107:0.299861,((Xenopus_tropicalis_ENSXETG00000031149:0.28136,Xenopus_tropicalis_ENSXETG00000002021:0.286106)n29:0.474669,Xenopus_tropicalis_ENSXETG00000031094:0.716477)n32:0.299861)n217:0;
-```
-<img width="317" alt="image" src="https://user-images.githubusercontent.com/19270515/223773158-55a4e92a-a7bd-495f-92f3-f99601f152cd.png">
 
-### stdout
-- `rf_dist`: Robinson-Foulds distance ([Robinson & Foulds, 1981, Math Biosci 53: 131-147](https://doi.org/10.1016/0025-5564(81)90043-2))
-- `max_rf_dist`: The maximum Robinson-Foulds distance within the tree
+### tree2.nwk
+
+```text
+((A:1,C:1):1,(B:1,D:1):1);
 ```
+
+### distance.tsv
+
+```tsv
 rf_dist	max_rf_dist
-4	54
+4	4
 ```
+
+- `rf_dist` is the rooted Robinson–Foulds distance ([Robinson and Foulds 1981](https://doi.org/10.1016/0025-5564(81)90043-2)).
+- `max_rf_dist` is the maximum RF distance for the two trees after applying the comparison rules.
+
+The result is written to standard output when `--outfile -` is used or omitted.

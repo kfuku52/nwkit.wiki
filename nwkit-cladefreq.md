@@ -6,7 +6,7 @@ The output is a tab-separated table with the clade leaf set, clade size, weighte
 
 ![Three rooted phylogenetic trees are summarized into clade frequencies, which also determine the support values and retained clades of a consensus tree.](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/tree-collection-consensus-cladefreq.svg)
 
-*Figure 1. From a tree collection to clade frequencies and consensus support. Clades `{A,B}` and `{C,D}` occur in two of three trees, whereas `{A,C}` and `{B,D}` occur once. `nwkit cladefreq` reports all four frequencies; the default `nwkit consensus` analysis retains the compatible clades above `--min_freq 0.5` and writes their 66.7% frequencies as support.*
+*Figure 1. From a tree collection to clade frequencies and consensus support. Clades `{A,B}` and `{C,D}` occur in two of three trees, whereas `{A,C}` and `{B,D}` occur once. `nwkit cladefreq` reports all four frequencies; the default `nwkit consensus` analysis retains the compatible clades above `--min-freq 0.5` and writes their 66.7% frequencies as support.*
 
 ## Basic example
 
@@ -26,7 +26,7 @@ The input may contain multiple Newick trees in one file, one after another.
 
 ### Example output (`cladefreq.tsv`)
 
-| leaf_set | num_leaves | weight_sum | frequency |
+| descendant_taxa | num_taxa | weight_sum | frequency |
 | --- | --- | --- | --- |
 | A,B | 2 | 2.0 | 66.66666666666666 |
 | C,D | 2 | 2.0 | 66.66666666666666 |
@@ -38,7 +38,7 @@ The input may contain multiple Newick trees in one file, one after another.
 ### Command
 ```
 nwkit cladefreq -i trees.nwk -o cladefreq.tsv \
-  --weight_tsv weights.tsv
+  --weight-tsv weights.tsv
 ```
 
 The weight table must contain a `weight` column and may optionally contain a 1-based `tree_id` column.
@@ -55,4 +55,7 @@ When a reference tree is provided, `in_reference` and `reference_support` column
 
 ## Other options
 
-- `--support_scale percent|proportion`: report clade frequencies as percentages or proportions
+- `--support-scale percent|proportion`: report clade frequencies as percentages or proportions
+- `--threads INT`: parse and summarize input trees with the requested number of workers
+
+`descendant_taxa` is a deterministic, comma-separated taxon set. See [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions) for the shared output vocabulary.

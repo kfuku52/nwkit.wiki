@@ -1,20 +1,23 @@
 ## Overview
-`nwkit skim` identifies clades with shared trait values and samples a specified number of leaves from each clade. 
+`nwkit skim` identifies clades with shared trait values and samples a specified number of leaves from each clade.
+
+The trait table must be tab-delimited with a unique, non-empty `leaf_name` key. Use `--seed` when random choices or ties must be reproducible.
 
 ## 1. Sample one leaf per clade with the same trait value
 
 ### Command
 ```
 nwkit skim \
-	--infile input.nwk \
-	--outfile output.nwk \
-	--trait trait.tsv \
-	--retain_per_clade 1 \
-	--group_by 'photosynthesis_pathway' \
-	--prioritize_non_missing 'yes' \
-	--filter_by 'busco_completeness' \
-	--filter_mode 'descending' \
-	--output_groupfile 'yes'
+  --infile input.nwk \
+  --outfile output.nwk \
+  --trait trait.tsv \
+  --retain-per-clade 1 \
+  --group-by photosynthesis_pathway \
+  --prioritize-non-missing yes \
+  --filter-by busco_completeness \
+  --filter-mode descending \
+  --group-table-prefix output \
+  --seed 1
 ```
 
 ### input.nwk
@@ -68,6 +71,7 @@ nwkit skim \
 |Panicum_bisulcatum|C3|58.7|7|
 |Panicum_coloratum|C4|57.3|8|
 |Panicum_hallii|C4|69.2|9|
+
 ### output.sampled.tsv
 
 | leaf_name           | photosynthesis_pathway | busco_completeness | group |
@@ -88,16 +92,17 @@ nwkit skim \
 
 ```bash
 nwkit skim \
-	--infile input.nwk \
-	--outfile output.nwk \
-	--trait trait.tsv \
-	--retain_per_clade 1 \
-	--group_by 'photosynthesis_pathway' \
-	--prioritize_non_missing 'yes' \
-	--filter_by 'busco_completeness' \
-	--filter_mode 'descending' \
-	--only_contrastive_clades 'yes' \ # Return only contrastive clades
-	--output_groupfile 'yes'
+  --infile input.nwk \
+  --outfile output.nwk \
+  --trait trait.tsv \
+  --retain-per-clade 1 \
+  --group-by photosynthesis_pathway \
+  --prioritize-non-missing yes \
+  --filter-by busco_completeness \
+  --filter-mode descending \
+  --only-contrastive-clades yes \
+  --group-table-prefix output \
+  --seed 1
 ```
 
 ### output.nwk
@@ -127,6 +132,7 @@ nwkit skim \
 | Panicum_bisulcatum      | C3                     | 58.7               | 7     | 1                 |
 | Panicum_coloratum       | C4                     | 57.3               | 8     | 1                 |
 | Panicum_hallii          | C4                     | 69.2               | 9     | 1                 |
+
 ### output.sampled.tsv
 
 |leaf_name|photosynthesis_pathway|busco_completeness|group|contrastive_clade|
@@ -137,3 +143,6 @@ nwkit skim \
 |Panicum_coloratum|C4|57.3|8|1|
 |Panicum_hallii|C4|69.2|9|1|
 
+`--group-table-prefix output` creates `output.all.tsv` and `output.sampled.tsv`, the two tables shown above. The historical `--output-groupfile yes` form remains a deprecated compatibility interface.
+
+Trait-table missing values and unmatched leaves follow the shared [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions).

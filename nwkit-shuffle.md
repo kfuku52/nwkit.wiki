@@ -6,7 +6,7 @@
 
 ### Command
 ```
-nwkit shuffle --infile input.nwk --outfile output.nwk --label yes --branch_length no --topology yes
+nwkit shuffle --infile input.nwk --outfile output.nwk --label yes --branch-length no --topology yes
 ```
 
 ### input.nwk
@@ -32,3 +32,5 @@ nwkit shuffle --infile input.nwk --outfile output.nwk --label yes --branch_lengt
 (((Cephalotus_follicularis_Cfol-v3-04239:0.108866,(Cephalotus_follicularis_Cfol-v3-15267:0.101605,Cephalotus_follicularis_Cfol-v3-19081:0.021102):0.09287):0.264804,((Populus_trichocarpa_Potri.001G120200.1:0.063825,(Populus_trichocarpa_Potri.009G000100.1:0.143862,Populus_trichocarpa_Potri.014G066700.1:0.066738):0.256491):0.264804,((Populus_trichocarpa_Potri.002G145100.1:0.15491,(Populus_trichocarpa_Potri.001G214700.2:0.115914,(Oryza_sativa_LOC-Os07g38410.1:0.115914,(Arabidopsis_thaliana_AT1G69180.1:0.021102,Arabidopsis_thaliana_AT2G26580.1:0.052659):0.266657):0.237149):0.11244):0.595599,((Arabidopsis_thaliana_AT1G08465.1:0.237723,Populus_trichocarpa_Potri.003G112800.1:0.048684):0.051013,(Populus_trichocarpa_Potri.008G097800.1:0.123537,Cephalotus_follicularis_Cfol-v3-07401:0.048684):0.108866):0.057203):0.15491):0.330355):0.50575,((Populus_trichocarpa_Potri.016G067300.2:0.237149,(Cephalotus_follicularis_Cfol-v3-28822:0.057203,Oryza_sativa_LOC-Os07g06620.2:0.083041):0.189098):0.066738,((Oryza_sativa_LOC-Os10g36420.1:0.143862,Populus_trichocarpa_Potri.018G129800.1:0.051013):0.189098,((Populus_trichocarpa_Potri.010G042400.3:0.265871,Oryza_sativa_LOC-Os03g44710.2:0.595599):0.022676,((Arabidopsis_thaliana_AT1G23420.1:0.229394,(Populus_trichocarpa_Potri.008G189000.1:0.266657,(Oryza_sativa_LOC-Os03g11600.1:0.022676,(Cephalotus_follicularis_Cfol-v3-25951:0.123537,Cephalotus_follicularis_Cfol-v3-04540:0.226581):0.036573):0.229394):0.063825):0.09287,(Arabidopsis_thaliana_AT4G00180.1:0.330355,(Oryza_sativa_LOC-Os02g42950.1:0.101605,(Populus_trichocarpa_Potri.006G067800.1:0.50575,(Arabidopsis_thaliana_AT2G45190.1:0.265871,(Oryza_sativa_LOC-Os12g42610.1:0.256958,Oryza_sativa_LOC-Os04g45330.1:0.057497):0.11244):0.164307):0.036573):0.256491):0.164307):0.226581):0.057497):0.052659):0.237723):0;
 ```
 <img width="367" alt="image" src="https://user-images.githubusercontent.com/19270515/224155102-fbb64918-2726-4213-9537-d3b4d340c48d.png">
+
+Use `--seed INT` to reproduce a shuffle. Without a seed, repeated runs intentionally produce different results.

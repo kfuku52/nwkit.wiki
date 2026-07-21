@@ -42,9 +42,9 @@ B	Beta
 The audit contains three complete JSON objects. Selecting only the command, version, and status fields gives:
 
 ```json
-{"command":"sanitize","nwkit_version":"0.29.0","status":"ok"}
-{"command":"rename","nwkit_version":"0.29.0","status":"ok"}
-{"command":"rescale","nwkit_version":"0.29.0","status":"ok"}
+{"command":"sanitize","nwkit_version":"0.31.0","status":"ok"}
+{"command":"rename","nwkit_version":"0.31.0","status":"ok"}
+{"command":"rescale","nwkit_version":"0.31.0","status":"ok"}
 ```
 
 `--audit` requires a file path; `--audit -` is rejected because standard output is reserved for the command's primary result. Missing parent directories are created, and existing audit files are appended rather than overwritten.
@@ -59,7 +59,7 @@ The current schema is `nwkit-audit-v1`. Each record contains:
 - external-resource settings such as download directory, taxonomy source, rank, and species parser;
 - input file paths, byte counts, and SHA-256 hashes;
 - a primary-input summary including Newick format interpretation, ambiguity, tree count, first-tree tip count, and structural rootedness when available;
-- standard-input byte count and SHA-256 hash when the primary input is piped;
+- standard-input byte count, SHA-256 hash, and owning input argument when any supported input is piped;
 - output file or directory paths, sizes, file counts where applicable, and SHA-256 hashes;
 - standard-output byte count and SHA-256 hash;
 - warnings and up to 500 standard-error message lines.
@@ -76,6 +76,8 @@ The JSONL audit records execution provenance. Operation-specific TSV reports rec
 - `validate --outfile` describes input conditions and issues.
 
 For a reconstructable workflow, retain both layers with the output: the audit answers “what command ran on which bytes?”, while the report answers “why was this clade or value accepted, skipped, or rejected?”
+
+See [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions) for the single-standard-input rule and shared report vocabulary.
 
 ## Sharing considerations
 

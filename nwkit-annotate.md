@@ -74,4 +74,6 @@ Missing values are ignored during aggregation. `--missing-values CSV` controls w
 
 ## Annotation report
 
-`--report PATH` writes a TSV with node identifier and class, descendant taxa, input column, output property, aggregation method, value, status, and reason. Statuses distinguish attached, aggregated, missing, not aggregated, and unmatched values. Retaining the report makes table joins and clade-level summaries inspectable without parsing the output Newick.
+`--report PATH` writes a TSV with `branch_id`, `node_class`, `descendant_taxa`, input column, output property, aggregation method, value, status, and reason. Statuses distinguish attached, aggregated, missing, not aggregated, and unmatched values. Retaining the report makes table joins and clade-level summaries inspectable without parsing the output Newick.
+
+`leaf_name` and missing-value handling follow the shared [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions).

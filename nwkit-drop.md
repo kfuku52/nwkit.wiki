@@ -1,13 +1,13 @@
 ## Overview
-`nwkit drop` removes information on specified nodes and/or branches.
+`nwkit drop` removes selected node or branch values while retaining the tree topology.
 
 - `--name yes` drops node labels
 - `--support yes` drops support values
 - `--length yes` drops branch lengths
 
-... of all, root, internal, or terminal branches/nodes depending on the `--target` option.
+`--target all|root|leaf|intnode` restricts the operation to the requested node class.
 
-The `--fill` option can replace the dropped values with a specified string instead of removing them entirely.
+`--fill` replaces selected values with a specified string or number instead of leaving them empty.
 
 ## Examples
 

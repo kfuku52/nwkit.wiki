@@ -33,9 +33,9 @@ The actual report also includes parser information, support counts, rooted/ultra
 ### Command
 ```
 nwkit validate -i trees.nwk -o validate.tsv \
-  --require_rooted yes \
-  --require_ultrametric yes \
-  --require_binary yes
+  --require-rooted yes \
+  --require-ultrametric yes \
+  --require-binary yes
 ```
 
 ## Checking support and parser-related issues
@@ -43,9 +43,9 @@ nwkit validate -i trees.nwk -o validate.tsv \
 ### Command
 ```
 nwkit validate -i trees.nwk -o validate.tsv \
-  --require_all_support yes \
-  --require_unambiguous_format yes \
-  --require_unquoted_names yes
+  --require-all-support yes \
+  --require-unambiguous-format yes \
+  --require-unquoted-names yes
 ```
 
 ## Species-aware validation
@@ -53,13 +53,15 @@ nwkit validate -i trees.nwk -o validate.tsv \
 ### Command
 ```
 nwkit validate -i trees.nwk -o validate.tsv \
-  --check_species yes
+  --check-species yes
 ```
 
 This checks whether tip labels can be parsed as species labels and whether repeated species labels are monophyletic.
 
 ## Other options
 
-- `--require_same_leaf_set yes|no`: for multiple trees, require all trees to share the same leaf set
-- `--require_same_rooting yes|no`: for multiple trees, require all trees to have the same rooted/unrooted status
-- `--fail_on_issue yes|no`: exit with a non-zero status when any issue is reported
+- `--require-same-leaf-set yes|no`: for multiple trees, require all trees to share the same leaf set
+- `--require-same-rooting yes|no`: for multiple trees, require the same rooted/unrooted status and, when rooted, the same root bipartition
+- `--fail-on-issue yes|no`: write the complete report and then exit nonzero when any issue is reported
+
+`--format auto-strict` is useful when ambiguous unquoted numeric internal labels should fail during parsing rather than be resolved automatically.

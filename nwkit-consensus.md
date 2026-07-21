@@ -4,7 +4,7 @@
 
 ![Three rooted phylogenetic trees are summarized into clade frequencies, which also determine the support values and retained clades of a consensus tree.](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/tree-collection-consensus-cladefreq.svg)
 
-*Figure 1. Building a supported consensus from repeated clades. Clades `{A,B}` and `{C,D}` occur in two of three input trees and exceed the default `--min_freq 0.5`; the conflicting `{A,C}` and `{B,D}` clades occur once and are excluded. The retained clade frequencies become branch support values in the consensus tree.*
+*Figure 1. Building a supported consensus from repeated clades. Clades `{A,B}` and `{C,D}` occur in two of three input trees and exceed the default `--min-freq 0.5`; the conflicting `{A,C}` and `{B,D}` clades occur once and are excluded. The retained clade frequencies become branch support values in the consensus tree.*
 
 ## Basic example
 
@@ -13,7 +13,7 @@
 nwkit consensus -i trees.nwk -o consensus.nwk
 ```
 
-By default, `nwkit consensus` uses the greedy consensus rule with `--min_freq 0.5`.
+By default, `nwkit consensus` uses the greedy consensus rule with `--min-freq 0.5`.
 
 ### Example input (`trees.nwk`)
 ```text
@@ -43,14 +43,14 @@ nwkit consensus -i trees.nwk -o consensus.nwk \
 
 - `strict`: keep only clades present in all trees
 - `majority`: keep clades with frequency greater than `0.5`
-- `greedy`: keep compatible clades above `--min_freq`
+- `greedy`: keep compatible clades above `--min-freq`
 
 ## Branch lengths in the consensus tree
 
 ### Command
 ```
 nwkit consensus -i trees.nwk -o consensus.nwk \
-  --branch_length mean
+  --branch-length mean
 ```
 
 Use `mean` or `median` to aggregate branch lengths across matching branches. Use `none` to omit them.
@@ -60,7 +60,7 @@ Use `mean` or `median` to aggregate branch lengths across matching branches. Use
 ### Command
 ```
 nwkit consensus -i trees.nwk -o consensus.nwk \
-  --weight_tsv weights.tsv
+  --weight-tsv weights.tsv
 ```
 
 ## Transfer support to a reference tree
@@ -75,5 +75,6 @@ This mode keeps the reference topology and writes consensus support values to it
 
 ## Other options
 
-- `--support_scale percent|proportion`: scale used for output support values
-- `--min_freq FLOAT`: minimum clade frequency used in greedy mode
+- `--support-scale percent|proportion`: scale used for output support values
+- `--min-freq FLOAT`: minimum clade frequency used in greedy mode
+- `--threads INT`: parse and summarize input trees with the requested number of workers

@@ -19,7 +19,7 @@ When no trait table is provided, groups are inferred from the configured species
 ```
 nwkit monophyly -i tree.nwk -o monophyly.tsv \
   --trait traits.tsv \
-  --group_by habitat
+  --group-by habitat
 ```
 
 The trait table must contain a `leaf_name` column and the selected grouping column.
@@ -31,7 +31,7 @@ The trait table must contain a `leaf_name` column and the selected grouping colu
 
 ### Example input (`traits.tsv`)
 
-| leaf_name | group |
+| leaf_name | habitat |
 | --- | --- |
 | A | x |
 | B | x |
@@ -41,7 +41,7 @@ The trait table must contain a `leaf_name` column and the selected grouping colu
 
 ### Example output (`monophyly.tsv`)
 
-| group | status | is_monophyletic | num_target_leaves | num_mrca_leaves | num_intruder_leaves | target_leaves | intruder_leaves |
+| group | status | is_monophyletic | num_target_taxa | num_mrca_taxa | num_intruder_taxa | target_taxa | intruder_taxa |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | x | monophyletic | True | 2 | 2 | 0 | A,B |  |
 | y | polyphyletic | False | 2 | 5 | 3 | C,E | A,B,D |
@@ -53,10 +53,12 @@ The trait table must contain a `leaf_name` column and the selected grouping colu
 ```
 nwkit monophyly -i tree.nwk -o monophyly.tsv \
   --trait traits.tsv \
-  --group_by habitat \
+  --group-by habitat \
   --unrooted yes
 ```
 
 ## Other options
 
-- `--fail_on_non_monophyly yes|no`: exit with a non-zero status when any group is not monophyletic
+- `--fail-on-non-monophyly yes|no`: exit with a non-zero status when any group is not monophyletic
+
+The trait table and output taxon-set columns follow the shared [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions).

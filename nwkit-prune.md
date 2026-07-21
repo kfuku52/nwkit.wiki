@@ -1,6 +1,6 @@
 ## Overview
 
-`nwkit prune` removes specified tips (or leaves). Tips are selected by a regular expression (`--pattern`). With `--invert_match yes`, unmatched tips are removed instead (i.e., only matched tips are kept).
+`nwkit prune` removes leaves selected by a regular expression (`--pattern`). With `--invert-match yes`, unmatched leaves are removed instead, so only matched leaves are kept.
 
 ## Examples
 
@@ -25,13 +25,13 @@ nwkit prune --infile input.nwk --outfile output.nwk --pattern "B1|C2"
 
 Tips `B1` and `C2` are removed. The remaining tips and branch lengths are preserved.
 
-### 2. Keep only matching tips with --invert_match
+### 2. Keep only matching leaves with `--invert-match`
 
-With `--invert_match yes`, tips that do **not** match the pattern are removed, effectively keeping only the matched tips.
+With `--invert-match yes`, leaves that do **not** match the pattern are removed, effectively keeping only the matched leaves.
 
 #### Command
 ```
-nwkit prune --infile input.nwk --outfile output.nwk --pattern "A.*|B.*" --invert_match yes
+nwkit prune --infile input.nwk --outfile output.nwk --pattern "A.*|B.*" --invert-match yes
 ```
 
 #### input.nwk

@@ -1,11 +1,11 @@
 ## Overview
 `nwkit subtree` generates a subtree Newick file. The subtree is defined by the most recent common ancestor (MRCA) of the specified tips.
 
-- `--left_leaf` and `--right_leaf` specify two tips whose MRCA defines the subtree
-- `--leaves` specifies a comma-separated list of tips (alternative to `--left_leaf`/`--right_leaf`)
+- `--left-leaf` and `--right-leaf` specify two leaves whose MRCA defines the subtree
+- `--leaves` specifies a comma-separated list of leaves (an alternative to `--left-leaf` and `--right-leaf`)
 - `--orthogroup yes` extracts orthogroup(s) containing all seed genes, using duplication confidence scores to identify orthologous clades
 
-For `--orthogroup yes`, species-aware parsing expects leaf labels of the form `GENUS_SPECIES` or `GENUS_SPECIES_SUFFIX` by default. Fields after the species epithet are ignored when assigning species identities to tips. If your labels use a different convention, provide `--species_regex`.
+For `--orthogroup yes`, species-aware parsing expects leaf labels of the form `GENUS_SPECIES` or `GENUS_SPECIES_SUFFIX` by default. Fields after the species epithet are ignored when assigning species identities to leaves. If your labels use a different convention, provide `--species-regex`, choose another `--species-parser` preset, or provide `--species-map-tsv`.
 
 ## Examples
 
@@ -13,7 +13,7 @@ For `--orthogroup yes`, species-aware parsing expects leaf labels of the form `G
 
 #### Command
 ```
-nwkit subtree --left_leaf a --right_leaf c --infile input.nwk --outfile output.nwk
+nwkit subtree --left-leaf a --right-leaf c --infile input.nwk --outfile output.nwk
 ```
 
 #### input.nwk
@@ -54,5 +54,5 @@ The MRCA of all specified tips (`a`, `b`, `c`) defines the subtree.
 ## Custom species parsing
 ```
 nwkit subtree --leaves GENE1,GENE2 --orthogroup yes --infile input.nwk --outfile output.nwk \
-  --species_regex '^([A-Za-z]+)\.([A-Za-z]+)\|'
+  --species-regex '^([A-Za-z]+)\.([A-Za-z]+)\|'
 ```
