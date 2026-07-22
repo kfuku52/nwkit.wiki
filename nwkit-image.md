@@ -1,132 +1,146 @@
 ## Overview
-`nwkit image` retrieves representative media for species in a Newick tree and writes image files plus machine-readable metadata.
 
-Leaf names are interpreted as `GENUS_SPECIES[_...]` by default. If your labels use another convention, choose a `--species-parser` preset, provide `--species-regex`, or supply an explicit `--species-map-tsv`.
+`nwkit image` retrieves representative media for species in a Newick tree. It parses a taxonomy query from each leaf, searches supported providers in a configurable priority order, applies license and taxonomic-rank filters, and writes the selected media together with machine-readable metadata and a human-readable attribution summary.
 
-## Examples
+![A Newick tree containing Oryza sativa and Arabidopsis thaliana is passed to nwkit image, which searches nine providers with license-aware filtering and writes species images, manifest.tsv, and ATTRIBUTION.md.](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/nwkit-image-workflow.png)
 
-### Command
-```
+## Quick start
+
+```bash
 nwkit image -i tree.nwk --out-dir species_images
 ```
 
-### Input
+For this input:
 
-#### tree.nwk
-
-```
+```text
 (Oryza_sativa:1,Arabidopsis_thaliana:1);
 ```
 
-### Output
+the output directory contains:
 
-#### species_images/
-
-- `images/`: downloaded image files
-- `manifest.tsv`: one row per retained image
-- `unmatched.tsv`: unresolved taxa and filtering/download failures
-- `ATTRIBUTION.md`: human-readable attribution and license summary
-
-## Providers
-Supported providers are:
-- `phylopic`
-- `bioicons`
-- `inaturalist`
-- `wikimedia`
-- `gbif`
-- `eol`
-- `idigbio`
-- `openverse`
-- `ncbi`
-
-The default provider order depends on `--style`.
-
-- `--style auto`: `phylopic,bioicons,inaturalist,wikimedia,gbif,eol,idigbio,openverse,ncbi`
-- `--style photo`: `inaturalist,wikimedia,gbif,eol,idigbio,openverse,ncbi`
-- `--style silhouette`: `phylopic,bioicons,wikimedia`
-
-When `ncbi` appears after other providers, it is used as a lazy fallback because it may download the NCBI taxonomy image table.
-
-## License and fallback controls
-
-### Command
+```text
+species_images/
+├── images/          # selected image files
+├── manifest.tsv     # one row per retained image and tree leaf
+├── unmatched.tsv    # unresolved taxa and lookup/download failures
+└── ATTRIBUTION.md   # source, creator, and license summary
 ```
+
+By default, `nwkit image` keeps one image per species, accepts licenses through `cc-by-nc-sa`, rejects ND licenses, and requires an exact species match.
+
+## How images are selected
+
+1. Each unique, named tree leaf is converted to a taxonomy query. The default `legacy` parser recognizes `GENUS_SPECIES[_...]` labels.
+2. Providers are queried in the order selected by `--style` or supplied with `--source`.
+3. Candidates outside the configured license policy are rejected. Unknown and all-rights-reserved licenses are always rejected.
+4. Remaining candidates are ranked by taxonomic match (`species` before `genus` before `family`), provider priority, license openness, style match, and image quality.
+5. The best `--max-per-species` candidates are downloaded, optionally post-processed, and recorded in the manifest and attribution files.
+
+Repeated runs reuse cached query results and downloaded media where possible. Use `--download-dir` to choose a shared cache location.
+
+## Providers and image style
+
+Nine providers are supported: `phylopic`, `bioicons`, `inaturalist`, `wikimedia`, `gbif`, `eol`, `idigbio`, `openverse`, and `ncbi`.
+
+The default provider priority depends on `--style`:
+
+| Style | Default provider order |
+| --- | --- |
+| `auto` | `phylopic,bioicons,inaturalist,wikimedia,gbif,eol,idigbio,openverse,ncbi` |
+| `photo` | `inaturalist,wikimedia,gbif,eol,idigbio,openverse,ncbi` |
+| `silhouette` | `phylopic,bioicons,wikimedia` |
+
+Earlier providers have higher priority after taxonomic match rank. Override the order with a comma-separated list:
+
+```bash
+nwkit image -i tree.nwk --out-dir species_images \
+  --source wikimedia,inaturalist,gbif
+```
+
+When `ncbi` follows other providers, it is a lazy fallback: the NCBI taxonomy image table is downloaded only when no earlier provider has an allowed candidate.
+
+## License and taxonomic fallback
+
+```bash
 nwkit image -i tree.nwk --out-dir species_images \
   --license-max cc-by-sa \
   --allow-nd no \
   --fallback-rank genus
 ```
 
-- `--license-max` sets the strongest restriction level allowed
-- `--allow-nd` controls whether ND licenses are accepted
-- `--fallback-rank none|genus|family` allows matching above species rank when exact species matches are unavailable
+- `--license-max public-domain|cc-by|cc-by-sa|cc-by-nc|cc-by-nc-sa|any` sets the license ceiling. The default is `cc-by-nc-sa`.
+- `--allow-nd yes|no` controls whether CC licenses containing NoDerivatives are accepted. The default is `no`.
+- `--fallback-rank none|genus|family` permits a broader taxonomic match when no species-level image is available. The default is `none`.
+- `--max-per-species INT` keeps more than one ranked image for each resolved species. The default is `1`.
 
-## Provider preference examples
+The selected license, attribution, source page, media URL, and match rank are recorded in `manifest.tsv` and `ATTRIBUTION.md`. Preserve the attribution file and verify the linked source terms before redistributing downloaded media.
 
-Prefer silhouettes:
-```
-nwkit image -i tree.nwk --out-dir species_images --style silhouette
-```
+## Normalize downloaded images
 
-Prefer specific providers and include NCBI as the last fallback:
-```
-nwkit image -i tree.nwk --out-dir species_images \
-  --source phylopic,bioicons,inaturalist,wikimedia,gbif,eol,idigbio,openverse,ncbi
-```
+Install the optional image-processing dependencies:
 
-## Post-processing
-The following options require the optional image dependencies:
-```
+```bash
 pip install "nwkit[image]"
 ```
 
-- `--output-format original|png|jpg`: normalize the final file format
-- `--max-edge INT`: downscale the longest edge to this maximum size
-- `--canvas none|square`: pad to a square canvas after trimming and resizing
-- `--background white|transparent`: background color used when `--canvas square` is requested
-- `--trim off|white|transparent|semantic`: trim white margins, transparent margins, or a best-effort foreground subject
-- `--trim-shape bbox|square`: keep the trimmed bounding box or center-crop the trimmed result to a square
+Then normalize mixed source files into PNG images with a maximum edge of 1024 px and transparent square canvases:
 
-Normalize mixed inputs into 1024 px PNG files with transparent square canvases:
-```
+```bash
 nwkit image -i tree.nwk --out-dir species_images \
   --output-format png \
   --max-edge 1024 \
+  --trim semantic \
   --canvas square \
-  --background transparent \
-  --trim semantic
+  --background transparent
 ```
 
-If you want a square crop with no padding, add `--trim-shape square`. This uses a centered square crop and may clip elongated subjects.
+| Option | Effect |
+| --- | --- |
+| `--output-format original|png|jpg` | Keep the source format or normalize the final format. |
+| `--max-edge INT` | Downscale so the longest edge does not exceed the specified size. |
+| `--trim off|white|transparent|semantic` | Remove uniform margins or estimate the main foreground region. |
+| `--trim-shape bbox|square` | Keep the trimmed bounds or center-crop them to a square. A square crop may clip elongated subjects. |
+| `--canvas none|square` | Optionally pad the processed image to a square. |
+| `--background white|transparent` | Choose the padding background for a square canvas. |
 
-`--trim semantic` is a Pillow-only heuristic. It uses alpha when available, otherwise it estimates the main foreground region from the largest border-separated component. It works best when the subject is visually separated from the background.
+`--trim semantic` is a Pillow-based heuristic. It uses alpha when available; otherwise, it estimates the main foreground region from the largest border-separated component. It works best when the subject is visually separated from the background.
 
-## Name mapping
-For the image-specific compatibility mapping, prepare a TSV with `leaf_name` and `species_name` columns and pass it with `--species-name-tsv`. For new workflows, prefer the shared `--species-map-tsv` schema described in [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions).
+## Species parsing and explicit mapping
 
-### names.tsv
+The default parser handles labels such as `Oryza_sativa` and `Oryza_sativa_GENE1`. For qualifier-aware labels, select the `taxonomic` preset:
+
+```bash
+nwkit image -i tree.nwk --out-dir species_images \
+  --species-parser taxonomic
 ```
-leaf_name	species_name
-sp1	Oryza sativa
-sp2	Arabidopsis thaliana
-```
 
-### Command
-```
-nwkit image -i tree.nwk --out-dir species_images --species-name-tsv names.tsv
-```
+For a custom label syntax, provide a regular expression. Non-empty capture groups are joined with underscores and normalized to spaces:
 
-## Notes
-- `--download-dir` can be used to share the ETE4 taxonomy cache and downloaded media across runs
-- `manifest.tsv` records provider, match rank, license, attribution, source URL, and local output path
-- `--fail-on-missing yes` turns unresolved taxa into a non-zero exit status
-
-## Custom species parsing
-
-For labels such as `Homo.sapiens|GENE1`, use:
-```
+```bash
 nwkit image -i tree.nwk --out-dir species_images \
   --species-regex '^([A-Za-z]+)\.([A-Za-z]+)\|'
 ```
 
-When the regex contains capture groups, non-empty captured groups are joined with underscores and then normalized to species names with spaces (for example, `Homo sapiens`).
+When labels do not encode taxonomy, use the shared `--species-map-tsv` schema:
+
+```text
+leaf_name	taxonomy_query
+sp1	Oryza sativa
+sp2	Arabidopsis thaliana
+```
+
+```bash
+nwkit image -i tree.nwk --out-dir species_images \
+  --species-map-tsv species-map.tsv
+```
+
+The legacy image-specific `--species-name-tsv` option remains available, but new workflows should prefer `--species-map-tsv`. See [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions) for the full schema.
+
+## Missing images and custom metadata paths
+
+- `unmatched.tsv` records unparsable labels, missing matches, provider errors, disallowed-license results, and download failures.
+- `--fail-on-missing yes` returns a non-zero exit status after writing results if any tree leaf remains unresolved.
+- `--manifest-out PATH` and `--attribution-out PATH` override the default metadata paths.
+- `--audit PATH` appends a JSONL provenance record for the command invocation.
+
+Run `nwkit image --help` for the complete option reference.
