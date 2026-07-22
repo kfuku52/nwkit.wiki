@@ -40,7 +40,19 @@ Repeated runs reuse cached query results and downloaded media where possible. Us
 
 ## Providers and image style
 
-Nine providers are supported: `phylopic`, `bioicons`, `inaturalist`, `wikimedia`, `gbif`, `eol`, `idigbio`, `openverse`, and `ncbi`.
+The following values are supported by `--source`:
+
+| `--source` value | Provider |
+| --- | --- |
+| `phylopic` | [PhyloPic](https://www.phylopic.org/) |
+| `bioicons` | [BioIcons](https://bioicons.com/) |
+| `inaturalist` | [iNaturalist](https://www.inaturalist.org/) |
+| `wikimedia` | [Wikimedia Commons](https://commons.wikimedia.org/) |
+| `gbif` | [Global Biodiversity Information Facility (GBIF)](https://www.gbif.org/) |
+| `eol` | [Encyclopedia of Life (EOL)](https://eol.org/) |
+| `idigbio` | [Integrated Digitized Biocollections (iDigBio)](https://www.idigbio.org/) |
+| `openverse` | [Openverse](https://openverse.org/) |
+| `ncbi` | [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy) |
 
 The default provider priority depends on `--style`:
 
