@@ -28,6 +28,48 @@ species_images/
 
 By default, `nwkit image` keeps one image per species, accepts licenses through `cc-by-nc-sa`, rejects ND licenses, and requires an exact species match.
 
+## Drawing retrieved images with `nwkit draw`
+
+`nwkit draw` can read the tip-keyed `manifest.tsv` produced by `nwkit image` and place the selected images in an aligned column beside the tree.
+
+For example, save this tree as `tree.nwk`:
+
+```text
+((Homo_sapiens:1,Mus_musculus:1):1,(Panthera_leo:1,(Gallus_gallus:1,Danio_rerio:1):1):1);
+```
+
+Then retrieve one PhyloPic silhouette per species and pass the resulting manifest to `nwkit draw`:
+
+```bash
+nwkit image -i tree.nwk \
+  --out-dir phylopic-images \
+  --source phylopic \
+  --style silhouette \
+  --license-max cc-by \
+  --max-per-species 1 \
+  --output-format png \
+  --max-edge 256 \
+  --canvas square \
+  --background transparent \
+  --trim transparent
+
+nwkit draw -i tree.nwk \
+  --tip-image-manifest phylopic-images/manifest.tsv \
+  --tip-image-size 28 \
+  --tip-image-gap 5 \
+  --figure-width 6 \
+  --figure-height 3.2 \
+  --font-size 9 \
+  --species-overlap-node-plot no \
+  -o phylopic-tree-with-silhouettes.png
+```
+
+Relative paths in `manifest.tsv` are resolved from the manifest directory, so the downloaded image directory can be passed directly to `nwkit draw` without rewriting paths.
+
+![PhyloPic silhouettes aligned with tree tips](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/nwkit-image-phylopic-draw.png)
+
+Silhouette credits: [*Homo sapiens*](https://api.phylopic.org/images/9c6af553-390c-4bdd-baeb-6992cbc540b1?build=545), T. Michael Keesey ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)); [*Mus musculus*](https://api.phylopic.org/images/6b2b98f6-f879-445f-9ac2-2c2563157025?build=545), Madeleine Price Ball ([Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/)); [*Panthera leo*](https://api.phylopic.org/images/e2015ba3-4f7e-4950-9bde-005e8678d77b?build=545) ([Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/)); [*Gallus gallus*](https://api.phylopic.org/images/aff847b0-ecbd-4d41-98ce-665921a6d96e?build=545), Steven Traver ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)); [*Danio rerio*](https://api.phylopic.org/images/5155f7c4-4609-44ed-a5e9-b3ba64b574e3?build=545), Ian Quigley ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)). The generated `ATTRIBUTION.md` records the same source and license details for distribution with the figure.
+
 ## How images are selected
 
 1. Each unique, named tree leaf is converted to a taxonomy query. The default `legacy` parser recognizes `GENUS_SPECIES[_...]` labels.
