@@ -5,7 +5,7 @@
 By default, when leaf labels follow `GENUS_SPECIES` or `GENUS_SPECIES_SUFFIX`, internal nodes can be annotated as speciation nodes or duplication nodes. Speciation nodes are shown in blue and duplication nodes in red.
 
 Support values attached to internal branches are drawn on the corresponding horizontal branches.
-Tip labels can also be colored from a trait table.
+Tip labels can also be colored from a trait table. Newick/NHX properties can be shown as tip badges, node labels, or probability pies, allowing the output of commands such as `nwkit annotate` and `nwkit asr` to be drawn directly.
 
 ## Basic example
 
@@ -85,6 +85,77 @@ nwkit draw -i tree.nwk -o tree.svg \
   --support-min 90
 ```
 
+## Drawing properties attached by `nwkit annotate`
+
+`--tip-badge-property` reads a property from the input Newick/NHX tree; it does not re-read the source trait table. This makes the drawing a direct representation of the annotated tree.
+
+Using the example `tree.nwk` above, save this table as `states.tsv`:
+
+| leaf_name | state |
+| --- | --- |
+| A | X |
+| B | X |
+| C | Y |
+| D |  |
+
+Then attach the observed states and pipe the annotated tree directly to `nwkit draw`:
+
+```bash
+nwkit annotate -i tree.nwk \
+  --table states.tsv \
+  --columns state \
+| nwkit draw -i - -o annotated.svg \
+  --species-overlap-node-plot no \
+  --tip-badge-property state \
+  --tip-badge-missing-label NA \
+  --property-color 'state:X=#BFD7EA' \
+  --property-color 'state:Y=#F7D59C' \
+  --property-color 'state:NA=#EEEEEE'
+```
+
+The more specific `PROPERTY:VALUE=COLOR` form is useful when the same categorical value is displayed differently in separate layers. `VALUE=COLOR` remains available as a general mapping. When a tip lacks the selected property, `--tip-badge-missing-label` displays an explicit fallback such as `NA`; without this option the badge is omitted.
+
+## Drawing ancestral-state probabilities
+
+With `--tree-annotation all`, `nwkit asr` writes `asr_p_STATE` posterior properties to every node. These can be displayed as pie markers. A separate property can be printed as a node label, optionally after property-based filtering.
+
+```bash
+nwkit asr -i tree.nwk \
+  --trait states.tsv \
+  --state-column state \
+  --states X,Y \
+  --tree-out asr.nhx \
+  --tree-annotation all \
+  -o asr.tsv
+
+nwkit draw -i asr.nhx -o asr.svg \
+  --species-overlap-node-plot no \
+  --node-pie-properties asr_p_X,asr_p_Y \
+  --node-pie-target all \
+  --property-color 'asr_p_X=#56B4E9' \
+  --property-color 'asr_p_Y=#E69F00'
+```
+
+Here every node is represented by the same probability-pie encoding. An observed tip has a single-color pie, while a tip whose state was imputed generally retains sectors for multiple states. To keep pies on the root and internal nodes but restrict leaf pies, add `--node-pie-leaf-filter PROPERTY:OP:VALUE`. This option and `--node-label-filter` accept `ge`, `gt`, `le`, `lt`, `eq`, or `ne`; repeated filters are combined with AND. `--node-label-prefix` can prepend text such as `P(Y)=` when a numeric property is displayed.
+
+## Root markers and panel-sized output
+
+Explicit dimensions are useful when several trees will be assembled into one figure.
+
+```bash
+nwkit draw -i rooted.nwk -o rooted.svg \
+  --species-overlap-node-plot no \
+  --figure-width 1.25 \
+  --figure-height 2.0 \
+  --label-panel-width 0.35 \
+  --font-size 8 \
+  --tip-label-position branch-end \
+  --root-marker diamond \
+  --root-marker-color '#0072B2' \
+  --legend no \
+  --transparent yes
+```
+
 ## Other options
 
 - `--image-format auto|pdf|png|svg`: infer the output format from `--outfile` or set it explicitly
@@ -95,5 +166,23 @@ nwkit draw -i tree.nwk -o tree.svg \
 - `--trait-palette NAME`: Matplotlib colormap used for trait-group colors
 - `--support-labels yes|no`: enable or disable support labels
 - `--support-min FLOAT`: show only support labels at or above the threshold
+- `--tip-badge-property PROPERTY`: display a tip property as a colored badge
+- `--tip-badge-missing-label TEXT`: show an explicit badge when the selected tip property is absent or empty
+- `--node-pie-properties PROP1,PROP2,...`: draw normalized numeric node properties as pie sectors
+- `--node-pie-target root,intnode,leaf|all`: select which node classes receive probability pies
+- `--node-pie-leaf-filter PROPERTY:OP:VALUE`: restrict leaf pies without suppressing eligible root and internal pies
+- `--node-label-property PROPERTY`: print a property beside selected nodes
+- `--node-label-target root,intnode,leaf|all`: select which node classes receive property labels
+- `--node-label-filter PROPERTY:OP:VALUE`: filter property labels
+- `--node-label-decimals INT`: set decimal places for numeric property labels
+- `--node-label-prefix TEXT`: prepend text to displayed node-property values
+- `--property-color VALUE=COLOR`: assign categorical or property colors; may be repeated
+- `--root-marker none|circle|diamond`: mark the displayed root
+- `--figure-width`, `--figure-height`, `--label-panel-width`: control panel dimensions in inches
+- `--font-size`, `--font-family`: control label typography
+- `--branch-color`, `--terminal-branch-color`: control branch colors
+- `--tip-label-position aligned|branch-end`: control tip-label alignment
+- `--legend yes|no`: enable or suppress legends
+- `--transparent yes|no`: use a transparent output background
 
 The trait table uses the shared `leaf_name`, missing-value, and unmatched-row rules described in [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions).
