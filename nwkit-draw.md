@@ -229,6 +229,60 @@ complete. If a dense figure still contains collisions, increase
 `--figure-width`, use `--tip-label-wrap auto --tip-spacing label-aware`,
 suppress individual labels, or reduce annotation density.
 
+## MCMCtree constraints, dated trees, and DensiTree views
+
+`nwkit draw` reads a PAML header-bearing treefile, `FigTree.tre`, the annotated
+species-tree block in MCMCtree's main output, or a standard NHX dated tree.
+Point, bounded, lower-only, and upper-only calibration labels are normalized
+and displayed at their constrained nodes by default. Control this layer with
+`--time-constraints auto|yes|no`.
+
+MCMCtree/FigTree node-age intervals are also displayed automatically. In
+branch-length-aware Cartesian layouts they are placed on the time direction;
+in spatial layouts internal intervals follow the local depth direction and the
+root interval is printed explicitly. Use
+`--time-credible-intervals auto|yes|no` to control this layer.
+
+To visualize the posterior rather than only its summary, provide the original
+fixed topology and MCMCtree's `mcmc.txt`:
+
+```bash
+nwkit draw -i species.trees \
+  --mcmctree-posterior mcmc.txt \
+  --densitree both \
+  --posterior-point mean \
+  --posterior-ci hpd \
+  --densitree-ci-level 0.95 \
+  --layout circular --angular-span 180 \
+  --tip-label-position branch-end \
+  --branch-length-unit Ma \
+  -o posterior.svg
+```
+
+The modes are:
+
+- `none`: draw the posterior point tree and its node-age intervals only;
+- `all`: overlay every retained posterior time tree;
+- `ci`: fill a polygon around the geometric central fraction of each
+  corresponding posterior branch; and
+- `both`: combine the individual trees and branch envelopes.
+
+The polygon is a branchwise geometric envelope, not a joint credible region
+for the complete tree. Corresponding posterior branches are resampled along
+their paths, and pointwise variation is measured in its principal geometric
+direction; this avoids the oversized convex-hull wedges that curved layouts
+would otherwise produce. The implementation uses the same layout settings for
+every sample and supports `rectangular`, `slanted`, `circular`, `radial`,
+`unrooted`, and `spiral` views. Topology-only `cladogram` and `fractal` views do
+not convey posterior time variation.
+
+`--posterior-burnin` and `--posterior-thin` select retained rows explicitly.
+Without thinning, `all` draws every retained sample. Opacity and color are
+controlled independently for individual trees and CI polygons with
+`--densitree-alpha`, `--densitree-color`, `--densitree-ci-alpha`, and
+`--densitree-ci-color`. The layout report records the mode, sample count,
+interval level, and branchwise interpretation.
+
 ## Other options
 
 - `--image-format auto|pdf|png|svg`: infer the output format from `--outfile` or set it explicitly
@@ -262,6 +316,10 @@ suppress individual labels, or reduce annotation density.
 - `--tip-label-wrap none|auto|taxonomy|INT`: wrap display labels without changing Newick names
 - `--angular-span`, `--angular-center`: set circular or radial sector extent and orientation
 - `--depth-guide none|auto|FLOAT`: show cumulative root-to-node depth where a scale bar would be misleading
+- `--time-constraints auto|yes|no`: show normalized MCMCtree calibration labels
+- `--time-credible-intervals auto|yes|no`: show node-age interval whiskers or root labels
+- `--mcmctree-posterior PATH`: reconstruct posterior time trees from `mcmc.txt`
+- `--densitree none|all|ci|both`: show posterior trees, branchwise interval polygons, or both
 - `--collision-policy resolve|warn|error|ignore`: control unresolved annotation and geometry findings
 - `--layout-report PATH`: write a machine-readable drawing-quality report
 - `--legend yes|no`: enable or suppress legends
