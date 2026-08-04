@@ -85,6 +85,23 @@ nwkit draw -i tree.nwk -o tree.svg \
   --support-min 90
 ```
 
+Support values and internal node names are independent Newick fields and can
+be shown together. Parsed Newick names are available as the `name` property:
+
+```bash
+nwkit draw -i named-and-supported.nhx -o annotated.svg \
+  --species-overlap-node-plot no \
+  --support-labels yes --support-min 0.9 \
+  --node-label-property name \
+  --node-label-target root,intnode
+```
+
+Use a threshold on the same scale as the input support values (`0.9` for
+proportions or `90` for percentages). `--node-label-property` also accepts any
+other Newick/NHX property. Numeric formatting and selection are controlled by
+`--node-label-decimals`, `--node-label-prefix`, and repeatable
+`--node-label-filter PROPERTY:OP:VALUE` options.
+
 ## Drawing properties attached by `nwkit annotate`
 
 `--tip-badge-property` reads a property from the input Newick/NHX tree; it does not re-read the source trait table. This makes the drawing a direct representation of the annotated tree.
@@ -228,7 +245,8 @@ suppress individual labels, or reduce annotation density.
 - `--node-pie-target root,intnode,leaf|all`: select which node classes receive probability pies
 - `--node-pie-leaf-filter PROPERTY:OP:VALUE`: restrict leaf pies without suppressing eligible root and internal pies
 - `--node-label-property PROPERTY`: print a property beside selected nodes
-- `--node-label-target root,intnode,leaf|all`: select which node classes receive property labels
+- `--node-label-target root,intnode,leaf|all`: select node classes; use the
+  `name` property to print ordinary Newick node labels
 - `--node-label-filter PROPERTY:OP:VALUE`: filter property labels
 - `--node-label-decimals INT`: set decimal places for numeric property labels
 - `--node-label-prefix TEXT`: prepend text to displayed node-property values
