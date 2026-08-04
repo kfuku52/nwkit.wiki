@@ -156,6 +156,62 @@ nwkit draw -i rooted.nwk -o rooted.svg \
   --transparent yes
 ```
 
+## Layout geometry, packing, and angular sectors
+
+`--layout` selects one of eight geometries: `rectangular`, `slanted`,
+`cladogram`, `circular`, `radial`, `unrooted`, `spiral`, or `fractal`.
+Geometry is independent of `--tip-spacing uniform|label-aware` and, where
+supported, `--subtree-packing standard|tidy`.
+
+![NWKIT drawing-layout gallery](nwkit_draw_layout_gallery.png)
+
+The gallery pairs a labelled 10-tip example with the same configuration at 100
+tips. It can be regenerated from the source repository with
+`python scripts/make_draw_layout_gallery.py --output-prefix PATH`.
+
+```bash
+# A complete circular phylogram
+nwkit draw -i tree.nwk -o circular.svg \
+  --layout circular \
+  --tip-label-position branch-end
+
+# The same circular geometry as an upper-half fan
+nwkit draw -i tree.nwk -o fan.svg \
+  --layout circular \
+  --angular-span 180 \
+  --angular-center 90 \
+  --tip-label-position branch-end
+
+# A compact, label-aware rectangular phylogram
+nwkit draw -i tree.nwk -o tidy.svg \
+  --layout rectangular \
+  --subtree-packing tidy \
+  --tip-spacing label-aware \
+  --tip-label-wrap auto
+```
+
+`--angular-span` accepts values greater than zero through 360 for `circular`
+and `radial`. `--angular-center` uses 0 degrees for right, 90 for up, 180 for
+left, and 270 for down. When `--figure-height` is omitted, the height is
+calculated from the occupied sector and measured labels; an upper semicircle
+therefore does not reserve an unused lower half-plane.
+
+Tidy packing preserves topology and root-to-node depth while allowing branches
+and terminal labels at disjoint depths to use the same perpendicular space.
+Consequently, physical tip coordinates can differ from traversal order.
+Circular tidy packing places the complete-circle seam beyond the compacted
+coordinate extrema, and spiral packing uses a non-folding band narrower than
+the pitch between turns; both mappings are checked for branch-pair crossings
+in ordinary-sized output.
+
+For `radial --depth-guide`, a complete circle receives concentric rings and a
+sector receives matching concentric arcs. `--layout-report report.json`
+records annotation collisions, figure-boundary fitting,
+`branch_crossing_count`, and whether the bounded branch-crossing audit was
+complete. If a dense figure still contains collisions, increase
+`--figure-width`, use `--tip-label-wrap auto --tip-spacing label-aware`,
+suppress individual labels, or reduce annotation density.
+
 ## Other options
 
 - `--image-format auto|pdf|png|svg`: infer the output format from `--outfile` or set it explicitly
@@ -182,6 +238,14 @@ nwkit draw -i rooted.nwk -o rooted.svg \
 - `--font-size`, `--font-family`: control label typography
 - `--branch-color`, `--terminal-branch-color`: control branch colors
 - `--tip-label-position aligned|branch-end`: control tip-label alignment
+- `--layout rectangular|slanted|cladogram|circular|radial|unrooted|spiral|fractal`: select geometry
+- `--subtree-packing standard|tidy`: select supported subtree placement independently of geometry
+- `--tip-spacing uniform|label-aware`: allocate rows or angles uniformly or from measured annotations
+- `--tip-label-wrap none|auto|taxonomy|INT`: wrap display labels without changing Newick names
+- `--angular-span`, `--angular-center`: set circular or radial sector extent and orientation
+- `--depth-guide none|auto|FLOAT`: show cumulative root-to-node depth where a scale bar would be misleading
+- `--collision-policy resolve|warn|error|ignore`: control unresolved annotation and geometry findings
+- `--layout-report PATH`: write a machine-readable drawing-quality report
 - `--legend yes|no`: enable or suppress legends
 - `--transparent yes|no`: use a transparent output background
 
