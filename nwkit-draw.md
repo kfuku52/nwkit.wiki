@@ -182,8 +182,11 @@ supported, `--subtree-packing standard|tidy`.
 
 ![NWKIT drawing-layout gallery](nwkit_draw_layout_gallery.png)
 
-The gallery pairs a labelled 10-tip example with the same configuration at 100
-tips. It can be regenerated from the source repository with
+The 7.2-inch gallery pairs a labelled 10-tip example with the same
+configuration at 100 tips, then compares calibration constraints, a dated tree
+with node-age intervals, raw topology/age samples, and topology-stratified path
+envelopes in one row. All text is 8 pt Helvetica. It can be regenerated from
+the source repository with
 `python scripts/make_draw_layout_gallery.py --output-prefix PATH`.
 
 ```bash
@@ -263,25 +266,50 @@ The modes are:
 
 - `none`: draw the posterior point tree and its node-age intervals only;
 - `all`: overlay every retained posterior time tree;
-- `ci`: fill a polygon around the geometric central fraction of each
-  corresponding posterior branch; and
+- `ci`: draw an empirical envelope containing the requested central fraction
+  of whole sampled paths for each corresponding posterior branch; and
 - `both`: combine the individual trees and branch envelopes.
 
-The polygon is a branchwise geometric envelope, not a joint credible region
-for the complete tree. Corresponding posterior branches are resampled along
-their paths, and pointwise variation is measured in its principal geometric
-direction; this avoids the oversized convex-hull wedges that curved layouts
-would otherwise produce. The implementation uses the same layout settings for
-every sample and supports `rectangular`, `slanted`, `circular`, `radial`,
-`unrooted`, and `spiral` views. Topology-only `cladogram` and `fractal` views do
-not convey posterior time variation.
+An MCMCtree age table varies ages on one fixed topology. To display topology
+variation as well, provide a posterior or bootstrap multi-Newick collection
+against a reference tree:
 
-`--posterior-burnin` and `--posterior-thin` select retained rows explicitly.
+```bash
+nwkit draw -i consensus.nwk \
+  --densitree-trees posterior.trees \
+  --densitree all \
+  --layout slanted \
+  -o topology-posterior.svg
+```
+
+The reference fixes taxon positions and the root coordinate. Incompatible
+sampled clades are therefore visible as alternative, potentially crossing
+connections from one common root rather than being reordered into an
+apparently identical tree or acquiring a detached root. Tree-collection
+overlays support `rectangular`, `slanted`, `cladogram`, `circular`, `radial`,
+and `spiral`.
+
+With `ci` or `both`, multi-Newick samples are first stratified by their complete
+rooted topology. Corresponding branches are enveloped only within a topology,
+so a polygon never fills the unsupported space between discrete topological
+alternatives. Opacity is scaled by the square root of each topology's sample
+frequency relative to the most frequent topology.
+
+Within each topology, complete branch paths are ranked by their maximum
+geometric displacement from the median path. Segment-wise padded hulls enclose
+at least the fraction requested by `--densitree-ci-level`; unlike pointwise
+quantiles, this retains whole sampled paths. The result is an empirical,
+branchwise path envelope, not a joint credible region for the complete tree or
+its topology. Fixed-topology MCMCtree age samples additionally support
+`unrooted`; `cladogram` and `fractal` do not convey their time variation.
+
+`--posterior-burnin` and `--posterior-thin` select retained rows or trees explicitly.
 Without thinning, `all` draws every retained sample. Opacity and color are
 controlled independently for individual trees and CI polygons with
 `--densitree-alpha`, `--densitree-color`, `--densitree-ci-alpha`, and
 `--densitree-ci-color`. The layout report records the mode, sample count,
-interval level, and branchwise interpretation.
+path-coverage level, topology-group frequencies and opacities, and branchwise
+interpretation.
 
 ## Other options
 
@@ -319,7 +347,8 @@ interval level, and branchwise interpretation.
 - `--time-constraints auto|yes|no`: show normalized MCMCtree calibration labels
 - `--time-credible-intervals auto|yes|no`: show node-age interval whiskers or root labels
 - `--mcmctree-posterior PATH`: reconstruct posterior time trees from `mcmc.txt`
-- `--densitree none|all|ci|both`: show posterior trees, branchwise interval polygons, or both
+- `--densitree-trees PATH`: overlay topology- and branch-length-varying trees from a multi-Newick collection
+- `--densitree none|all|ci|both`: show posterior trees, topology-stratified empirical path envelopes, or both
 - `--collision-policy resolve|warn|error|ignore`: control unresolved annotation and geometry findings
 - `--layout-report PATH`: write a machine-readable drawing-quality report
 - `--legend yes|no`: enable or suppress legends
