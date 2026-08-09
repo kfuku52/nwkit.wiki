@@ -131,11 +131,18 @@ The selected license, attribution, source page, media URL, and match rank are re
 
 ## Normalize downloaded images
 
-Install the optional image-processing dependencies:
+SVG normalization requires CairoSVG and the native Cairo library. Install the
+native library first (for example, `brew install cairo libffi` on macOS or
+`sudo apt-get install libcairo2 libffi-dev` on Debian/Ubuntu), then install the
+image extra from GitHub:
 
 ```bash
-pip install "nwkit[image]"
+pip install "nwkit[image] @ git+https://github.com/kfuku52/nwkit.git"
 ```
+
+From an existing source checkout, use `pip install -e ".[image]"`. If NWKIT
+was installed from Bioconda, install the native Cairo library and then run
+`pip install CairoSVG` in the same environment.
 
 Then normalize mixed source files into PNG images with a maximum edge of 1024 px and transparent square canvases:
 

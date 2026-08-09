@@ -18,18 +18,29 @@ Use `nwkit SUBCOMMAND --help` for command-specific options, for example `nwkit a
 NWKIT depends on the following packages. `pip install` automatically installs them, so no separate installation is necessary.
 
 * [ete4](https://github.com/etetoolkit/ete) (v4.4.0 or later)
+* [defusedxml](https://github.com/tiran/defusedxml)
 * [pandas](https://pandas.pydata.org/)
 * [requests](https://requests.readthedocs.io/)
+* [urllib3](https://urllib3.readthedocs.io/)
 * [numpy](https://numpy.org/)
 * [SciPy](https://scipy.org/)
 * [Matplotlib](https://matplotlib.org/)
+* [Pillow](https://python-pillow.github.io/)
 
 Biopython is not a runtime dependency as of NWKIT 0.29.0. `nwkit intersection` now reads and writes FASTA with NWKIT's built-in parser. The sequence interface intentionally accepts FASTA only; see [`nwkit intersection`](https://github.com/kfuku52/nwkit/wiki/nwkit-intersection).
 
 ## Optional dependencies for `nwkit image`
 
-Image post-processing options such as `--output-format`, `--max-edge`, `--canvas`, and `--trim` require the optional image extras:
+Image post-processing options such as `--output-format`, `--max-edge`,
+`--canvas`, and `--trim` require CairoSVG and the native Cairo library.
+Install the native library first (for example, `brew install cairo libffi` on
+macOS or `sudo apt-get install libcairo2 libffi-dev` on Debian/Ubuntu), then
+install the image extra from GitHub:
 
 ```bash
-pip install "nwkit[image]"
+pip install "nwkit[image] @ git+https://github.com/kfuku52/nwkit.git"
 ```
+
+From an existing source checkout, use `pip install -e ".[image]"`. If NWKIT
+was installed from Bioconda, install the native Cairo library and then run
+`pip install CairoSVG` in the same environment.
