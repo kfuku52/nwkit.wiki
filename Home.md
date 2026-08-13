@@ -7,6 +7,7 @@
 - [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions): Canonical option names, standard streams, shared table contracts, and output vocabulary
 - [Tree matching and projected matches](https://github.com/kfuku52/nwkit/wiki/Tree-matching-and-projected-matches): Exact and shared-tip correspondence, ambiguity handling, and transfer safety
 - [Provenance audit records](https://github.com/kfuku52/nwkit/wiki/Provenance-audit-records): Appending machine-readable arguments, hashes, warnings, and execution status to JSON Lines
+- [Reconciled PGLS](https://github.com/kfuku52/nwkit/wiki/nwkit-pgls#reconciled-speciation-contrast-mode): Relating gene-expression changes to species-trait changes without treating repeated paralogs as independent species events
 
 ## Subcommands
 
@@ -17,6 +18,7 @@
 - [`compose`](https://github.com/kfuku52/nwkit/wiki/nwkit-compose): Building one tree from topology, root, labels, support, lengths, and properties supplied by related trees
 - [`consensus`](https://github.com/kfuku52/nwkit/wiki/nwkit-consensus): Generating a consensus tree or transferring consensus support to a reference tree
 - [`constrain`](https://github.com/kfuku52/nwkit/wiki/nwkit-constrain): Generating a species-tree-like Newick file for topological constraint
+- [`contrast`](https://github.com/kfuku52/nwkit/wiki/nwkit-contrast): Computing ordinary or reconciliation-aware phylogenetic independent contrasts and propagating replicate uncertainty
 - [`diff`](https://github.com/kfuku52/nwkit/wiki/nwkit-diff): Reporting leaf-set, rooting, clade or split, value, and property differences between trees
 - [`dist`](https://github.com/kfuku52/nwkit/wiki/nwkit-dist): Comparing tree topology and branch lengths with multiple distance metrics
 - [`draw`](https://github.com/kfuku52/nwkit/wiki/nwkit-draw): Drawing a phylogenetic tree with optional speciation/duplication node markers
@@ -30,9 +32,11 @@
 - [`monophyly`](https://github.com/kfuku52/nwkit/wiki/nwkit-monophyly): Assessing whether species or trait-defined groups are monophyletic
 - [`nhx2nwk`](https://github.com/kfuku52/nwkit/wiki/nwkit-nhx2nwk): Generating Newick from NHX
 - [`nwk2table`](https://github.com/kfuku52/nwkit/wiki/nwkit-nwk2table): Converting a Newick tree into a parent-child table
+- [`pgls`](https://github.com/kfuku52/nwkit/wiki/nwkit-pgls): Fitting conventional PGLS, reconciled speciation-contrast models, and supported phylogenetic GLMMs
 - [`printlabel`](https://github.com/kfuku52/nwkit/wiki/nwkit-printlabel): Searching and printing node labels
 - [`prune`](https://github.com/kfuku52/nwkit/wiki/nwkit-prune): Pruning leaves
 - [`rename`](https://github.com/kfuku52/nwkit/wiki/nwkit-rename): Renaming nodes using a TSV mapping or regular expression
+- [`reconcile`](https://github.com/kfuku52/nwkit/wiki/nwkit-reconcile): Mapping rooted gene-tree events and lineages onto a rooted species tree
 - [`rescale`](https://github.com/kfuku52/nwkit/wiki/nwkit-rescale): Rescaling branch lengths by a given factor
 - [`root`](https://github.com/kfuku52/nwkit/wiki/nwkit-root): Placing or transferring the tree root
 - [`sample`](https://github.com/kfuku52/nwkit/wiki/nwkit-sample): Selecting a representative leaf subset by filters, ranks, and sampling method

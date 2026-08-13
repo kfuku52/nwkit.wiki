@@ -1,0 +1,81 @@
+# `nwkit contrast`
+
+`nwkit contrast` computes signed phylogenetic independent contrasts (PICs).
+Without a reconciliation table it produces ordinary tree contrasts. With a
+TSV from `nwkit reconcile`, it retains gene-tree event mappings, fixed
+species-event orientation, lineage IDs, and coverage diagnostics needed by
+reconciled PGLS.
+
+## Ordinary species-trait contrasts
+
+```sh
+nwkit contrast \
+  --infile species_tree.dated.nwk \
+  --trait species_traits.tsv \
+  --columns body_size,temperature \
+  --tree-id species \
+  --outfile species_contrasts.tsv
+```
+
+The trait TSV must contain `leaf_name` and every selected numeric column.
+Output uses raw contrasts plus `contrast_variance`; PGLS supplies the latter as
+the evolutionary covariance rather than regressing standardized contrasts.
+
+## Reconciled gene-expression contrasts
+
+```sh
+nwkit contrast \
+  --infile gene_tree.pruned.dated.nwk \
+  --trait expression_replicates.tsv \
+  --columns expression \
+  --reconciliation reconciliation.tsv \
+  --event-type speciation \
+  --tree-id OG000001 \
+  --biological-id sample_id \
+  --batch sequencing_batch \
+  --within-variance pooled \
+  --sampling-covariance-out expression_sampling_covariance.tsv \
+  --tip-summary-out expression_tip_summary.tsv \
+  --outfile gene_contrasts.tsv
+```
+
+For eligible speciation events, the default requires complete sampling of both
+species-tree daughter clades. Use `--speciation-coverage any` only as an
+explicit sensitivity analysis. `--eligible-only auto` means `yes` for
+speciation and `no` for other event selections.
+
+The reconciliation and contrast trees must describe the same gene-tree
+clades. Reconciliation may use a topology-focused GeneRax tree, but contrast
+branch lengths must be meaningful for the selected evolutionary model; a
+dated or otherwise calibrated matching tree is normally required.
+
+## Replicates and sampling covariance
+
+- `--biological-id` identifies independent observations.
+- `--technical-id` is nested within leaf and biological observation.
+  Technical rows are rejected unless `--technical-aggregation mean` is
+  explicitly selected, and never increase biological sample size.
+- `--batch` fits a categorical observation-level fixed effect; confounded
+  designs fail validation.
+- `--within-variance pooled|leaf|known-se` selects pooled biological variance,
+  leaf-specific variance, or supplied standard errors.
+
+With replicates, `--sampling-covariance-out` is required. NWKIT propagates the
+tip-mean covariance through the PIC coefficient matrix as `M = L D L'`, so
+off-diagonal contrast covariance is retained. Up to 500 contrasts it writes
+explicit covariance pairs; larger scalar analyses use sparse factor loadings
+instead of materializing a dense matrix. `--tip-summary-out` records sample
+counts, fitted means, standard errors, variance method, and batch status.
+
+## Evolutionary models
+
+Local contrast transforms support `brownian`, `lambda`, `ou`, `kappa`,
+`delta`, `eb`, `acdc`, and `independent`. Parameterized models require a fixed
+`--evolution-parameter` in the low-level command. Raw-input `nwkit pgls` can
+estimate these parameters automatically. `custom` covariance is available in
+conventional tip-level PGLS but not local PICs because an arbitrary covariance
+need not factor along tree edges.
+
+See [`nwkit reconcile`](https://github.com/kfuku52/nwkit/wiki/nwkit-reconcile),
+[`nwkit pgls`](https://github.com/kfuku52/nwkit/wiki/nwkit-pgls), and the
+[mathematical RSC guide](https://github.com/kfuku52/nwkit/blob/master/RECONCILED_SPECIATION_CONTRAST_MATH.md).
