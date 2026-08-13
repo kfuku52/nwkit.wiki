@@ -8,10 +8,9 @@ species tree. It writes an auditable TSV used by `nwkit contrast` and raw-input
 
 ```sh
 nwkit reconcile \
-  --infile gene_tree.pruned.nhx \
+  --infile gene_tree.nwk \
   --species-tree species_tree.nwk \
-  --event-source nhx \
-  --species-map-tsv gene_to_species.tsv \
+  --event-source lca \
   --tree-id OG000001 \
   --outfile reconciliation.tsv
 ```
@@ -32,9 +31,9 @@ stable `--tree-id` when outputs from multiple families will be combined.
 - `--event-source species-overlap` is an explicit overlap heuristic and should
   be treated as a sensitivity method rather than a full reconciliation model.
 
-Thus a GeneRax output tree can be used directly when its NHX annotations and
-the matching labelled species tree are retained. GeneRax is not required:
-plain rooted trees can use `lca`.
+GeneRax output can be used directly with `--event-source nhx` when its NHX
+annotations and the matching labelled species tree are retained. GeneRax is
+not required: plain rooted Newick trees can use `lca`.
 
 ## Important output fields
 

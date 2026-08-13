@@ -10,8 +10,8 @@ reconciled PGLS.
 
 ```sh
 nwkit contrast \
-  --infile species_tree.dated.nwk \
-  --trait species_traits.tsv \
+  --infile species_tree.nwk \
+  --trait traits.tsv \
   --columns body_size,temperature \
   --tree-id species \
   --outfile species_contrasts.tsv
@@ -25,8 +25,8 @@ the evolutionary covariance rather than regressing standardized contrasts.
 
 ```sh
 nwkit contrast \
-  --infile gene_tree.pruned.dated.nwk \
-  --trait expression_replicates.tsv \
+  --infile gene_tree.nwk \
+  --trait expression.tsv \
   --columns expression \
   --reconciliation reconciliation.tsv \
   --event-type speciation \
@@ -45,9 +45,9 @@ explicit sensitivity analysis. `--eligible-only auto` means `yes` for
 speciation and `no` for other event selections.
 
 The reconciliation and contrast trees must describe the same gene-tree
-clades. Reconciliation may use a topology-focused GeneRax tree, but contrast
-branch lengths must be meaningful for the selected evolutionary model; a
-dated or otherwise calibrated matching tree is normally required.
+clades. Contrast branch lengths must be meaningful for the selected
+evolutionary model. If reconciliation and contrast calculation use different
+versions of a tree, their tip set and topology must remain compatible.
 
 ## Replicates and sampling covariance
 

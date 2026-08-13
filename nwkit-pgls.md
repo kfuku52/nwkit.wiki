@@ -14,8 +14,8 @@ cannot be mixed.
 
 ```sh
 nwkit pgls \
-  --tree species_tree.dated.nwk \
-  --data species_data.tsv \
+  --tree species_tree.nwk \
+  --data data.tsv \
   --responses expression \
   --predictors body_size,temperature \
   --evolution-model lambda \
@@ -34,10 +34,10 @@ contrasts, propagates replicate uncertainty, and fits the final model:
 
 ```sh
 nwkit pgls \
-  --gene-tree gene_tree.dated.nwk \
-  --species-tree species_tree.dated.nwk \
+  --gene-tree gene_tree.nwk \
+  --species-tree species_tree.nwk \
   --expression expression.tsv \
-  --species-traits species_traits.tsv \
+  --species-traits traits.tsv \
   --responses expression \
   --predictors body_size \
   --biological-id sample_id \
