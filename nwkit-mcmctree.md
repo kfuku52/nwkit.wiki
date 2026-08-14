@@ -76,3 +76,55 @@ tips form a monophyletic clade. Use `--species-parser`, `--species-regex`, or
 Inspect the generated constraints before using them in an analysis, because
 their availability and values come from the current TimeTree response rather
 than a versioned NWKIT dataset.
+
+## Converting `mcmc.txt` into a dated NHX tree
+
+MCMCtree writes posterior ages for the fixed species-tree topology as columns
+named `t_nNODE` in `mcmc.txt`. NWKIT reproduces PAML's node numbering (tips in
+input order, followed by internal nodes in root-first preorder), validates
+every retained sample against the parent-child chronology, and reconstructs
+dated branch lengths.
+
+```bash
+nwkit mcmctree \
+  --infile species.trees \
+  --posterior mcmc.txt \
+  --posterior-point mean \
+  --posterior-ci hpd \
+  --posterior-ci-level 0.95 \
+  --outfile dated.nhx
+```
+
+The output is ordinary Newick/NHX without a PAML header. Internal nodes carry
+`age`, `age_mean`, `age_median`, `age_ci_low`, `age_ci_high`, `age_ci_kind`,
+`age_ci_level`, and `mcmctree_node_id`; branch lengths are the selected parent
+age minus child age. Existing calibration labels are retained as both labels
+and normalized `calibration_*` properties.
+
+Use `--posterior-point median` for median branch lengths or
+`--posterior-ci equal-tail` for equal-tail intervals. `--posterior-burnin`
+discards additional leading rows and `--posterior-thin` keeps every requested
+row. MCMCtree normally writes `mcmc.txt` after its configured burn-in, so the
+additional NWKIT burn-in defaults to zero.
+
+The result composes with the rest of NWKIT:
+
+```bash
+nwkit mcmctree -i species.trees --posterior mcmc.txt \
+| nwkit draw -i - -o dated.svg \
+    --scale-bar auto --branch-length-unit Ma
+```
+
+## Reading MCMCtree rendering outputs directly
+
+All NWKIT tree readers accept:
+
+- PAML treefiles beginning with `nTips nTrees`;
+- MCMCtree `FigTree.tre` NEXUS files;
+- the annotated species tree in the main MCMCtree text output; and
+- normal Newick/NHX emitted by `nwkit mcmctree --posterior`.
+
+PAML/FigTree `[&95%HPD={lower,upper}]` and older
+`[&95%={lower,upper}]` comments become `age_ci_*` NHX properties. They are
+therefore available to later commands and are drawn automatically by
+`nwkit draw`.
