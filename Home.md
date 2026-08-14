@@ -1,3 +1,25 @@
+## Overview
+
+NWKIT is a command-line toolkit for inspecting, transforming, comparing, and
+drawing Newick trees. It also provides reconciliation-aware contrasts and PGLS
+for analyses in which duplicated gene lineages must not be treated as
+independent repetitions of one species event.
+
+This wiki documents source version 0.36.0 on the default branch. The latest
+packaged release may lag behind the source; run `nwkit --version` before using
+newer workflows such as `reconcile`, `contrast`, or `pgls`.
+
+## Quick start
+
+```bash
+nwkit --version
+nwkit info --infile tree.nwk
+nwkit draw --infile tree.nwk --outfile tree.svg
+```
+
+Use `nwkit --help` to list subcommands and `nwkit SUBCOMMAND --help` for the
+authoritative options of one command.
+
 ## Setting up
 
 - [Installation and dependencies](https://github.com/kfuku52/nwkit/wiki/Installation-and-dependencies)
@@ -27,7 +49,7 @@
 - [`info`](https://github.com/kfuku52/nwkit/wiki/nwkit-info): Printing tree information
 - [`intersection`](https://github.com/kfuku52/nwkit/wiki/nwkit-intersection): Dropping non-overlapping leaves/sequences between two trees or between a tree and an alignment
 - [`label`](https://github.com/kfuku52/nwkit/wiki/nwkit-label): Adding unique node labels
-- [`mark`](https://github.com/kfuku52/nwkit/wiki/nwkit-mark): Adding texts to node labels by identifying the targets with a leaf name regex
+- [`mark`](https://github.com/kfuku52/nwkit/wiki/nwkit-mark): Adding text to node labels by identifying targets with a leaf-name regex
 - [`mcmctree`](https://github.com/kfuku52/nwkit/wiki/nwkit-mcmctree): Introducing divergence time constraints for PAML's mcmctree
 - [`monophyly`](https://github.com/kfuku52/nwkit/wiki/nwkit-monophyly): Assessing whether species or trait-defined groups are monophyletic
 - [`nhx2nwk`](https://github.com/kfuku52/nwkit/wiki/nwkit-nhx2nwk): Generating Newick from NHX

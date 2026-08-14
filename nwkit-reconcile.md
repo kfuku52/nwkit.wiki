@@ -1,6 +1,6 @@
-# `nwkit reconcile`
+## Overview
 
-`nwkit reconcile` maps every internal node of a rooted gene tree to a rooted
+`nwkit reconcile` maps every node of a rooted gene tree to a rooted
 species tree. It writes an auditable TSV used by `nwkit contrast` and raw-input
 `nwkit pgls`; it does not estimate expression contrasts or fit the regression.
 
@@ -41,7 +41,9 @@ The TSV records stable SHA-256 clade identifiers rather than relying on
 traversal-order node numbers. Important fields include:
 
 - `gene_clade_id`: gene-tree node key;
-- `event_type`: `speciation`, `duplication`, `transfer`, or `unresolved`;
+- `event_type`: `leaf`, `speciation`, `duplication`, `transfer`, or
+  `unresolved`; leaf rows document terminal mappings and are not contrast
+  eligible;
 - `species_event_id`: mapped species-tree node for a speciation;
 - numerator and denominator species-event IDs, fixing contrast orientation;
 - `lineage_clade_id`: gene-lineage segment separated by duplication or

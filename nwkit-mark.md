@@ -1,4 +1,5 @@
 ## Overview
+
 `nwkit mark` appends or prepends text to selected node labels. Leaves are selected with a regular expression, and `--target` determines whether to mark those leaves, their MRCA, or the entire selected clade. This is useful for marking foreground branches for tools such as [PAML](https://github.com/abacus-gene/paml) `codeml` (`--insert-text "#1"`) or [HyPhy](https://github.com/veg/hyphy) RELAX (`--insert-text "{Foreground}"`).
 
 ## Examples
@@ -19,7 +20,7 @@ nwkit mark --infile input.nwk --pattern "A.*|B.*" --insert-text "#1" --target cl
 ```
 
 ## Target specification
-<img width="660" alt="image" src="https://github.com/kfuku52/nwkit/assets/19270515/776431bd-a97d-4f2f-9b13-13d0d69d1669">
+<img width="660" alt="How leaf, MRCA, and clade targets select nodes for marking" src="https://github.com/kfuku52/nwkit/assets/19270515/776431bd-a97d-4f2f-9b13-13d0d69d1669">
 
 The `--target` option controls which nodes are marked:
 

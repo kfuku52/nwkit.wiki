@@ -18,15 +18,15 @@ nwkit subtree --left-leaf a --right-leaf c --infile input.nwk --outfile output.n
 
 #### input.nwk
 ```
-(((a:1,b:1):1,c:1):1,((d:1,e:1),f:1):1):0;
+(((a:1,b:1):1,c:1):1,((d:1,e:1):1,f:1):1):0;
 ```
-<img width="80" alt="image" src="https://user-images.githubusercontent.com/19270515/224156098-edd6af67-601b-433d-940d-ffe6f457cdf5.png">
+<img width="80" alt="Input tree before subtree extraction" src="https://user-images.githubusercontent.com/19270515/224156098-edd6af67-601b-433d-940d-ffe6f457cdf5.png">
 
 #### output.nwk
 ```
 ((a:1,b:1):1,c:1):1;
 ```
-<img width="77" alt="image" src="https://user-images.githubusercontent.com/19270515/224156057-22294e1f-f8e2-446a-90a7-8cf66bc3a1f3.png">
+<img width="77" alt="Subtree containing tips a, b, and c" src="https://user-images.githubusercontent.com/19270515/224156057-22294e1f-f8e2-446a-90a7-8cf66bc3a1f3.png">
 
 The subtree rooted at the MRCA of `a` and `c` is extracted, which includes `a`, `b`, and `c`.
 
@@ -41,12 +41,12 @@ nwkit subtree --leaves a,b,c --infile input.nwk --outfile output.nwk
 
 #### input.nwk
 ```
-(((a:1,b:1):1,c:1):1,((d:1,e:1),f:1):1):0;
+(((a:1,b:1):1,c:1):1,((d:1,e:1):1,f:1):1):0;
 ```
 
 #### output.nwk
 ```
-((a:1,b:1)1:1,c:1)1:1;
+((a:1,b:1):1,c:1):1;
 ```
 
 The MRCA of all specified tips (`a`, `b`, `c`) defines the subtree.

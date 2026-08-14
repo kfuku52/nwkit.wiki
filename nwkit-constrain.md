@@ -1,121 +1,75 @@
 ## Overview
-`nwkit constrain` generates a species-tree-like Newick tree for use as a topological constraint. It was developed for phylogenetic analyses involving horizontal gene transfer (see [Fukushima & Pollock 2023](https://www.nature.com/articles/s41559-022-01932-7)), but it can also reduce the search space in standard tree inference when the selected taxonomic ranks are reliably monophyletic.
 
-For species-aware matching, leaf labels may be written as `GENUS SPECIES`, `GENUS_SPECIES`, or `GENUS_SPECIES_SUFFIX`. Only the genus and species fields are used for taxonomic lookup; any remaining suffix is preserved in the output but ignored during species-name parsing.
+`nwkit constrain` builds a species-tree-like Newick tree for use as a
+topological constraint. It was developed for analyses involving horizontal
+gene transfer (see
+[Fukushima & Pollock 2023](https://www.nature.com/articles/s41559-022-01932-7)),
+but it can also constrain ordinary tree searches when the selected taxonomic
+groups are defensible assumptions.
 
-## 1. Generating a constrained tree using the rank information from NCBI Taxonomy
+Species-aware matching accepts `GENUS SPECIES`, `GENUS_SPECIES`, and
+`GENUS_SPECIES_SUFFIX`. The suffix is preserved in output but omitted from the
+taxonomy query.
 
-### Command
-```
-nwkit constrain --backbone ncbi --species-list gene_list.txt --rank family --outfile output.nwk
-```
+## NCBI Taxonomy backbone
 
-### gene_list.txt
-Expected formats are `GENUS SPECIES`, `GENUS_SPECIES`, or `GENUS_SPECIES_OTHERINFO`. `OTHERINFO` is not used as a query for NCBI Taxonomy.
-```
-Arabidopsis_thaliana_AT1G45100.1
-Arabidopsis_thaliana_AT3G10845.1
-Arabidopsis_thaliana_AT3G48840.1
-Arabidopsis_thaliana_AT5G41690.1
-Capsella_grandiflora_1148s0001.1
-Capsella_grandiflora_1148s0021.1
-Capsella_grandiflora_17167s0002.1
-Capsella_grandiflora_2542s0004.1
-Cucumis_sativus_Contig197851_23401.1
-Cucumis_sativus_Contig360531_24081.1
-Cuscuta_campestris_OnAt_comp50825_c1_seq18
-Cuscuta_campestris_OnAt_comp50825_c1_seq30
-Cuscuta_harperi_Sdl_DN10258_c1_g1_i2
-Cuscuta_obtusiflora_Seed_DN9727_c1_g5_i16
-Cuscuta_pentagona_Cpent156902_cp75808_c2_seq10_2365m_f1
-Cuscuta_pentagona_Sdl_DN8077_c0_g2_i12
-Cuscuta_pentagona_Sdl_DN8134_c9_g1_i1
-Cuscuta_rostrata_OnAt_comp51082_c0_seq17
-Eutrema_salsugineum_10018369m
-Eutrema_salsugineum_10018407m
-Eutrema_salsugineum_10019472m
+```bash
+nwkit constrain \
+  --backbone ncbi \
+  --species-list gene_list.txt \
+  --rank family \
+  --outfile constraint.nwk
 ```
 
-### output.nwk
-```
-((Cuscuta_campestris_OnAt_comp50825_c1_seq18,Cuscuta_campestris_OnAt_comp50825_c1_seq30,Cuscuta_harperi_Sdl_DN10258_c1_g1_i2,Cuscuta_obtusiflora_Seed_DN9727_c1_g5_i16,Cuscuta_pentagona_Cpent156902_cp75808_c2_seq10_2365m_f1,Cuscuta_pentagona_Sdl_DN8077_c0_g2_i12,Cuscuta_pentagona_Sdl_DN8134_c9_g1_i1,Cuscuta_rostrata_OnAt_comp51082_c0_seq17),((Cucumis_sativus_Contig197851_23401.1,Cucumis_sativus_Contig360531_24081.1),(Arabidopsis_thaliana_AT1G45100.1,Arabidopsis_thaliana_AT3G10845.1,Arabidopsis_thaliana_AT3G48840.1,Arabidopsis_thaliana_AT5G41690.1,Capsella_grandiflora_1148s0001.1,Capsella_grandiflora_1148s0021.1,Capsella_grandiflora_17167s0002.1,Capsella_grandiflora_2542s0004.1,Eutrema_salsugineum_10018369m,Eutrema_salsugineum_10018407m,Eutrema_salsugineum_10019472m)));
-```
-<img width="368" alt="image" src="https://user-images.githubusercontent.com/19270515/223749683-98f2a7c1-6f29-421a-a63d-03b88d3fb2f7.png">
+`gene_list.txt` contains one sequence or gene label per line, for example:
 
-### Adjusting the taxonomic resolution with --rank
-In the above example, `--rank family` was specified. If this is changed to `--rank genus`, the output tree has a higher resolution because of the split of *Eutrema*, *Capsella*, and *Arabidopsis*.
-
-<img width="337" alt="image" src="https://user-images.githubusercontent.com/19270515/223750710-92bf1cad-61ef-4b90-8954-f86d3cedf18d.png">
-
-## 2. Generating a constrained tree using a user-provided species tree
-
-### Command
-```
-nwkit constrain --infile user_tree.nwk --species-list gene_list.txt --backbone user --outfile output.nwk
+```text
+Arabidopsis_thaliana_gene1
+Arabidopsis_thaliana_gene2
+Capsella_rubella_gene1
+Oryza_sativa_gene1
 ```
 
-### gene_list.txt
-```
-Ailuropoda_melanoleuca__EF196663.1
-Ailuropoda_melanoleuca__MH102403.1
-Ailuropoda_melanoleuca__NC_009492.1
-Arctodus_simus__NC_011116.1
-Arctotherium_sp.__NC_030174.1
-Helarctos_malayanus__EF196664.1
-Homo_sapiens__NC_012920.1
-Melursus_ursinus__EF196662.1
-Melursus_ursinus__MH880816.1
-Melursus_ursinus__MH910095.1
-Melursus_ursinus__MH931229.1
-Tremarctos_ornatus__EF196665.1
-Tremarctos_ornatus__MW556430.1
-Ursus_americanus__AF303109.1
-Ursus_americanus__JX196366.1
-Ursus_arctos__GU573486.1
-Ursus_arctos__GU573489.1
-Ursus_arctos__GU573491.1
-Ursus_arctos__HQ685912.1
-Ursus_arctos__JX196369.1
-Ursus_arctos__KX641317.1
-Ursus_arctos__KX641319.1
-Ursus_arctos__KX641328.1
-Ursus_arctos__KX641336.1
-Ursus_arctos__MG066702.1
-Ursus_arctos__NC_003427.1
-Ursus_arctos_isabellinus__MG066705.1
-Ursus_arctos_isabellinus__MW257206.1
-Ursus_arctos_pruinosus__MG066703.1
-Ursus_kudarensis_kudarensis__MW491934.1
-Ursus_maritimus__GU573485.1
-Ursus_maritimus__JX196386.1
-Ursus_maritimus__JX196392.1
-Ursus_maritimus__NC_003428.1
-Ursus_spelaeus__EU327344.1
-Ursus_spelaeus__NC_011112.1
-Ursus_thibetanus__EF196661.1
-Ursus_thibetanus__KT964290.1
-Ursus_thibetanus__MG066704.2
-Ursus_thibetanus_formosanus__EF076773.1
-Ursus_thibetanus_laniger__MH281753.1
-Ursus_thibetanus_laniger__MN935768.1
-Ursus_thibetanus_mupinensis__DQ402478.1
-Ursus_thibetanus_thibetanus__EF587265.1
-Ursus_thibetanus_ussuricus__EF667005.1
-Ursus_thibetanus_ussuricus__EF681884.1
+This mode queries the locally cached ETE/NCBI Taxonomy database and therefore
+may download taxonomy data on first use. `--rank` controls the highest
+taxonomic resolution retained in the constraint. Inspect the result: taxonomy
+provides a constraint assumption, not phylogenetic evidence from the input
+sequences.
+
+## User-provided backbone
+
+Use `--backbone user` to expand the species tips of a supplied tree into the
+matching sequence labels:
+
+```bash
+nwkit constrain \
+  --infile species_tree.nwk \
+  --species-list gene_list.txt \
+  --backbone user \
+  --outfile constraint.nwk
 ```
 
-### user_tree.nwk
-```
-(((((Ursus_maritimus,Ursus_arctos),Ursus_spelaeus),Ursus_americanus),Ailuropoda_melanoleuca,Arctodus_simus,Arctotherium_sp.,Helarctos_malayanus,Melursus_ursinus,Tremarctos_ornatus,Ursus_kudarensis,Ursus_thibetanus),Homo_sapiens);
-```
-<img width="210" alt="image" src="https://user-images.githubusercontent.com/19270515/223767405-e3bff623-0bd6-42c5-83cb-636c1a37f6ed.png">
+Example `species_tree.nwk`:
 
-### output.nwk
+```text
+((Homo_sapiens,Pan_troglodytes),Mus_musculus);
 ```
-((((((Ursus_maritimus__GU573485.1,Ursus_maritimus__JX196386.1,Ursus_maritimus__JX196392.1,Ursus_maritimus__NC_003428.1),(Ursus_arctos__GU573486.1,Ursus_arctos__GU573489.1,Ursus_arctos__GU573491.1,Ursus_arctos__HQ685912.1,Ursus_arctos__JX196369.1,Ursus_arctos__KX641317.1,Ursus_arctos__KX641319.1,Ursus_arctos__KX641328.1,Ursus_arctos__KX641336.1,Ursus_arctos__MG066702.1,Ursus_arctos__NC_003427.1,Ursus_arctos_isabellinus__MG066705.1,Ursus_arctos_isabellinus__MW257206.1,Ursus_arctos_pruinosus__MG066703.1)),(Ursus_spelaeus__EU327344.1,Ursus_spelaeus__NC_011112.1)),(Ursus_americanus__AF303109.1,Ursus_americanus__JX196366.1)),(Ailuropoda_melanoleuca__EF196663.1,Ailuropoda_melanoleuca__MH102403.1,Ailuropoda_melanoleuca__NC_009492.1),Arctodus_simus__NC_011116.1,Arctotherium_sp.__NC_030174.1,Helarctos_malayanus__EF196664.1,(Melursus_ursinus__EF196662.1,Melursus_ursinus__MH880816.1,Melursus_ursinus__MH910095.1,Melursus_ursinus__MH931229.1),(Tremarctos_ornatus__EF196665.1,Tremarctos_ornatus__MW556430.1),Ursus_kudarensis_kudarensis__MW491934.1,(Ursus_thibetanus__EF196661.1,Ursus_thibetanus__KT964290.1,Ursus_thibetanus__MG066704.2,Ursus_thibetanus_formosanus__EF076773.1,Ursus_thibetanus_laniger__MH281753.1,Ursus_thibetanus_laniger__MN935768.1,Ursus_thibetanus_mupinensis__DQ402478.1,Ursus_thibetanus_thibetanus__EF587265.1,Ursus_thibetanus_ussuricus__EF667005.1,Ursus_thibetanus_ussuricus__EF681884.1)),Homo_sapiens__NC_012920.1);
+
+Example `gene_list.txt`:
+
+```text
+Homo_sapiens_gene1
+Homo_sapiens_gene2
+Pan_troglodytes_gene1
+Mus_musculus_gene1
 ```
-<img width="442" alt="image" src="https://user-images.githubusercontent.com/19270515/223768270-d99af348-f005-46c7-a798-9d6c5884d3a3.png">
 
-## Combining NCBI Taxonomy and a user-provided tree
+Output:
 
-The second example uses `--backbone user`, which preserves the resolution present in the supplied tree. Use `--backbone ncbi_user` together with `--rank` to add compatible NCBI Taxonomy ranks and potentially resolve multifurcations. The added resolution reflects the selected taxonomy and should be treated as a constraint assumption, not as evidence inferred from the sequence data.
+```text
+(((Homo_sapiens_gene1,Homo_sapiens_gene2),Pan_troglodytes_gene1),Mus_musculus_gene1);
+```
+
+`--backbone ncbi_user` combines compatible NCBI ranks with the supplied
+backbone and may resolve multifurcations. Any added resolution is still an
+explicit constraint assumption.

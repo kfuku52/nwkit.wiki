@@ -1,4 +1,4 @@
-# `nwkit pgls`
+## Overview
 
 `nwkit pgls` supports three explicit workflows:
 
@@ -10,6 +10,19 @@
 Run `nwkit pgls -h` for the complete option list. Raw and precomputed modes
 cannot be mixed.
 
+| Goal | Required inputs |
+| --- | --- |
+| Conventional PGLS | `--tree`, `--data`, `--responses`, and `--predictors` |
+| End-to-end reconciled PGLS | `--gene-tree`, `--species-tree`, `--expression`, `--species-traits`, `--responses`, and `--predictors` |
+| Fit precomputed reconciled contrasts | `--infile`, `--predictor-contrasts`, `--responses`, and `--predictors` |
+
+Tip-level expression and trait tables use a `leaf_name` column. Replicate-aware
+tables add the biological, technical, batch, SE, or sample-size columns named
+by the corresponding command-line options. The main output is a TSV with one
+coefficient row per fitted response–predictor term, including estimates,
+uncertainty, test statistics, and model metadata. End-to-end `--out-prefix`
+also writes inspectable intermediate reconciliation and contrast tables.
+
 ## Conventional PGLS
 
 ```sh
@@ -17,10 +30,34 @@ nwkit pgls \
   --tree species_tree.nwk \
   --data data.tsv \
   --responses expression \
-  --predictors body_size,temperature \
-  --evolution-model lambda \
+  --predictors body_size \
+  --evolution-model brownian \
   --outfile ordinary-pgls.tsv
 ```
+
+Minimal `species_tree.nwk`:
+
+```text
+((A:1,B:1):1,(C:1,(D:1,E:1):1):1);
+```
+
+Minimal `data.tsv`:
+
+| leaf_name | expression | body_size |
+| --- | ---: | ---: |
+| A | 1.0 | 1.0 |
+| B | 2.0 | 1.5 |
+| C | 1.2 | 2.0 |
+| D | 3.0 | 2.5 |
+| E | 2.7 | 3.0 |
+
+For a five-tip example tree, selected output columns are as follows (values
+shown rounded; the TSV retains full precision and additional model metadata):
+
+| response | term | coefficient | standard_error | p_value | n_species |
+| --- | --- | ---: | ---: | ---: | ---: |
+| expression | (intercept) | -0.0019 | 1.1746 | 0.9988 | 5 |
+| expression | body_size | 0.9534 | 0.6079 | 0.2148 | 5 |
 
 Conventional Gaussian PGLS includes an intercept by default. Brownian, Pagel
 lambda, fixed-root OU, kappa, delta, early-burst/ACDC, independent, and named
@@ -68,9 +105,9 @@ nwkit pgls \
 ```
 
 The join is validated by stable species-event, descendant-taxa, numerator, and
-denominator identifiers. A predictor covariance sidecar must cover every
-selected predictor; missing traits or events are errors rather than silently
-exact observations.
+denominator identifiers. If a predictor covariance sidecar is supplied, it
+must cover every selected predictor; missing traits or events are errors rather
+than silently exact observations.
 
 ## Paralog pseudoreplication and hierarchical effects
 
@@ -86,23 +123,19 @@ The default `--model hierarchical` can include, when identifiable:
 - partially pooled random slopes for `lineage_clade_id`.
 
 Lineage-slope variance is fitted separately for each source predictor group.
-Columns of a categorical predictor are kept together and whitened by their
-event-weighted second moment. Continuous unit changes and invertible factor
-recodings therefore leave the likelihood unchanged; reported variances and
-intervals are converted back to the supplied coefficient units.
+Columns derived from one categorical predictor remain grouped, so changing a
+reference level or applying an invertible recoding does not create unrelated
+lineage effects. Reported coefficients and intervals use the supplied units.
 
 `--model replicate-reml` omits event and lineage random effects but retains
 evolutionary and replicate sampling covariance. `legacy` is the earlier
 species-event-cluster HC1 estimator and is intended only for sensitivity
 analysis.
 
-The equal-event Gaussian objective is an event-balanced pseudo-likelihood.
-Without an event random effect, its determinant term uses the marginal
-variance of each event mean, including shared predictor uncertainty. With an
-event random effect, a within-event composite determinant preserves the
-information needed to distinguish within-event residual from between-event
-variance. Bootstrap and lineage likelihood refits reuse exactly the fitted
-objective.
+The equal-event Gaussian fit uses an event-balanced pseudo-likelihood, and all
+bootstrap and lineage refits reuse the same objective. The complete equations
+and determinant treatment are documented in the mathematical guide linked
+below.
 
 ## Response and predictor replicates
 
@@ -135,13 +168,15 @@ provide localization sensitivity analyses rather than causal timing claims.
 
 ## Scalability and dense fallbacks
 
-Tree-structured non-Gaussian and multivariate paths are routinely validated
-through 5,000 tips. Gaussian diagonal-plus-low-rank covariance stays
-structured; large replicate sidecars use sparse factor loadings. General dense
-Gaussian covariance is limited to 2,000 observations by default. Unsupported
-dense fallbacks require `--allow-large-dense yes`, report the expected memory,
-and attempt the allocation rather than changing the likelihood at an arbitrary
-tip count.
+Tree-structured non-Gaussian and multivariate paths use sparse calculations.
+The CLI's current warning threshold is 5,000 tips; larger fits are attempted
+instead of switching likelihoods or failing solely because of tip count. This
+threshold is not a runtime guarantee: time and memory depend on the response
+family, number of traits and levels, replicate sidecars, and optimizer
+behavior. General dense Gaussian covariance is limited to 2,000 observations
+by default. Dense fallbacks above their guard require
+`--allow-large-dense yes`, report expected memory, and attempt the requested
+allocation without changing the likelihood.
 
 For full schemas, model equations, output interpretation, and limitations see
 [Conventional PGLS and reconciled speciation contrasts](https://github.com/kfuku52/nwkit/blob/master/RECONCILED_CONTRASTS.md)

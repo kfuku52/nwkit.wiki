@@ -14,15 +14,15 @@ nwkit root --method outgroup --outgroup a --infile input.nwk --outfile output.nw
 
 ### input.nwk
 ```
-(((a:1,b:1):1,c:1):1,((d:1,e:1),f:1):1):0;
+(((a:1,b:1):1,c:1):1,((d:1,e:1):1,f:1):1):0;
 ```
-<img width="94" alt="image" src="https://user-images.githubusercontent.com/19270515/224145035-b2b9df79-8059-4ab2-b2b2-4dd4be35cbef.png">
+<img width="94" alt="Input tree before single-tip outgroup rooting" src="https://user-images.githubusercontent.com/19270515/224145035-b2b9df79-8059-4ab2-b2b2-4dd4be35cbef.png">
 
 ### output.nwk
 ```
 (a:0.5,(b:1,(c:1,((d:1,e:1):1,f:1):2):1):0.5):0;
 ```
-<img width="94" alt="image" src="https://user-images.githubusercontent.com/19270515/224145096-053448db-339a-42b6-b260-c03f3df6b16e.png">
+<img width="94" alt="Tree rooted with tip a as the outgroup" src="https://user-images.githubusercontent.com/19270515/224145096-053448db-339a-42b6-b260-c03f3df6b16e.png">
 
 ## 2. Outgroup rooting with multiple tip labels
 
@@ -32,15 +32,15 @@ nwkit root --method outgroup --outgroup a,b --infile input.nwk --outfile output.
 ```
 ### input.nwk
 ```
-(((a:1,b:1):1,c:1):1,((d:1,e:1),f:1):1):0;
+(((a:1,b:1):1,c:1):1,((d:1,e:1):1,f:1):1):0;
 ```
-<img width="94" alt="image" src="https://user-images.githubusercontent.com/19270515/224145035-b2b9df79-8059-4ab2-b2b2-4dd4be35cbef.png">
+<img width="94" alt="Input tree before multi-tip outgroup rooting" src="https://user-images.githubusercontent.com/19270515/224145035-b2b9df79-8059-4ab2-b2b2-4dd4be35cbef.png">
 
 ### output.nwk
 ```
 ((a:1,b:1):0.5,(c:1,((d:1,e:1):1,f:1):2):0.5):0;
 ```
-<img width="97" alt="image" src="https://user-images.githubusercontent.com/19270515/224146079-bd8ad5c4-4d82-40c6-b120-bb091873b625.png">
+<img width="97" alt="Tree rooted with the a-b clade as the outgroup" src="https://user-images.githubusercontent.com/19270515/224146079-bd8ad5c4-4d82-40c6-b120-bb091873b625.png">
 
 ## 3. Transferring the root position from one tree to another
 
@@ -64,21 +64,21 @@ nwkit root --method transfer --taxon-mode intersection \
 
 ### input1.nwk
 ```
-(((a:1,b:1):1,c:1):1,((d:1,e:1),f:1):1):0;
+(((a:1,b:1):1,c:1):1,((d:1,e:1):1,f:1):1):0;
 ```
-<img width="78" alt="image" src="https://user-images.githubusercontent.com/19270515/224141349-47393b91-4599-4738-b9be-779e934311b9.png">
+<img width="78" alt="Target tree before root transfer" src="https://user-images.githubusercontent.com/19270515/224141349-47393b91-4599-4738-b9be-779e934311b9.png">
 
 ### input2.nwk
 ```
-((((a:1,b:1):1,c:1),f:1):1,(d:3,e:3):1):0;
+((((a:1,b:1):1,c:1):1,f:1):1,(d:3,e:3):1):0;
 ```
-<img width="81" alt="image" src="https://user-images.githubusercontent.com/19270515/224142149-12dd4b9a-f8c8-41c6-90b9-e97397a60fbd.png">
+<img width="81" alt="Rooted source tree defining the transferred split" src="https://user-images.githubusercontent.com/19270515/224142149-12dd4b9a-f8c8-41c6-90b9-e97397a60fbd.png">
 
 ### output.nwk
 ```
-((d:1,e:1):0.5,(f:1,(c:1,(b:1,a:1):1):2):0.5)Root:0;
+((d:1,e:1):0.5,(f:1,(c:1,(b:1,a:1):1):2):0.5):0;
 ```
-<img width="80" alt="image" src="https://user-images.githubusercontent.com/19270515/224142181-700e9ef7-4dd2-4f38-974f-35af5cbbad72.png">
+<img width="80" alt="Target tree after root transfer" src="https://user-images.githubusercontent.com/19270515/224142181-700e9ef7-4dd2-4f38-974f-35af5cbbad72.png">
 
 ## 4. MAD rooting (Minimal Ancestor Deviation)
 
@@ -124,7 +124,7 @@ The root is placed at the position that minimizes the variance of root-to-tip di
 
 ## 6. Midpoint rooting
 
-Midpoint rooting places the root node in the midpoint of the longest path between two tips.
+Midpoint rooting places the root node at the midpoint of the longest path between two tips.
 
 ### Command
 ```
@@ -133,15 +133,15 @@ nwkit root --method midpoint --infile input.nwk --outfile output.nwk
 
 ### input.nwk
 ```
-((((a:5,b:1):1,c:3),f:1):1,(d:1,e:1):1):0;
+((((a:5,b:1):1,c:3):1,f:1):1,(d:1,e:1):1):0;
 ```
-<img width="138" alt="image" src="https://user-images.githubusercontent.com/19270515/224147187-aac8190f-7135-491d-9aa1-c211f4b4000c.png">
+<img width="138" alt="Input tree before midpoint rooting" src="https://user-images.githubusercontent.com/19270515/224147187-aac8190f-7135-491d-9aa1-c211f4b4000c.png">
 
 ### output.nwk
 ```
 ((a:5,b:1):0.5,(c:3,(f:1,(d:1,e:1):2):1):0.5):0;
 ```
-<img width="138" alt="image" src="https://user-images.githubusercontent.com/19270515/224147270-65912e97-4d23-457c-b3ed-087ff638be92.png">
+<img width="138" alt="Tree rooted at the midpoint of the longest tip-to-tip path" src="https://user-images.githubusercontent.com/19270515/224147270-65912e97-4d23-457c-b3ed-087ff638be92.png">
 
 ## 7. Taxonomy rooting
 

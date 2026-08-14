@@ -153,7 +153,13 @@ nwkit draw -i asr.nhx -o asr.svg \
   --property-color 'asr_p_Y=#E69F00'
 ```
 
-Here every node is represented by the same probability-pie encoding. An observed tip has a single-color pie, while a tip whose state was imputed generally retains sectors for multiple states. To keep pies on the root and internal nodes but restrict leaf pies, add `--node-pie-leaf-filter PROPERTY:OP:VALUE`. This option and `--node-label-filter` accept `ge`, `gt`, `le`, `lt`, `eq`, or `ne`; repeated filters are combined with AND. `--node-label-prefix` can prepend text such as `P(Y)=` when a numeric property is displayed.
+Here every node uses the same probability-pie encoding. An observed tip has a
+single-color pie, while an imputed tip generally retains sectors for multiple
+states. To keep pies on the root and internal nodes but restrict leaf pies, add
+`--node-pie-leaf-filter PROPERTY:OP:VALUE`. This option and
+`--node-label-filter` accept `ge`, `gt`, `le`, `lt`, `eq`, or `ne`; repeated
+filters are combined with AND. `--node-label-prefix` can prepend text such as
+`P(Y)=` when a numeric property is displayed.
 
 ## Root markers and panel-sized output
 
@@ -172,144 +178,6 @@ nwkit draw -i rooted.nwk -o rooted.svg \
   --legend no \
   --transparent yes
 ```
-
-## Layout geometry, packing, and angular sectors
-
-`--layout` selects one of eight geometries: `rectangular`, `slanted`,
-`cladogram`, `circular`, `radial`, `unrooted`, `spiral`, or `fractal`.
-Geometry is independent of `--tip-spacing uniform|label-aware` and, where
-supported, `--subtree-packing standard|tidy`.
-
-![NWKIT drawing-layout gallery](nwkit_draw_layout_gallery.png)
-
-The 7.2-inch gallery pairs a labelled 10-tip example with the same
-configuration at 100 tips, then compares calibration constraints, a dated tree
-with node-age intervals, raw topology/age samples, and topology-stratified path
-envelopes in one row. All text is 8 pt Helvetica. It can be regenerated from
-the source repository with
-`python scripts/make_draw_layout_gallery.py --output-prefix PATH`.
-
-```bash
-# A complete circular phylogram
-nwkit draw -i tree.nwk -o circular.svg \
-  --layout circular \
-  --tip-label-position branch-end
-
-# The same circular geometry as an upper-half fan
-nwkit draw -i tree.nwk -o fan.svg \
-  --layout circular \
-  --angular-span 180 \
-  --angular-center 90 \
-  --tip-label-position branch-end
-
-# A compact, label-aware rectangular phylogram
-nwkit draw -i tree.nwk -o tidy.svg \
-  --layout rectangular \
-  --subtree-packing tidy \
-  --tip-spacing label-aware \
-  --tip-label-wrap auto
-```
-
-`--angular-span` accepts values greater than zero through 360 for `circular`
-and `radial`. `--angular-center` uses 0 degrees for right, 90 for up, 180 for
-left, and 270 for down. When `--figure-height` is omitted, the height is
-calculated from the occupied sector and measured labels; an upper semicircle
-therefore does not reserve an unused lower half-plane.
-
-Tidy packing preserves topology and root-to-node depth while allowing branches
-and terminal labels at disjoint depths to use the same perpendicular space.
-Consequently, physical tip coordinates can differ from traversal order.
-Circular tidy packing places the complete-circle seam beyond the compacted
-coordinate extrema, and spiral packing uses a non-folding band narrower than
-the pitch between turns; both mappings are checked for branch-pair crossings
-in ordinary-sized output.
-
-For `radial --depth-guide`, a complete circle receives concentric rings and a
-sector receives matching concentric arcs. `--layout-report report.json`
-records annotation collisions, figure-boundary fitting,
-`branch_crossing_count`, and whether the bounded branch-crossing audit was
-complete. If a dense figure still contains collisions, increase
-`--figure-width`, use `--tip-label-wrap auto --tip-spacing label-aware`,
-suppress individual labels, or reduce annotation density.
-
-## MCMCtree constraints, dated trees, and DensiTree views
-
-`nwkit draw` reads a PAML header-bearing treefile, `FigTree.tre`, the annotated
-species-tree block in MCMCtree's main output, or a standard NHX dated tree.
-Point, bounded, lower-only, and upper-only calibration labels are normalized
-and displayed at their constrained nodes by default. Control this layer with
-`--time-constraints auto|yes|no`.
-
-MCMCtree/FigTree node-age intervals are also displayed automatically. In
-branch-length-aware Cartesian layouts they are placed on the time direction;
-in spatial layouts internal intervals follow the local depth direction and the
-root interval is printed explicitly. Use
-`--time-credible-intervals auto|yes|no` to control this layer.
-
-To visualize the posterior rather than only its summary, provide the original
-fixed topology and MCMCtree's `mcmc.txt`:
-
-```bash
-nwkit draw -i species.trees \
-  --mcmctree-posterior mcmc.txt \
-  --densitree both \
-  --posterior-point mean \
-  --posterior-ci hpd \
-  --densitree-ci-level 0.95 \
-  --layout circular --angular-span 180 \
-  --tip-label-position branch-end \
-  --branch-length-unit Ma \
-  -o posterior.svg
-```
-
-The modes are:
-
-- `none`: draw the posterior point tree and its node-age intervals only;
-- `all`: overlay every retained posterior time tree;
-- `ci`: draw an empirical envelope containing the requested central fraction
-  of whole sampled paths for each corresponding posterior branch; and
-- `both`: combine the individual trees and branch envelopes.
-
-An MCMCtree age table varies ages on one fixed topology. To display topology
-variation as well, provide a posterior or bootstrap multi-Newick collection
-against a reference tree:
-
-```bash
-nwkit draw -i consensus.nwk \
-  --densitree-trees posterior.trees \
-  --densitree all \
-  --layout slanted \
-  -o topology-posterior.svg
-```
-
-The reference fixes taxon positions and the root coordinate. Incompatible
-sampled clades are therefore visible as alternative, potentially crossing
-connections from one common root rather than being reordered into an
-apparently identical tree or acquiring a detached root. Tree-collection
-overlays support `rectangular`, `slanted`, `cladogram`, `circular`, `radial`,
-and `spiral`.
-
-With `ci` or `both`, multi-Newick samples are first stratified by their complete
-rooted topology. Corresponding branches are enveloped only within a topology,
-so a polygon never fills the unsupported space between discrete topological
-alternatives. Opacity is scaled by the square root of each topology's sample
-frequency relative to the most frequent topology.
-
-Within each topology, complete branch paths are ranked by their maximum
-geometric displacement from the median path. Segment-wise padded hulls enclose
-at least the fraction requested by `--densitree-ci-level`; unlike pointwise
-quantiles, this retains whole sampled paths. The result is an empirical,
-branchwise path envelope, not a joint credible region for the complete tree or
-its topology. Fixed-topology MCMCtree age samples additionally support
-`unrooted`; `cladogram` and `fractal` do not convey their time variation.
-
-`--posterior-burnin` and `--posterior-thin` select retained rows or trees explicitly.
-Without thinning, `all` draws every retained sample. Opacity and color are
-controlled independently for individual trees and CI polygons with
-`--densitree-alpha`, `--densitree-color`, `--densitree-ci-alpha`, and
-`--densitree-ci-color`. The layout report records the mode, sample count,
-path-coverage level, topology-group frequencies and opacities, and branchwise
-interpretation.
 
 ## Other options
 
@@ -338,19 +206,6 @@ interpretation.
 - `--font-size`, `--font-family`: control label typography
 - `--branch-color`, `--terminal-branch-color`: control branch colors
 - `--tip-label-position aligned|branch-end`: control tip-label alignment
-- `--layout rectangular|slanted|cladogram|circular|radial|unrooted|spiral|fractal`: select geometry
-- `--subtree-packing standard|tidy`: select supported subtree placement independently of geometry
-- `--tip-spacing uniform|label-aware`: allocate rows or angles uniformly or from measured annotations
-- `--tip-label-wrap none|auto|taxonomy|INT`: wrap display labels without changing Newick names
-- `--angular-span`, `--angular-center`: set circular or radial sector extent and orientation
-- `--depth-guide none|auto|FLOAT`: show cumulative root-to-node depth where a scale bar would be misleading
-- `--time-constraints auto|yes|no`: show normalized MCMCtree calibration labels
-- `--time-credible-intervals auto|yes|no`: show node-age interval whiskers or root labels
-- `--mcmctree-posterior PATH`: reconstruct posterior time trees from `mcmc.txt`
-- `--densitree-trees PATH`: overlay topology- and branch-length-varying trees from a multi-Newick collection
-- `--densitree none|all|ci|both`: show posterior trees, topology-stratified empirical path envelopes, or both
-- `--collision-policy resolve|warn|error|ignore`: control unresolved annotation and geometry findings
-- `--layout-report PATH`: write a machine-readable drawing-quality report
 - `--legend yes|no`: enable or suppress legends
 - `--transparent yes|no`: use a transparent output background
 

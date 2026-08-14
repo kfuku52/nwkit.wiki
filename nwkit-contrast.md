@@ -1,4 +1,4 @@
-# `nwkit contrast`
+## Overview
 
 `nwkit contrast` computes signed phylogenetic independent contrasts (PICs).
 Without a reconciliation table it produces ordinary tree contrasts. With a

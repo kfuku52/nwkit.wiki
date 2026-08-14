@@ -68,7 +68,16 @@ Relative paths in `manifest.tsv` are resolved from the manifest directory, so th
 
 ![PhyloPic silhouettes aligned with tree tips](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/nwkit-image-phylopic-draw.png)
 
-Silhouette credits: [*Homo sapiens*](https://api.phylopic.org/images/9c6af553-390c-4bdd-baeb-6992cbc540b1?build=545), T. Michael Keesey ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)); [*Mus musculus*](https://api.phylopic.org/images/6b2b98f6-f879-445f-9ac2-2c2563157025?build=545), Madeleine Price Ball ([Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/)); [*Panthera leo*](https://api.phylopic.org/images/e2015ba3-4f7e-4950-9bde-005e8678d77b?build=545) ([Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/)); [*Gallus gallus*](https://api.phylopic.org/images/aff847b0-ecbd-4d41-98ce-665921a6d96e?build=545), Steven Traver ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)); [*Danio rerio*](https://api.phylopic.org/images/5155f7c4-4609-44ed-a5e9-b3ba64b574e3?build=545), Ian Quigley ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)). The generated `ATTRIBUTION.md` records the same source and license details for distribution with the figure.
+Silhouette credits:
+
+- [*Homo sapiens*](https://api.phylopic.org/images/9c6af553-390c-4bdd-baeb-6992cbc540b1), T. Michael Keesey ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/))
+- [*Mus musculus*](https://api.phylopic.org/images/6b2b98f6-f879-445f-9ac2-2c2563157025), Madeleine Price Ball ([Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/))
+- [*Panthera leo*](https://api.phylopic.org/images/e2015ba3-4f7e-4950-9bde-005e8678d77b) ([Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/))
+- [*Gallus gallus*](https://api.phylopic.org/images/aff847b0-ecbd-4d41-98ce-665921a6d96e), Steven Traver ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/))
+- [*Danio rerio*](https://api.phylopic.org/images/5155f7c4-4609-44ed-a5e9-b3ba64b574e3), Ian Quigley ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))
+
+The generated `ATTRIBUTION.md` records the same source and license details for
+distribution with the figure.
 
 ## How images are selected
 
@@ -131,8 +140,10 @@ The selected license, attribution, source page, media URL, and match rank are re
 
 ## Normalize downloaded images
 
-SVG normalization requires CairoSVG and the native Cairo library. Install the
-native library first (for example, `brew install cairo libffi` on macOS or
+Raster-only resizing, trimming, and canvas operations use Pillow. When an SVG
+source must be rasterized to PNG or JPG, CairoSVG and the native Cairo library
+are also required. Install the native library first (for example,
+`brew install cairo libffi` on macOS or
 `sudo apt-get install libcairo2 libffi-dev` on Debian/Ubuntu), then install the
 image extra from GitHub:
 

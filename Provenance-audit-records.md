@@ -42,9 +42,9 @@ B	Beta
 The audit contains three complete JSON objects. Selecting only the command, version, and status fields gives:
 
 ```json
-{"command":"sanitize","nwkit_version":"0.32.0","status":"ok"}
-{"command":"rename","nwkit_version":"0.32.0","status":"ok"}
-{"command":"rescale","nwkit_version":"0.32.0","status":"ok"}
+{"command":"sanitize","nwkit_version":"0.36.0","status":"ok"}
+{"command":"rename","nwkit_version":"0.36.0","status":"ok"}
+{"command":"rescale","nwkit_version":"0.36.0","status":"ok"}
 ```
 
 `--audit` requires a file path; `--audit -` is rejected because standard output is reserved for the command's primary result. Missing parent directories are created, and existing audit files are appended rather than overwritten.

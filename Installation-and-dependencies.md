@@ -1,12 +1,27 @@
+## Version scope
+
+This wiki documents source version 0.36.0 on the default branch. Packaged
+releases may be older, so confirm the installed version with `nwkit --version`
+when following documentation for recently added commands.
+
 ## Installation
 
-NWKIT requires [Python 3.10 or later](https://www.python.org/) and uses [pip](https://pypi.org/project/pip/) for installation.
+NWKIT requires [Python 3.10 or later](https://www.python.org/). Install the
+packaged release from Bioconda:
 
 ```bash
-# Install the current source from the default branch
-pip install git+https://github.com/kfuku52/nwkit
+conda install bioconda::nwkit
+```
 
-# Confirm the installed version and list subcommands
+To use the current default-branch source instead:
+
+```bash
+python -m pip install git+https://github.com/kfuku52/nwkit
+```
+
+Then confirm the installed version and list subcommands:
+
+```bash
 nwkit --version
 nwkit --help
 ```
@@ -31,11 +46,13 @@ Biopython is not a runtime dependency as of NWKIT 0.29.0. `nwkit intersection` n
 
 ## Optional dependencies for `nwkit image`
 
-Image post-processing options such as `--output-format`, `--max-edge`,
-`--canvas`, and `--trim` require CairoSVG and the native Cairo library.
-Install the native library first (for example, `brew install cairo libffi` on
-macOS or `sudo apt-get install libcairo2 libffi-dev` on Debian/Ubuntu), then
-install the image extra from GitHub:
+Raster resizing, trimming, and canvas operations use Pillow, which is a normal
+dependency. Rasterizing an SVG source to PNG or JPG, including SVG tip images
+rendered by `nwkit draw`, additionally requires CairoSVG and the native Cairo
+library. Install the native library first (for example,
+`brew install cairo libffi` on macOS or
+`sudo apt-get install libcairo2 libffi-dev` on Debian/Ubuntu), then install the
+image extra from GitHub:
 
 ```bash
 pip install "nwkit[image] @ git+https://github.com/kfuku52/nwkit.git"
