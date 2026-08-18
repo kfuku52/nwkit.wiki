@@ -54,7 +54,7 @@ traversal-order node numbers. Important fields include:
 
 Ancient duplication can make several gene-tree speciation nodes share one
 `species_event_id`. That is expected. They remain separate expression
-contrasts downstream, while `nwkit regress --event-weighting equal` prevents the
+contrasts downstream, while `nwkit regress --event-weighting event` prevents the
 repeated species event from becoming pseudoreplication.
 
 Use `--unmatched error` for production analyses. `warn` and `ignore` are useful

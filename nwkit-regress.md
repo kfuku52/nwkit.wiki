@@ -8,14 +8,15 @@ non-Gaussian phylogenetic GLMMs. It supports three explicit workflows:
    and species traits; and
 3. reconciled PGLS from precomputed `reconcile`/`contrast` tables.
 
-Run `nwkit regress -h` for the complete option list. Raw and precomputed modes
-cannot be mixed.
+Run `nwkit regress -h` for the complete option list. Primary input paths select
+exactly one workflow; modeling and output options never select a workflow, and
+inputs from different workflows cannot be mixed.
 
 | Goal | Required inputs |
 | --- | --- |
 | Conventional tip-level regression | `--tree`, `--data`, `--responses`, and `--predictors` |
-| End-to-end reconciled regression | `--gene-tree`, `--species-tree`, `--expression`, `--species-traits`, `--responses`, and `--predictors` |
-| Fit precomputed reconciled contrasts | `--infile`, `--predictor-contrasts`, `--responses`, and `--predictors` |
+| End-to-end reconciled regression | exactly one of `--gene-tree` or `--gene-tree-ensemble`, plus `--species-tree`, `--expression`, `--species-traits`, `--tree-id`, `--responses`, and `--predictors` |
+| Fit precomputed reconciled contrasts | `--response-contrasts`, `--predictor-contrasts`, `--responses`, and `--predictors` |
 
 Tip-level expression and trait tables use a `leaf_name` column. Replicate-aware
 tables add the biological, technical, batch, SE, or sample-size columns named
@@ -23,6 +24,13 @@ by the corresponding command-line options. The main output is a TSV with one
 coefficient row per fitted response–predictor term, including estimates,
 uncertainty, test statistics, and model metadata. End-to-end `--out-prefix`
 also writes inspectable intermediate reconciliation and contrast tables.
+
+Response and predictor types, factor encoding, replicate aggregation, and
+coefficient regularization require original tip observations. They are
+available in conventional and end-to-end workflows and are rejected in the
+precomputed workflow. Reconciled-model, event-weighting, lineage, random-effect,
+inference, and computational controls are grouped separately in the command
+help so their scope is explicit.
 
 ## Conventional tip-level regression
 
@@ -78,11 +86,11 @@ nwkit regress \
   --species-traits traits.tsv \
   --responses expression \
   --predictors body_size \
-  --biological-id sample_id \
+  --response-biological-id sample_id \
   --predictor-biological-id sample_id \
   --tree-id OG000001 \
-  --model hierarchical \
-  --event-weighting equal \
+  --reconciled-model hierarchical \
+  --event-weighting event \
   --out-prefix OG000001
 ```
 
@@ -95,13 +103,13 @@ To reuse precomputed stages:
 
 ```sh
 nwkit regress \
-  --infile gene_contrasts.tsv \
+  --response-contrasts gene_contrasts.tsv \
   --predictor-contrasts species_contrasts.tsv \
   --response-sampling-covariance expression_sampling_covariance.tsv \
   --predictor-sampling-covariance body_size_sampling_covariance.tsv \
   --responses expression \
   --predictors body_size \
-  --model hierarchical \
+  --reconciled-model hierarchical \
   --random-effects-out random_effects.tsv \
   --outfile regression.tsv
 ```
@@ -115,11 +123,11 @@ than silently exact observations.
 
 An ancient duplication can make several gene speciation nodes correspond to
 one species split. NWKIT preserves each expression contrast, while
-`--event-weighting equal` gives every unique `species_event_id` the same total
+`--event-weighting event` gives every unique `species_event_id` the same total
 weight. Residual degrees of freedom use the number of species events, not the
 number of gene-tree rows.
 
-The default `--model hierarchical` can include, when identifiable:
+The default `--reconciled-model hierarchical` can include, when identifiable:
 
 - a species-event random response shared by paralogs at the same split; and
 - partially pooled random slopes for `lineage_clade_id`.
@@ -129,10 +137,10 @@ Columns derived from one categorical predictor remain grouped, so changing a
 reference level or applying an invertible recoding does not create unrelated
 lineage effects. Reported coefficients and intervals use the supplied units.
 
-`--model replicate-reml` omits event and lineage random effects but retains
-evolutionary and replicate sampling covariance. `legacy` is the earlier
-species-event-cluster HC1 estimator and is intended only for sensitivity
-analysis.
+`--reconciled-model replicate-reml` omits event and lineage random effects but
+retains evolutionary and replicate sampling covariance.
+`--reconciled-model cluster-hc1` is the earlier species-event-cluster HC1
+estimator and is intended only for sensitivity analysis.
 
 The equal-event Gaussian fit uses an event-balanced pseudo-likelihood, and all
 bootstrap and lineage refits reuse the same objective. The complete equations
@@ -149,9 +157,11 @@ model avoids treating noisy species means as exact and is fitted by ML because
 its covariance depends on the slope.
 
 Categorical predictor replicates use
-`--categorical-replicate-policy latent` to propagate the empirical factor mean
-and its full cross-column covariance. This is a Gaussian moment approximation
-on the linear predictor, not enumeration of all discrete latent states.
+`--predictor-categorical-replicate-policy latent` to propagate the empirical
+factor mean and its full cross-column covariance. References and coding use
+`--predictor-reference` and `--predictor-factor-coding`. This is a Gaussian
+moment approximation on the linear predictor, not enumeration of all discrete
+latent states.
 
 ## Response families and inference
 
