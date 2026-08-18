@@ -1,19 +1,20 @@
 ## Overview
 
-`nwkit pgls` supports three explicit workflows:
+`nwkit regress` fits phylogeny-aware regressions, including Gaussian PGLS and
+non-Gaussian phylogenetic GLMMs. It supports three explicit workflows:
 
-1. conventional tip-level PGLS from `--tree` and `--data`;
+1. conventional tip-level regression from `--tree` and `--data`;
 2. end-to-end reconciled analysis from gene tree, species tree, expression,
    and species traits; and
 3. reconciled PGLS from precomputed `reconcile`/`contrast` tables.
 
-Run `nwkit pgls -h` for the complete option list. Raw and precomputed modes
+Run `nwkit regress -h` for the complete option list. Raw and precomputed modes
 cannot be mixed.
 
 | Goal | Required inputs |
 | --- | --- |
-| Conventional PGLS | `--tree`, `--data`, `--responses`, and `--predictors` |
-| End-to-end reconciled PGLS | `--gene-tree`, `--species-tree`, `--expression`, `--species-traits`, `--responses`, and `--predictors` |
+| Conventional tip-level regression | `--tree`, `--data`, `--responses`, and `--predictors` |
+| End-to-end reconciled regression | `--gene-tree`, `--species-tree`, `--expression`, `--species-traits`, `--responses`, and `--predictors` |
 | Fit precomputed reconciled contrasts | `--infile`, `--predictor-contrasts`, `--responses`, and `--predictors` |
 
 Tip-level expression and trait tables use a `leaf_name` column. Replicate-aware
@@ -23,10 +24,10 @@ coefficient row per fitted response–predictor term, including estimates,
 uncertainty, test statistics, and model metadata. End-to-end `--out-prefix`
 also writes inspectable intermediate reconciliation and contrast tables.
 
-## Conventional PGLS
+## Conventional tip-level regression
 
 ```sh
-nwkit pgls \
+nwkit regress \
   --tree species_tree.nwk \
   --data data.tsv \
   --responses expression \
@@ -70,7 +71,7 @@ The end-to-end form reconciles the trees, calculates gene and species
 contrasts, propagates replicate uncertainty, and fits the final model:
 
 ```sh
-nwkit pgls \
+nwkit regress \
   --gene-tree gene_tree.nwk \
   --species-tree species_tree.nwk \
   --expression expression.tsv \
@@ -87,12 +88,13 @@ nwkit pgls \
 
 `--out-prefix` writes an atomic, inspectable bundle containing reconciliation,
 gene and species contrasts, sampling-covariance sidecars, tip summaries,
-coefficients, and requested random-effect or sensitivity outputs.
+coefficients in `.regression.tsv`, and requested random-effect or sensitivity
+outputs. Its internal transaction lock ends in `.regression-bundle.lock`.
 
 To reuse precomputed stages:
 
 ```sh
-nwkit pgls \
+nwkit regress \
   --infile gene_contrasts.tsv \
   --predictor-contrasts species_contrasts.tsv \
   --response-sampling-covariance expression_sampling_covariance.tsv \
@@ -101,7 +103,7 @@ nwkit pgls \
   --predictors body_size \
   --model hierarchical \
   --random-effects-out random_effects.tsv \
-  --outfile pgls.tsv
+  --outfile regression.tsv
 ```
 
 The join is validated by stable species-event, descendant-taxa, numerator, and
@@ -179,5 +181,5 @@ by default. Dense fallbacks above their guard require
 allocation without changing the likelihood.
 
 For full schemas, model equations, output interpretation, and limitations see
-[Conventional PGLS and reconciled speciation contrasts](https://github.com/kfuku52/nwkit/blob/master/RECONCILED_CONTRASTS.md)
+[Phylogenetic regression and reconciled speciation contrasts](https://github.com/kfuku52/nwkit/blob/master/PHYLOGENETIC_REGRESSION.md)
 and the [mathematical RSC guide](https://github.com/kfuku52/nwkit/blob/master/RECONCILED_SPECIATION_CONTRAST_MATH.md).

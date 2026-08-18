@@ -2,7 +2,7 @@
 
 `nwkit reconcile` maps every node of a rooted gene tree to a rooted
 species tree. It writes an auditable TSV used by `nwkit contrast` and raw-input
-`nwkit pgls`; it does not estimate expression contrasts or fit the regression.
+`nwkit regress`; it does not estimate expression contrasts or fit the regression.
 
 ## Basic use
 
@@ -54,12 +54,12 @@ traversal-order node numbers. Important fields include:
 
 Ancient duplication can make several gene-tree speciation nodes share one
 `species_event_id`. That is expected. They remain separate expression
-contrasts downstream, while `nwkit pgls --event-weighting equal` prevents the
+contrasts downstream, while `nwkit regress --event-weighting equal` prevents the
 repeated species event from becoming pseudoreplication.
 
 Use `--unmatched error` for production analyses. `warn` and `ignore` are useful
 only when deliberate pruning or incomplete mappings are being audited.
 
 See also [`nwkit contrast`](https://github.com/kfuku52/nwkit/wiki/nwkit-contrast),
-[`nwkit pgls`](https://github.com/kfuku52/nwkit/wiki/nwkit-pgls), and the
-[full reconciled workflow specification](https://github.com/kfuku52/nwkit/blob/master/RECONCILED_CONTRASTS.md).
+[`nwkit regress`](https://github.com/kfuku52/nwkit/wiki/nwkit-regress), and the
+[full reconciled workflow specification](https://github.com/kfuku52/nwkit/blob/master/PHYLOGENETIC_REGRESSION.md).

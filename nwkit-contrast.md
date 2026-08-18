@@ -71,11 +71,11 @@ counts, fitted means, standard errors, variance method, and batch status.
 
 Local contrast transforms support `brownian`, `lambda`, `ou`, `kappa`,
 `delta`, `eb`, `acdc`, and `independent`. Parameterized models require a fixed
-`--evolution-parameter` in the low-level command. Raw-input `nwkit pgls` can
+`--evolution-parameter` in the low-level command. Raw-input `nwkit regress` can
 estimate these parameters automatically. `custom` covariance is available in
 conventional tip-level PGLS but not local PICs because an arbitrary covariance
 need not factor along tree edges.
 
 See [`nwkit reconcile`](https://github.com/kfuku52/nwkit/wiki/nwkit-reconcile),
-[`nwkit pgls`](https://github.com/kfuku52/nwkit/wiki/nwkit-pgls), and the
+[`nwkit regress`](https://github.com/kfuku52/nwkit/wiki/nwkit-regress), and the
 [mathematical RSC guide](https://github.com/kfuku52/nwkit/blob/master/RECONCILED_SPECIATION_CONTRAST_MATH.md).
