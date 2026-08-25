@@ -1,7 +1,11 @@
 ## Overview
 `nwkit root` places or transfers the tree root.
 
-Available methods are `outgroup`, `transfer`, `mad`, `mv`, `midpoint`, and `taxonomy`.
+Available methods are `outgroup`, `transfer`, `mad`, `mv`, `midpoint`,
+`taxonomy`, and `reconciliation`.
+
+To compare all applicable methods before choosing one, see
+[`nwkit rootcompare`](https://github.com/kfuku52/nwkit/wiki/nwkit-rootcompare).
 
 ## 1. Outgroup rooting with a single tip label
 
@@ -44,7 +48,7 @@ nwkit root --method outgroup --outgroup a,b --infile input.nwk --outfile output.
 
 ## 3. Transferring the root position from one tree to another
 
-`--infile` and `--infile2` do not have to be identical in topology, but the [bipartition](https://en.wikipedia.org/wiki/Split_(phylogenetics)) at the source root must occur in the target tree. The root position is transferred from `--infile2` to `--infile`; branch lengths therefore come from `--infile`, and the target branch is divided at its midpoint.
+`--infile` and `--infile2` do not have to be identical in topology, but the [bipartition](https://en.wikipedia.org/wiki/Split_(phylogenetics)) at the source root must occur in the target tree. The root position is transferred from `--infile2` to `--infile`; the target edge length comes from `--infile`, while the ratio between its two root-child lengths follows `--infile2` when that ratio is usable.
 
 The default `--taxon-mode exact` requires identical tip sets. With `--taxon-mode intersection`, the source root split is projected onto shared tips. Transfer proceeds only if that projection defines a usable source split and exactly one target edge has the same projected split. If zero or multiple target edges qualify, the command stops instead of choosing an edge. Target-only tips are retained.
 

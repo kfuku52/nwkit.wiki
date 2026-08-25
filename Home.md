@@ -5,9 +5,9 @@ drawing Newick trees. It also provides reconciliation-aware contrasts and
 phylogenetic regression for analyses in which duplicated gene lineages must
 not be treated as independent repetitions of one species event.
 
-This wiki documents source version 0.37.0 on the default branch. The latest
+This wiki documents source version 0.40.0 on the default branch. The latest
 packaged release may lag behind the source; run `nwkit --version` before using
-newer workflows such as `reconcile`, `contrast`, or `regress`.
+newer workflows such as `rootcompare`, `reconcile`, `contrast`, or `regress`.
 
 ## Quick start
 
@@ -61,6 +61,7 @@ authoritative options of one command.
 - [`reconcile`](https://github.com/kfuku52/nwkit/wiki/nwkit-reconcile): Mapping rooted gene-tree events and lineages onto a rooted species tree
 - [`rescale`](https://github.com/kfuku52/nwkit/wiki/nwkit-rescale): Rescaling branch lengths by a given factor
 - [`root`](https://github.com/kfuku52/nwkit/wiki/nwkit-root): Placing or transferring the tree root
+- [`rootcompare`](https://github.com/kfuku52/nwkit/wiki/nwkit-rootcompare): Comparing applicable rooting methods in a TSV summary and branch-marked PDF
 - [`sample`](https://github.com/kfuku52/nwkit/wiki/nwkit-sample): Selecting a representative leaf subset by filters, ranks, and sampling method
 - [`sanitize`](https://github.com/kfuku52/nwkit/wiki/nwkit-sanitize): Eliminating non-standard Newick flavors
 - [`shuffle`](https://github.com/kfuku52/nwkit/wiki/nwkit-shuffle): Shuffling branches and/or labels
