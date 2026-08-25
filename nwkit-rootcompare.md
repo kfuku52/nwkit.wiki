@@ -43,11 +43,42 @@ nwkit rootcompare \
   --layout-report rooting-comparison-layout.json
 ```
 
-The associated
-[`reference tree`](https://github.com/kfuku52/nwkit/blob/master/tests/data/rootcompare_reference.nwk)
-and
-[`species tree`](https://github.com/kfuku52/nwkit/blob/master/tests/data/rootcompare_species.nwk)
-are also available in the repository.
+## Example input files
+
+The figure uses the following three Newick files. They are shown here exactly
+as used so the example can be copied without following the repository links.
+
+### rootcompare_gene.nwk (`--infile`)
+
+```text
+(((Homo_sapiens_g1:0.8,Pan_troglodytes_g1:1.1):0.5,Gorilla_gorilla_g1:1.8):0.7,((Mus_musculus_g1:0.6,Rattus_norvegicus_g1:0.9):1.4,(Canis_lupus_g1:0.7,Felis_catus_g1:1.3):0.5):0.8,Gallus_gallus_g1:4.2);
+```
+
+This is the unrooted gene tree whose candidate root positions are compared.
+The same file is available
+[`in the repository`](https://github.com/kfuku52/nwkit/blob/master/tests/data/rootcompare_gene.nwk).
+
+### rootcompare_reference.nwk (`--infile2`)
+
+```text
+(((Homo_sapiens_g1:0.8,Pan_troglodytes_g1:1.1):0.5,Gorilla_gorilla_g1:1.8):0.4,(Gallus_gallus_g1:4.2,((Mus_musculus_g1:0.6,Rattus_norvegicus_g1:0.9):1.4,(Canis_lupus_g1:0.7,Felis_catus_g1:1.3):0.5):0.8):0.3);
+```
+
+This rooted reference tree enables the transfer method. Its two root-child
+lengths, `0.4` and `0.3`, place the transferred root at an exact `4/7` ratio.
+The same file is available
+[`in the repository`](https://github.com/kfuku52/nwkit/blob/master/tests/data/rootcompare_reference.nwk).
+
+### rootcompare_species.nwk (`--species-tree`)
+
+```text
+(Gallus_gallus:1,(((Homo_sapiens:1,Pan_troglodytes:1):1,Gorilla_gorilla:1):1,((Mus_musculus:1,Rattus_norvegicus:1):1,(Canis_lupus:1,Felis_catus:1):1):1):1);
+```
+
+This rooted, strictly bifurcating species tree enables reconciliation rooting.
+Gene suffixes are absent because gene-tree tips are mapped to the parsed
+`GENUS_SPECIES` labels. The same file is available
+[`in the repository`](https://github.com/kfuku52/nwkit/blob/master/tests/data/rootcompare_species.nwk).
 
 ## Which methods `all` runs
 
