@@ -93,6 +93,11 @@ nwkit compose --infile topology.nwk --manifest composition.json \
 
 Direct command-line sources take precedence over the corresponding root, name, support, or length entry in the manifest. Command-line property sources are appended to manifest property sources.
 
+A manifest can also contain a top-level `root_edge_policies` object. A custom
+`properties` entry may set its own `root_edge_policy`. For that property, the
+precedence order is the top-level manifest policy, the property-entry policy,
+and finally the command-line `--root-edge-policy` override.
+
 ## Matching and safety
 
 The default `--taxon-mode exact` requires identical tip sets. `--taxon-mode intersection` permits unique shared-tip projections. `--match-basis clade` uses rooted descendant clades for non-root values, while `--match-basis split` uses root-independent edge splits. Root composition always matches the source root split.
@@ -101,8 +106,26 @@ Under the default `--policy compatible-only`, incompatible requests are skipped 
 
 See [Tree matching and projected matches](https://github.com/kfuku52/nwkit/wiki/Tree-matching-and-projected-matches) before composing trees with different taxon sets.
 
+For example, this command reduces conflicting root-edge support values by
+their mean while applying the source-edge-total rule to branch lengths:
+
+```bash
+nwkit compose --infile topology.nwk \
+  --support-source bootstrap.nwk \
+  --length-source chronogram.nwk \
+  --match-basis split \
+  --root-edge-policy support=mean \
+  --root-edge-policy length=edge-total \
+  --report composition.tsv \
+  --outfile combined.nwk
+```
+
+See [Bifurcating root edges and value resolution](https://github.com/kfuku52/nwkit/wiki/Tree-matching-and-projected-matches#bifurcating-root-edges-and-value-resolution)
+for all policies and their default behavior. `compose` changes the target
+rooting only when `--root-source` is supplied.
+
 ## Composition report and audit
 
-`--report PATH` writes per-source, per-node rows containing the original target and source taxon sets, match basis and status, previous and transferred values, projection policy, outcome, and reason. Root-transfer rows record the shared split separately.
+`--report PATH` writes per-source, per-node rows containing the original target and source taxon sets, match basis and status, previous and transferred values, projection policy, outcome, and reason. Root-transfer rows record the shared split separately. Root-edge rows also retain the ambiguity policy, resolution, candidate count, and all candidate values.
 
 `--audit PATH` additionally appends a command-level JSON Lines record with arguments, file and stream hashes, interpretation settings, messages, warnings, execution status, and NWKIT version. The TSV explains biological mapping decisions; the JSONL record explains how the command was executed. See [Provenance audit records](https://github.com/kfuku52/nwkit/wiki/Provenance-audit-records).

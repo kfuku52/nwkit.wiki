@@ -66,6 +66,14 @@ nwkit draw -i tree.nwk \
 
 Relative paths in `manifest.tsv` are resolved from the manifest directory, so the downloaded image directory can be passed directly to `nwkit draw` without rewriting paths.
 
+Use `--tip-image-root PATH` when a manifest has been moved independently from
+its image directory. If a manifest contains several ranked rows for one tip,
+`nwkit draw` uses the first row deterministically. Missing tip rows follow
+`--unmatched warn|error|ignore`, and broken local image paths are rejected.
+The generated figure embeds the selected images. Creator and license details
+remain in the `ATTRIBUTION.md` written by `nwkit image`; distribute that file
+with the figure whenever its licenses require attribution.
+
 ![PhyloPic silhouettes aligned with tree tips](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/nwkit-image-phylopic-draw.png)
 
 Silhouette credits:
@@ -88,6 +96,15 @@ distribution with the figure.
 5. The best `--max-per-species` candidates are downloaded, optionally post-processed, and recorded in the manifest and attribution files.
 
 Repeated runs reuse cached query results and downloaded media where possible. Use `--download-dir` to choose a shared cache location.
+
+For PhyloPic, nwkit first prefers the taxon's curated `primaryImage`. If that
+image is unavailable or excluded by the license policy, candidates at the same
+taxonomic rank are ordered by license openness, vector availability, drawable
+aspect ratio, and resolution before genus or family fallbacks are considered.
+The manifest records `is_primary`, `is_vector`, and `selection_reason` so this
+choice remains auditable. This is a curated-representative policy rather than
+a download-count ranking; the public PhyloPic API does not expose per-image
+download counts.
 
 ## Providers and image style
 

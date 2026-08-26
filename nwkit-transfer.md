@@ -104,6 +104,23 @@ nwkit transfer \
 
 `--policy strict` requires every requested value to have an exact match and a source value. It rejects projected, ambiguous, unmatched, and missing-value requests.
 
+## Bifurcating root-edge values
+
+When different rootings make one unrooted edge appear as two root-child
+branches, repeatable `--root-edge-policy TARGET_PROPERTY=POLICY` options
+control how names, support, lengths, and NHX properties are resolved. For
+example:
+
+```bash
+nwkit transfer --infile target.nwk --infile2 rerooted-source.nwk \
+  --support yes --match-basis split \
+  --root-edge-policy support=mean \
+  --report transfer.tsv --outfile supported.nwk
+```
+
+See [Bifurcating root edges and value resolution](https://github.com/kfuku52/nwkit/wiki/Tree-matching-and-projected-matches#bifurcating-root-edges-and-value-resolution)
+for the defaults, supported policies, branch-length rule, and report fields.
+
 ## Transfer report
 
 `--report PATH` writes one TSV row per target-node/property request. Important columns include:

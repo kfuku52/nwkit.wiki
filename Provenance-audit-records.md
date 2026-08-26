@@ -66,6 +66,10 @@ The current schema is `nwkit-audit-v1`. Each record contains:
 
 An audit record is also attempted when the command fails. This makes a failed validation, strict transfer, or external-resource lookup visible in the same history as successful steps.
 
+Planned output paths are captured before execution and remain in a failed
+record even when the command stops before creating those outputs. This keeps
+the intended destination auditable alongside the error.
+
 ## Audits and operation-specific reports
 
 The JSONL audit records execution provenance. Operation-specific TSV reports record biological or structural decisions. For example:

@@ -232,11 +232,16 @@ in ordinary-sized output.
 
 For `radial --depth-guide`, a complete circle receives concentric rings and a
 sector receives matching concentric arcs. `--layout-report report.json`
-records annotation collisions, figure-boundary fitting,
-`branch_crossing_count`, and whether the bounded branch-crossing audit was
-complete. If a dense figure still contains collisions, increase
+records resolved dimensions, automatic collapsing, label wrapping, annotation
+collisions, figure-boundary fitting, `branch_crossing_count`, and whether the
+bounded branch-crossing audit was complete. If a dense figure still contains collisions, increase
 `--figure-width`, use `--tip-label-wrap auto --tip-spacing label-aware`,
 suppress individual labels, or reduce annotation density.
+
+For a large overview figure, `--max-visible-tips INT` automatically collapses
+clades in a drawing-only copy until no more than that number of tips remains
+visible. It never changes the input tree. `--collapse-label` controls the
+summary labels attached to the collapsed clades.
 
 ## MCMCtree constraints, dated trees, and DensiTree views
 
@@ -344,12 +349,19 @@ interpretation.
 - `--font-size`, `--font-family`: control label typography
 - `--branch-color`, `--terminal-branch-color`: control branch colors
 - `--tip-label-position aligned|branch-end`: control tip-label alignment
+- `--tip-track PROPERTY`: add a categorical or continuous tip-annotation track; may be repeated
+- `--tip-track-type auto|categorical|continuous`: set the shared interpretation of tip-track values
+- `--branch-color-property PROPERTY`: map a categorical Newick/NHX branch property to color
+- `--branch-width-property PROPERTY`: map a numeric Newick/NHX branch property to width
+- `--branch-width-range MIN,MAX`: set the displayed width range for a branch-width property
+- `--scale-bar none|auto|FLOAT`: add an exact scale where branch-length segments are directly measurable
 - `--layout rectangular|slanted|cladogram|circular|radial|unrooted|spiral|fractal`: select geometry
 - `--subtree-packing standard|tidy`: select supported subtree placement independently of geometry
 - `--tip-spacing uniform|label-aware`: allocate rows or angles uniformly or from measured annotations
 - `--tip-label-wrap none|auto|taxonomy|INT`: wrap display labels without changing Newick names
 - `--angular-span`, `--angular-center`: set circular or radial sector extent and orientation
 - `--depth-guide none|auto|FLOAT`: show cumulative root-to-node depth where a scale bar would be misleading
+- `--max-visible-tips INT`: collapse clades only in the drawing copy to bound the number of displayed tips
 - `--time-constraints auto|yes|no`: show normalized MCMCtree calibration labels
 - `--time-credible-intervals auto|yes|no`: show node-age interval whiskers or root labels
 - `--mcmctree-posterior PATH`: reconstruct posterior time trees from `mcmc.txt`

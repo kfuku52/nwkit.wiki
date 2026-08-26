@@ -132,10 +132,11 @@ The default `--reconciled-model hierarchical` can include, when identifiable:
 - a species-event random response shared by paralogs at the same split; and
 - partially pooled random slopes for `lineage_clade_id`.
 
-Lineage-slope variance is fitted separately for each source predictor group.
-Columns derived from one categorical predictor remain grouped, so changing a
-reference level or applying an invertible recoding does not create unrelated
-lineage effects. Reported coefficients and intervals use the supplied units.
+Lineage-slope variance is fitted separately for each source predictor group
+with a scale-invariant parameterization. Columns derived from one categorical
+predictor remain grouped, so changing a reference level or applying an
+invertible recoding does not create unrelated lineage effects. Reported
+coefficients and intervals use the supplied units.
 
 `--reconciled-model replicate-reml` omits event and lineage random effects but
 retains evolutionary and replicate sampling covariance.
@@ -180,13 +181,14 @@ provide localization sensitivity analyses rather than causal timing claims.
 
 ## Scalability and dense fallbacks
 
-Tree-structured non-Gaussian and multivariate paths use sparse calculations.
-The CLI's current warning threshold is 5,000 tips; larger fits are attempted
-instead of switching likelihoods or failing solely because of tip count. This
-threshold is not a runtime guarantee: time and memory depend on the response
-family, number of traits and levels, replicate sidecars, and optimizer
-behavior. General dense Gaussian covariance is limited to 2,000 observations
-by default. Dense fallbacks above their guard require
+Tree-structured non-Gaussian and multivariate paths use sparse or, where the
+covariance permits it, diagonal-plus-low-rank calculations. The CLI's current
+warning threshold is 5,000 tips; larger fits are attempted instead of
+switching likelihoods or failing solely because of tip count. This threshold
+is not a runtime guarantee: time and memory depend on the response family,
+number of traits and levels, replicate sidecars, and optimizer behavior.
+General dense Gaussian covariance is limited to 2,000 observations by
+default. Dense fallbacks above their guard require
 `--allow-large-dense yes`, report expected memory, and attempt the requested
 allocation without changing the likelihood.
 

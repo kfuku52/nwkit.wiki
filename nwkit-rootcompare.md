@@ -158,11 +158,12 @@ uses equal-daylight layout through 2,000 displayed nodes and switches to the
 linear-time equal-angle layout for larger trees. Set
 `--unrooted-method equal-daylight` or `equal-angle` to override it.
 
-The automatic width starts at 7.2 inches and expands with tip-label density.
-`--tip-labels auto` hides tip labels above 200 tips; use `yes` or `no` to force
-the choice. `--figure-width`, `--figure-height`, and `--font-size` provide
-explicit controls. `--layout-report` writes resolved dimensions and marker or
-label collision counts as JSON for automated checking.
+The automatic width starts at 7.2 inches and expands with tip-label density up
+to the PDF-safe 200-inch limit. `--tip-labels auto` hides tip labels above 200
+tips; use `yes` or `no` to force the choice. `--figure-width`,
+`--figure-height`, and `--font-size` provide explicit controls.
+`--layout-report` writes resolved dimensions and marker or label collision
+counts as JSON for automated checking.
 
 The TSV, PDF, and optional layout report are staged as one output set before
 replacing existing files. A rendering or write failure therefore does not

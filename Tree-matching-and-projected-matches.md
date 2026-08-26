@@ -113,6 +113,41 @@ A projected match is evidence of shared-tip equivalence, not original-edge ident
 
 Opting in to projected support or length does not convert the match to exact. The report continues to label it `projected_match` and `projection_only=true`.
 
+## Bifurcating root edges and value resolution
+
+A bifurcating root represents one unrooted edge as two root-child branches.
+When `transfer` or `compose` aligns trees with different roots, NWKIT resolves
+that two-branch representation explicitly instead of depending on traversal
+order. Support values, internal names, and NHX properties remain associated
+with their original unrooted splits.
+
+By default, one source annotation is copied to both target halves, equal source
+annotations are treated as one value, and conflicting annotations follow the
+source half with the same projected descendant taxa. Branch lengths use the
+source edge total while preserving the target root-position ratio; a
+zero-length target root edge is split equally.
+
+Use repeatable `--root-edge-policy TARGET_PROPERTY=POLICY` options to override
+the default for a target property:
+
+| Policy | Effect |
+| --- | --- |
+| `auto` | Use the annotation default, or `edge-total` for branch length |
+| `skip` | Leave the target root edge unchanged |
+| `equal-only` | Accept only a unique annotation or equal source annotations |
+| `matching-side` | Follow the source half with matching projected descendant taxa |
+| `mean`, `min`, `max` | Reduce numeric source annotations |
+| `edge-total` | Apply the source-edge-total rule to branch length |
+
+`*` may be used as a fallback target property. Invalid property/policy
+combinations are rejected. Transfer and composition reports record the policy,
+resolution, candidate count, and candidate values so root-edge handling is
+auditable.
+
+The same split-based annotation preservation is used when `nwkit root` applies
+`midpoint`, `outgroup`, `mad`, `mv`, `reconciliation`, `taxonomy`, or
+`transfer` rooting.
+
 ## Recommended workflow
 
 1. Run `nwkit diff --taxon-mode intersection` to inspect shared tips, projected keys, and ambiguity.

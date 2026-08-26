@@ -196,6 +196,48 @@ nwkit root \
 --outfile output.nwk
 ```
 
+## 8. Reconciliation-assisted gene-tree rooting
+
+`--method reconciliation` evaluates every physical edge of a fully
+bifurcating gene tree and selects the root that minimizes the weighted sum of
+LCA-reconciliation duplications and implied losses. The calculation is
+performed directly by nwkit and does not require Notung or another external
+reconciliation program.
+
+### Command
+
+```bash
+nwkit root --method reconciliation \
+  --infile gene_tree.nwk \
+  --species-tree species_tree.nwk \
+  --duplication-cost 1 \
+  --loss-cost 1 \
+  --outfile rooted_gene_tree.nwk
+```
+
+The species tree must be rooted and strictly bifurcating. Every gene tip must
+map to one of its tips through `--species-parser`, `--species-regex`, or
+`--species-map-tsv`. Losses are counted on topological species-tree edges;
+branch lengths do not affect the score. Both costs must be non-negative and at
+least one must be positive.
+
+Equally optimal edges are resolved deterministically from the gene-tip labels
+and topology. A top-level singleton wrapper in the gene tree is collapsed
+before rooting, with its root-stem length preserved. Non-binary internal
+topology is rejected.
+
+## Annotation preservation during rerooting
+
+Every rooting method keeps support values, internal names, and NHX properties
+attached to their original unrooted branch splits rather than to traversal
+positions. This applies to `midpoint`, `outgroup`, `mad`, `mv`,
+`reconciliation`, `taxonomy`, and `transfer` rooting.
+
+A bifurcating root represents one unrooted edge as two root-child branches.
+NWKIT resolves that representation deterministically when the root moves. See
+[Tree matching and projected matches](https://github.com/kfuku52/nwkit/wiki/Tree-matching-and-projected-matches#bifurcating-root-edges-and-value-resolution)
+for the corresponding transfer and composition rules.
+
 ## Custom species parsing
 ```
 nwkit root --method taxonomy --infile input.nwk --outfile output.nwk \
