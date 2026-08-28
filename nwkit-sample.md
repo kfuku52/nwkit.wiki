@@ -19,7 +19,7 @@ The command follows three stages:
 | Preserve as much branch-length diversity as possible | `max-pd` (default) | Largest amount of branch length not yet covered by selected leaves | Deterministic tie-breaker only |
 | Keep the highest-priority records | `ranked` | Position after filtering and ranking | Primary selection rule |
 
-Both methods prune the output tree to the selected leaves while preserving path lengths. The optional `--report` records `pd_gain` and `pd_total`; with `ranked`, these values describe the selected set but do not influence it.
+Both methods prune the output tree to the selected leaves while preserving path lengths. Singleton nodes created by pruning are collapsed; when `--n 1` selects one leaf, the output is a direct one-tip Newick such as `A:3;`, not `(A:3);`. The optional `--report` records `pd_gain` and `pd_total`; with `ranked`, these values describe the selected set but do not influence it.
 
 ## Quick start: sample from a tree
 

@@ -16,6 +16,12 @@ NWKIT uses shared conventions across subcommands so that pipelines do not need c
 
 Auxiliary metadata and report outputs require file paths so that they cannot be mixed with the primary result stream. `intersection --seqout` is a second primary result and may use standard output only when `--outfile` names a file.
 
+## Tree tip identities
+
+Commands that match, compare, or otherwise address tips by name require unique,
+non-empty tip labels. A quoted Newick label containing only whitespace is empty
+for this validation; quoting does not turn it into a usable identifier.
+
 ## Tip-keyed TSV files
 
 `annotate --table` and the `--trait` files used by `asr`, `draw`, `monophyly`, `sample`, and `skim` share this contract:

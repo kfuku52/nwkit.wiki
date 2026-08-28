@@ -29,3 +29,8 @@ Output:
 
 The tree structure, branch lengths, and internal labels stay in place; only
 leaf labels are permuted. Without `--seed`, repeated runs intentionally differ.
+
+The Robinson–Foulds summary written to standard error has a maximum of `0` for
+a one-tip tree. RF calculation requires non-empty tip labels; if either tree
+contains a missing, empty, or whitespace-only tip label, the calculation is
+skipped with an explanatory message while the shuffled tree is still written.

@@ -3,6 +3,8 @@
 
 The trait table must be tab-delimited with a unique, non-empty `leaf_name` key. Use `--seed` when random choices or ties must be reproducible.
 
+After sampling, singleton nodes created by pruning are collapsed while preserving path lengths. If the result contains one sampled leaf, it is written directly as a one-tip Newick rather than inside a singleton root wrapper.
+
 ## 1. Sample one leaf per clade with the same trait value
 
 ### Command

@@ -95,7 +95,7 @@ Projected matching is accepted only when its key is informative and unique:
 
 Otherwise the match is reported as `ambiguous` or `unmatched`, with a machine-readable reason such as `fewer_than_two_shared_descendant_taxa`, `projection_contains_all_shared_taxa`, `target_projection_not_unique`, `source_projection_not_unique`, or `clade_absent_from_source`.
 
-For `root --method transfer --taxon-mode intersection`, the source root must have two children and define a usable split on at least two shared tips. Exactly one target edge must reproduce that projected split. Zero candidates fail as unmatched; multiple candidates fail as ambiguous. Target-only tips are retained.
+For `root --method transfer --taxon-mode intersection`, any singleton wrapper around the source root is collapsed first. The promoted source root must then have two children and define a usable split on at least two shared tips. Exactly one target edge must reproduce that projected split. Zero candidates fail as unmatched; multiple candidates fail as ambiguous. Target-only tips are retained.
 
 ## What may be transferred through a projection
 

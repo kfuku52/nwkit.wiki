@@ -7,6 +7,8 @@ Available methods are `outgroup`, `transfer`, `mad`, `mv`, `midpoint`,
 To compare all applicable methods before choosing one, see
 [`nwkit rootcompare`](https://github.com/kfuku52/nwkit/wiki/nwkit-rootcompare).
 
+Before a rooting method operates, a singleton root wrapper is removed and its branch length is added to the promoted child. This applies to midpoint, outgroup, MAD, MV, and taxonomy rooting, as well as the source supplied to `--method transfer`. It preserves pairwise tip distances and prevents the wrapper from being interpreted as an unnamed tip during rerooting. A wrapped one-tip input is likewise normalized to a direct leaf when the selected method supports a one-tip tree.
+
 ## 1. Outgroup rooting with a single tip label
 
 Outgroup rooting places the root node at the midpoint of the branch specified by the user with tip label(s).
@@ -50,7 +52,7 @@ nwkit root --method outgroup --outgroup a,b --infile input.nwk --outfile output.
 
 `--infile` and `--infile2` do not have to be identical in topology, but the [bipartition](https://en.wikipedia.org/wiki/Split_(phylogenetics)) at the source root must occur in the target tree. The root position is transferred from `--infile2` to `--infile`; the target edge length comes from `--infile`, while the ratio between its two root-child lengths follows `--infile2` when that ratio is usable.
 
-The default `--taxon-mode exact` requires identical tip sets. With `--taxon-mode intersection`, the source root split is projected onto shared tips. Transfer proceeds only if that projection defines a usable source split and exactly one target edge has the same projected split. If zero or multiple target edges qualify, the command stops instead of choosing an edge. Target-only tips are retained.
+The default `--taxon-mode exact` requires identical tip sets. With `--taxon-mode intersection`, the source root split is projected onto shared tips. Transfer proceeds only if that projection defines a usable source split and exactly one target edge has the same projected split. If zero or multiple target edges qualify, the command stops instead of choosing an edge. Target-only tips are retained. A singleton wrapper around the rooted source is removed before its two-child root split is validated.
 
 See [Tree matching and projected matches](https://github.com/kfuku52/nwkit/wiki/Tree-matching-and-projected-matches) for diagrams and the ambiguity rules.
 
@@ -125,6 +127,12 @@ nwkit root --method mv --infile input.nwk --outfile output.nwk
 ```
 
 The root is placed at the position that minimizes the variance of root-to-tip distances across all taxa. MV rooting variance is reported to stderr.
+
+For a two-tip tree, the two branch lengths written on either side of the input
+root are treated as the two halves of one physical edge. MV places the new root
+at the midpoint of their combined length. For example, `(A:1,B:3):7;` becomes
+`(A:2,B:2):7;`: the `A`-to-`B` distance remains `4`, and the root stem length
+`7` is retained. `rootcompare` reports this as one evaluated physical edge.
 
 ## 6. Midpoint rooting
 

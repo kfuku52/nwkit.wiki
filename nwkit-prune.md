@@ -2,6 +2,8 @@
 
 `nwkit prune` removes leaves selected by a regular expression (`--pattern`). With `--invert-match yes`, unmatched leaves are removed instead, so only matched leaves are kept.
 
+Pruning can create internal nodes with only one child. These singleton nodes, including the root, are collapsed before output, and adjoining branch lengths are summed. If only one tip remains, it is written directly (for example, `A:4;`) rather than inside a singleton root wrapper.
+
 ## Examples
 
 ### 1. Remove tips matching a pattern

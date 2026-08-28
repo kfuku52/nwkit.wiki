@@ -1,6 +1,9 @@
 ## Overview
 `nwkit subtree` generates a subtree Newick file. The subtree is defined by the most recent common ancestor (MRCA) of the specified tips.
 
+The input tree must have unique, non-empty tip labels. Quoted labels containing
+only whitespace are considered empty and are rejected.
+
 - `--left-leaf` and `--right-leaf` specify two leaves whose MRCA defines the subtree
 - `--leaves` specifies a comma-separated list of leaves (an alternative to `--left-leaf` and `--right-leaf`)
 - `--orthogroup yes` extracts orthogroup(s) containing all seed genes, using duplication confidence scores to identify orthologous clades

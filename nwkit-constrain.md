@@ -11,6 +11,12 @@ Species-aware matching accepts `GENUS SPECIES`, `GENUS_SPECIES`, and
 `GENUS_SPECIES_SUFFIX`. The suffix is preserved in output but omitted from the
 taxonomy query.
 
+After taxa are matched and optional `--collapse yes` gene collapsing is
+complete, singleton internal nodes are removed. This cleanup occurs after
+duplicate gene tips are collapsed, so that operation cannot leave unary
+clades. A constraint containing only one matched label is written as a direct
+leaf.
+
 ## NCBI Taxonomy backbone
 
 ```bash

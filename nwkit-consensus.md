@@ -2,6 +2,8 @@
 
 `nwkit consensus` builds a consensus tree from a collection of rooted trees or transfers consensus support values onto a reference tree.
 
+A newly built consensus is normalized so that singleton internal nodes are not emitted. In particular, a one-tip consensus is written as a direct leaf. `--reference` mode is different: it deliberately keeps the supplied reference topology unchanged while annotating it.
+
 ![Three rooted phylogenetic trees are summarized into clade frequencies, which also determine the support values and retained clades of a consensus tree.](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/tree-collection-consensus-cladefreq.svg)
 
 *Figure 1. Building a supported consensus from repeated clades. Clades `{A,B}` and `{C,D}` occur in two of three input trees and exceed the default `--min-freq 0.5`; the conflicting `{A,C}` and `{B,D}` clades occur once and are excluded. The retained clade frequencies become branch support values in the consensus tree.*
@@ -54,6 +56,11 @@ nwkit consensus -i trees.nwk -o consensus.nwk \
 ```
 
 Use `mean` or `median` to aggregate branch lengths across matching branches. Use `none` to omit them.
+
+A direct one-tip input such as `A:2;` contributes its length just like the tip
+inside `(A:2);`. Therefore a one-tip consensus can be used as input again
+without losing its branch length, and direct and wrapped one-tip forms are
+aggregated together consistently.
 
 ## Weighted consensus
 

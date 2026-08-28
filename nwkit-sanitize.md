@@ -2,7 +2,7 @@
 
 `nwkit sanitize` eliminates non-standard Newick flavors and standardizes the format. It performs three operations:
 
-- **Singleton removal** (`--remove-singleton yes`, default): collapses singleton nodes (internal nodes with only one child). The branch lengths of the singleton and its child are summed.
+- **Singleton removal** (`--remove-singleton yes`, default): collapses singleton nodes (internal nodes with only one child), including the root and chains ending in one tip. The adjoining branch lengths are summed. A one-tip result is written directly, for example `A:6;`, rather than as `(A:6);`.
 - **Polytomy resolution** (`--resolve-polytomy yes`, default: `no`): resolves multifurcations into a series of dichotomies with zero-length branches.
 - **Name quoting** (`--name-quote`): adds quote characters around leaf names. Values are `single`, `double`, or `none` (default).
 

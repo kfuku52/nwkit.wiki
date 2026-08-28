@@ -2,6 +2,11 @@
 
 `nwkit intersection` drops non-overlapping leaves/sequences between two trees or between a tree and an alignment.
 
+Each tree input must have unique, non-empty tip labels. Quoted labels containing
+only whitespace are considered empty and are rejected.
+
+Before writing the restricted tree, singleton internal nodes are collapsed, including a singleton root and a root wrapper around a single retained tip. The adjoining branch lengths are summed so that distances among retained tips are preserved. A one-tip result is written directly, for example `A:4;`, rather than as `(A:4);`.
+
 ## 1. Taking the intersection between two trees
 
 ### Command
@@ -23,7 +28,7 @@ nwkit intersection --infile input1.nwk --infile2 input2.nwk --outfile output.nwk
 
 ### output.nwk
 ```
-(((A:1,B:1):1,C:2):1):0;
+((A:1,B:1):1,C:2):1;
 ```
 ![Tree restricted to tips shared by both inputs](https://user-images.githubusercontent.com/19270515/224093949-e041a1f9-6221-451a-a40c-071b193fff87.png)
 

@@ -4,6 +4,8 @@
 
 This is useful for simplifying weakly supported regions before plotting or downstream comparison.
 
+After the requested branches are deleted, any resulting singleton nodes are also collapsed. With `--preserve-branch-length yes`, all adjoining lengths are summed; a one-tip result is written as a direct leaf rather than a singleton root wrapper.
+
 ## Collapse by support
 
 ### Command
