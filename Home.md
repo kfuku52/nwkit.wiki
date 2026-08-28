@@ -5,9 +5,9 @@ drawing Newick trees. It also provides reconciliation-aware contrasts and
 phylogenetic regression for analyses in which duplicated gene lineages must
 not be treated as independent repetitions of one species event.
 
-This wiki documents source version 0.40.1 on the default branch. The latest
-packaged release may lag behind the source; run `nwkit --version` before using
-newer workflows such as `rootcompare`, `reconcile`, `contrast`, or `regress`.
+This wiki documents the current default-branch source. Packaged releases may
+lag behind it, so run `nwkit --version` when checking whether an installed
+copy includes a recently documented workflow.
 
 ## Quick start
 

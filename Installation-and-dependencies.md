@@ -1,8 +1,8 @@
 ## Version scope
 
-This wiki documents source version 0.36.0 on the default branch. Packaged
-releases may be older, so confirm the installed version with `nwkit --version`
-when following documentation for recently added commands.
+This wiki follows the current default-branch source. Packaged releases may lag
+behind it; use `nwkit --version` to confirm which version is installed before
+using recently documented features.
 
 ## Installation
 
