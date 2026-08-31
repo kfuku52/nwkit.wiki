@@ -48,7 +48,7 @@ nwkit drop \
 With the same input, the output is:
 
 ```text
-((unknown:1,unknown:1)clade_AB:1,(unknown:1,unknown:1)clade_CD:1)root:0;
+((unknown:1,unknown:1)clade_AB:1,(unknown:1,unknown:1)clade_CD:1)root;
 ```
 
 `--fill` must be numeric when dropping support values or branch lengths.

@@ -105,7 +105,7 @@ nwkit root --method mad --infile input.nwk --outfile output.nwk
 ((A:1,B:2):1.58461,(C:3,(D:1,E:2):1):0.415389);
 ```
 
-The root is placed at the position that minimizes the ancestor deviation across all pairs of taxa. MAD statistics (MAD score, Ambiguity Index, Clock CV) are reported to stderr.
+The root is placed at the position that minimizes the ancestor deviation across all pairs of taxa. The MAD score is reported to stderr.
 
 ## 5. MV rooting (Minimum Variance)
 
@@ -151,9 +151,13 @@ nwkit root --method midpoint --infile input.nwk --outfile output.nwk
 
 ### output.nwk
 ```
-((a:5,b:1):0.5,(c:3,(f:1,(d:1,e:1):2):1):0.5):0;
+(a:5,(b:1,(c:3,(f:1,(d:1,e:1):2):1):1):0):0;
 ```
-<img width="138" alt="Tree rooted at the midpoint of the longest tip-to-tip path" src="https://user-images.githubusercontent.com/19270515/224147270-65912e97-4d23-457c-b3ed-087ff638be92.png">
+![Tree rooted at the midpoint, with distance 5 from the blue root marker to both a and d](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/root-midpoint.svg)
+
+The longest path, for example `a` to `d`, has length `10`. The new root is
+distance `5` from either end. Here the midpoint coincides with an existing
+node, so one of the two root-child branches has length `0`.
 
 ## 7. Taxonomy rooting
 

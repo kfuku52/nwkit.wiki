@@ -21,11 +21,16 @@ nwkit prune --infile input.nwk --outfile output.nwk --pattern "B1|C2"
 
 #### output.nwk
 ```
-(((A1:2,B2:2)1:1,(A2:1,C1:1)1:2)1:1)1:0.25;
+((A1:2,B2:2):1,(A2:1,C1:1):2):1.25;
 ```
-![Tree after pruning tips B1 and C2](https://github.com/user-attachments/assets/804a7914-654b-48bf-83f7-d8d475136794)
+![Tree after pruning B1 and C2 and collapsing singleton nodes](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/prune-singletons.svg)
 
-Tips `B1` and `C2` are removed. The remaining tips and branch lengths are preserved.
+Tips `B1` and `C2` are removed. Singleton paths are collapsed without changing
+distances between the remaining tips. The singleton root is promoted, and its
+stem length is combined with the surviving child's length: `0.25 + 1 = 1.25`.
+The figure marks the promoted root in blue and measures branch lengths from
+that root. Its short left stub is only a drawing convention; the stem length
+is retained in the Newick output.
 
 ### 2. Keep only matching leaves with `--invert-match`
 
@@ -43,7 +48,7 @@ nwkit prune --infile input.nwk --outfile output.nwk --pattern "A.*|B.*" --invert
 
 #### output.nwk
 ```
-(((A1:2,(B1:1,B2:1)1:1)1:1,A2:3)1:1)1:0.25;
+((A1:2,(B1:1,B2:1):1):1,A2:3):1.25;
 ```
 
 Tips `C1` and `C2` are removed because they do not match the pattern `A.*|B.*`. Only tips whose names start with `A` or `B` are kept.

@@ -94,10 +94,18 @@ nwkit regress \
   --out-prefix OG000001
 ```
 
-`--out-prefix` writes an atomic, inspectable bundle containing reconciliation,
+`--out-prefix` writes an inspectable bundle containing reconciliation,
 gene and species contrasts, sampling-covariance sidecars, tip summaries,
 coefficients in `.regression.tsv`, and requested random-effect or sensitivity
 outputs. Its internal transaction lock ends in `.regression-bundle.lock`.
+
+Files are staged before installation and replaced individually. Handled
+installation failures restore previous files and remove newly installed ones;
+recovery backups are retained if restoration itself fails. This does not
+guarantee atomic replacement of the entire bundle after a crash or forced
+termination. Locks coordinate NWKIT writers; external readers can observe an
+intermediate set of files. See the
+[output-protection contract](https://github.com/kfuku52/nwkit/blob/master/CLI_TSV_CONVENTIONS.md#protecting-related-outputs).
 
 To reuse precomputed stages:
 

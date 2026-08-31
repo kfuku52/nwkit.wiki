@@ -21,7 +21,7 @@ nwkit rescale --infile input.nwk --target all --factor 0.5 --outfile output.nwk
 
 #### output.nwk
 ```
-((A:1,B:2)1:3,(C:4,D:5)1:6)1:0;
+((A:1,B:2):3,(C:4,D:5):6);
 ```
 
 All branch lengths are multiplied by 0.5.
@@ -40,7 +40,7 @@ nwkit rescale --infile input.nwk --target leaf --factor 0.1 --outfile output.nwk
 
 #### output.nwk
 ```
-((A:0.2,B:0.4)1:6,(C:0.8,D:1)1:12)1:0;
+((A:0.2,B:0.4):6,(C:0.8,D:1):12);
 ```
 
 Only leaf branch lengths are multiplied by 0.1. Internal branch lengths remain unchanged.

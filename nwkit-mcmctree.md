@@ -101,8 +101,13 @@ The output is ordinary Newick/NHX without a PAML header. Internal nodes carry
 age minus child age. Existing calibration labels are retained as both labels
 and normalized `calibration_*` properties.
 
-Use `--posterior-point median` for median branch lengths or
-`--posterior-ci equal-tail` for equal-tail intervals. `--posterior-burnin`
+Use `--posterior-point median` to select each node's median posterior age;
+branch lengths are then the selected parent age minus child age. This is not
+the median of each branch's sampled lengths. For example, parent ages
+`5, 9, 10` and child ages `1, 8, 2` give a branch length of `9 - 2 = 7`,
+whereas the sampled branch lengths `4, 1, 8` have median `4`.
+
+Use `--posterior-ci equal-tail` for equal-tail intervals. `--posterior-burnin`
 discards additional leading rows and `--posterior-thin` keeps every requested
 row. MCMCtree normally writes `mcmc.txt` after its configured burn-in, so the
 additional NWKIT burn-in defaults to zero.

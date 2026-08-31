@@ -2,6 +2,9 @@
 
 NWKIT uses shared conventions across subcommands so that pipelines do not need command-specific guesses about option spelling, standard streams, table keys, or node identifiers. Command-specific `--help` remains authoritative for options and columns unique to one command.
 
+This page summarizes the [full CLI and TSV specification](https://github.com/kfuku52/nwkit/blob/master/CLI_TSV_CONVENTIONS.md),
+including regression covariance schemas and related-output guarantees.
+
 ## CLI option names
 
 - Canonical long options use kebab-case, for example `--species-map-tsv`, `--quoted-node-names`, and `--retain-per-clade`.
@@ -32,6 +35,11 @@ for this validation; quoting does not turn it into a usable identifier.
 - `--missing-values CSV` controls missing markers in non-key columns. The defaults are the empty string, `NA`, `NaN`, `nan`, `?`, `missing`, and `unknown`.
 - `--unmatched warn|error|ignore` controls table-only rows and tree-only leaves. The default is `warn`.
 
+`contrast --trait` uses the same exact `leaf_name` keys and missing-value
+markers, but defaults to `--unmatched error`. Multiple rows per tip are
+accepted with `--biological-id`; otherwise the required traits must be uniquely
+defined per tip. See the [full tip-table contract](https://github.com/kfuku52/nwkit/blob/master/CLI_TSV_CONVENTIONS.md#tip-keyed-tsv-files).
+
 ## Specialized input TSV schemas
 
 | Option or command | Required columns | Additional rules |
@@ -44,6 +52,14 @@ for this validation; quoting does not turn it into a usable identifier.
 | `table2nwk` input | `branch_id`, `parent` | Optional `name`, `dist`, and `support`; exactly one root has `parent = -1`. |
 
 All supported input TSV options may use `-` for standard input, subject to the single-standard-input rule.
+
+Scalar contrast covariance sidecars accept either explicit covariance pairs
+or sparse factor loadings. In a `covariance_representation=factor-loading`
+row, `contrast_id_2` identifies a latent error column and
+`sampling_covariance` contains a loading, not a covariance value. See the
+[sampling-covariance specification](https://github.com/kfuku52/nwkit/blob/master/CLI_TSV_CONVENTIONS.md#sampling-covariance-representations)
+for completeness and representation rules, including the distinction from
+categorical cross-column audit tables.
 
 ## Output TSV vocabulary
 

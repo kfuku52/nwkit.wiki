@@ -64,7 +64,14 @@ The current schema is `nwkit-audit-v1`. Each record contains:
 - standard-output byte count and SHA-256 hash;
 - warnings and up to 500 standard-error message lines.
 
-An audit record is also attempted when the command fails. This makes a failed validation, strict transfer, or external-resource lookup visible in the same history as successful steps.
+An audit record is also attempted when a command fails after argument parsing
+has succeeded and execution has entered the audit context. This makes a failed
+input validation, strict transfer, or external-resource lookup visible in the
+same history as successful steps. Parser errors, such as an unknown option or
+a missing required option, happen before that context and do not create an
+audit record. For example, `nwkit asr --audit parse-error.jsonl` lacks the
+required trait options and exits without creating the audit file. An invalid
+audit destination such as `--audit -` is also rejected before execution.
 
 Planned output paths are captured before execution and remain in a failed
 record even when the command stops before creating those outputs. This keeps

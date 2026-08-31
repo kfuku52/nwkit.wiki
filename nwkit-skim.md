@@ -49,11 +49,15 @@ nwkit skim \
 
 ### output.nwk
 ```
-(((Euphorbia_lathyris:1,Euphorbia_maculata:1)1:1,Rhizophora_stylosa:2)1:1,((((Panicum_bisulcatum:1,Panicum_coloratum:1,Panicum_hallii:1)1:1,Arundinella_hirta:2)1:1,Aristida_purpurea:3)1:1,Oryza_australiensis:2)1:1)1:0;
+(((Euphorbia_lathyris,Euphorbia_maculata),Rhizophora_stylosa),((((Panicum_bisulcatum,Panicum_coloratum,Panicum_hallii),Arundinella_hirta),Aristida_purpurea),Oryza_australiensis));
 ```
 
-<img width="800" height="400" alt="output" src="https://github.com/user-attachments/assets/98b9154a-4142-4696-9aa1-b898426d2959" />
+![Sampled topology colored by photosynthesis pathway, with BUSCO completeness beside each tip](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/skim-sampled.svg)
 
+The input has no branch lengths, and the output does not invent them. The
+figure uses unit-length branches only for layout; horizontal distances do
+not represent evolutionary distance. Blue tip labels indicate C3, orange
+labels indicate C4, and the badges show `busco_completeness`.
 
 ### output.all.tsv
 |leaf_name|photosynthesis_pathway|busco_completeness|group|
@@ -109,11 +113,13 @@ nwkit skim \
 
 ### output.nwk
 ```
-((Euphorbia_lathyris:1,Euphorbia_maculata:1)1:2,(Panicum_bisulcatum:1,Panicum_coloratum:1,Panicum_hallii:1)1:4)1:0;
+((Euphorbia_lathyris,Euphorbia_maculata),(Panicum_bisulcatum,Panicum_coloratum,Panicum_hallii));
 ```
 
-<img width="900" height="450" alt="out3" src="https://github.com/user-attachments/assets/2bab4d65-36f0-4cc4-b6ef-d58459108717" />
+![Sampled contrastive clades colored by photosynthesis pathway, with BUSCO completeness beside each tip](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/skim-contrastive.svg)
 
+As above, branch lengths remain absent from the output; the figure uses
+unit-length branches for layout only.
 
 ### output.all.tsv
 

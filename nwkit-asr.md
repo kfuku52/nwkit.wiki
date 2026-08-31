@@ -111,7 +111,13 @@ Example `asr_model.tsv`:
 
 | model | num_states | states | root_prior | root_prior_values | rate_estimated | log_likelihood | rate_bounds | rate_x_to_y | rate_y_to_x |
 | --- | ---: | --- | --- | --- | --- | ---: | --- | ---: | ---: |
-| SYM | 2 | x,y | equal | 0.5,0.5 | True | -1.3862947557 | 1e-09,1000.0 | 1.8431952406 | 1.8431952406 |
+| SYM | 2 | x,y | equal | 0.5,0.5 | True | -1.9616585060 | 1e-09,1000.0 | 0.3465738111 | 0.3465738111 |
+
+This table uses the same `tree.nwk` and `traits.tsv` as the basic example,
+with the default equal root prior. Values are rounded to ten decimal places;
+fitted rates can vary slightly across numerical environments. For these two
+states, the theoretical optimum is `rate = log(2)/2` (about `0.34657359`),
+with `log_likelihood = log(9/64)` (about `-1.96165851`).
 
 ## Stochastic mapping summary
 

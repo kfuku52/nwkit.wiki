@@ -54,7 +54,7 @@ nwkit sanitize --resolve-polytomy yes --remove-singleton no --infile input.nwk -
 
 #### output.nwk
 ```
-(((B:1,C:1)0:0,A:1)1:1,((E:1,F:1)0:0,D:1)1:1)1:0;
+(((A:1,B:1)0:0,C:1):1,((D:1,E:1)0:0,F:1):1);
 ```
 
 Each 3-way polytomy is resolved into two dichotomies. Newly created internal branches have zero length. Original leaf branch lengths are preserved.
