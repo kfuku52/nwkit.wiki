@@ -135,7 +135,7 @@ Add `--figure-simulations 1 --seed 7` for a further panel with a simulated histo
 
 ```sh
 nwkit asr -i tree.nwk --input-rooted yes \
-  --trait traits.tsv --state-column "Trait value" --model OU \
+  --trait traits.tsv --state-column "Trait value" --figure-tip-heatmap yes --model OU \
   -o asr.tsv --figure-out asr.pdf --figure-simulations 1 --seed 7
 ```
 
@@ -314,6 +314,23 @@ nwkit asr \
 
 The `leaf_name` input key and output identifiers follow the shared [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions).
 
+## Observed tip heatmap
+
+Add `--figure-tip-heatmap yes` to show observed trait values as a heatmap below
+the phylogeny (`no` is the default). Each cell is aligned to its tip label;
+labels share a common baseline even for non-ultrametric trees, while branch
+lengths and the depth axis remain unchanged. Purple marks the low end of each
+trait's observed range and yellow the high end; gray means missing. ASR-imputed
+values are not substituted into this observed-data heatmap.
+
+Each trait has its own numeric color key. With multiple traits, numbered rows
+match the numbered keys. `asrcompare --figure-layout panels` uses the same
+observations and per-trait ranges for every model, so its heatmaps are directly
+comparable. The strip displays the observed trait (or the effective weighted
+observation when using replicate inputs), not the latent tip mean. Measurement
+uncertainty remains in the ASR panel. Heatmaps only affect figures and require
+`--figure-out`; comparison figures additionally require panel layout.
+
 ## Speciation and duplication circles
 
 
@@ -348,7 +365,7 @@ The development checkout also supports a single-page model-panel PDF from
 
 ```sh
 nwkit asrcompare -i tree.nwk --input-rooted yes \
-  --trait traits.tsv --state-column "Trait value" --models BM,OU \
+  --trait traits.tsv --state-column "Trait value" --figure-tip-heatmap yes --models BM,OU \
   -o comparison.tsv --figure-out model-panels.pdf \
   --figure-layout panels --figure-simulations 1 --seed 7
 ```
