@@ -4,6 +4,7 @@
 
 - `--target` specifies which nodes to label: `all`, `root`, `leaf`, or `intnode`
 - `--prefix` sets the prefix for generated labels (default: `n`)
+- `--start` sets the first candidate integer (default: `0`); level-order numbering skips names reserved by other nodes
 - `--force` controls whether to overwrite existing node names
 
 By default (`--force no`), only unnamed nodes receive new labels. Existing names are preserved.
@@ -66,3 +67,13 @@ nwkit label --infile input.nwk --target all --prefix node --force yes --outfile 
 ```
 
 With `--force yes`, all node names (including leaf names) are overwritten with the specified prefix followed by a sequential number.
+
+## Starting at one
+
+```sh
+nwkit label --infile input.nwk --target intnode --prefix s --start 1 --force yes --outfile output.nwk
+```
+
+For `((A:1,B:1):1,(C:1,D:1):1);`, the output is
+`((A:1,B:1)s2:1,(C:1,D:1)s3:1)s1;`. Leaf names and branch lengths are retained.
+`--start` is available from NWKIT 0.43.7.

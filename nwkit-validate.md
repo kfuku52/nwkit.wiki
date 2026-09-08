@@ -65,3 +65,18 @@ This checks whether tip labels can be parsed as species labels and whether repea
 - `--fail-on-issue yes|no`: write the complete report and then exit nonzero when any issue is reported
 
 `--format auto-strict` is useful when ambiguous unquoted numeric internal labels should fail during parsing rather than be resolved automatically.
+
+## Requiring complete branch lengths
+
+```sh
+nwkit validate --infile dated.nhx --require-all-lengths yes --fail-on-issue yes --outfile validation.tsv
+```
+
+From NWKIT 0.43.7, `--require-all-lengths yes` reports `missing_branch_length`
+when any non-root node lacks a branch length. The root stem remains optional.
+The default is `no`; TSV columns are unchanged. Finite and non-negative lengths
+are always checked. This requirement is separate from ultrametricity, so rounded
+posterior mean branch lengths need not be exactly ultrametric.
+
+Use [`convert`](https://github.com/kfuku52/nwkit/wiki/nwkit-convert) to extract and
+serialize a selected tree from FigTree NEXUS or MCMCtree output.

@@ -133,3 +133,15 @@ PAML/FigTree `[&95%HPD={lower,upper}]` and older
 `[&95%={lower,upper}]` comments become `age_ci_*` NHX properties. They are
 therefore available to later commands and are drawn automatically by
 `nwkit draw`.
+
+## Converting existing MCMCtree output
+
+[`nwkit convert`](https://github.com/kfuku52/nwkit/wiki/nwkit-convert) handles
+existing tree containers and time-unit conversion. `nwkit mcmctree` prepares
+calibrations or computes summaries from posterior samples; `convert` retains
+supplied interval methods and levels without recomputing them.
+
+```sh
+nwkit convert --infile mcmctree.out --from mcmctree-output --to figtree --time-factor 1000 --outfile FigTree.tre
+nwkit convert --infile FigTree.tre --to nhx --outfile dated.nhx
+```

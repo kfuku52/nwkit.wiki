@@ -87,3 +87,13 @@ These older interfaces remain accepted, but canonical output and new examples us
 | monophyly `*_leaves`, `num_*_leaves` | `*_taxa`, `num_*_taxa` |
 | transfer/compose `*_taxon_count` | `num_*_taxa` |
 | report `node_id`, `target_node_id`, `source_node_id` | `branch_id`, `target_branch_id`, `source_branch_id` |
+
+## Tree conversion
+
+[`convert`](https://github.com/kfuku52/nwkit/wiki/nwkit-convert) uses `--from` and
+`--to` for container formats. `--format` remains the ETE parser selector. Input
+and output default to standard streams (`-`); named outputs use a transaction.
+`--age-ci drop` explicitly removes intervals; other properties are not silently
+discarded to produce plain Newick. `label --start` configures numbering, and
+`validate --require-all-lengths yes` adds `missing_branch_length` to the existing
+`issues` field without changing TSV columns.
