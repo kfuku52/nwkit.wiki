@@ -373,3 +373,25 @@ interpretation.
 - `--transparent yes|no`: use a transparent output background
 
 The trait table uses the shared `leaf_name`, missing-value, and unmatched-row rules described in [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions).
+
+## Display branch IDs for ASR regime maps
+
+In the development checkout (not yet in a published package release), `branch_id`
+is a computed label property. It uses the same input-tree IDs as `nwkit nwk2table`
+and `nwkit asr`, including root 0:
+
+```sh
+nwkit draw -i tree.nwk --input-rooted yes -o branch-ids.svg \
+  --node-label-property branch_id --node-label-target all \
+  --node-label-prefix 'ID=' --support-labels no \
+  --species-overlap-node-plot no --figure-width 6 --figure-height 2.5
+```
+
+These IDs are shown as integers regardless of `--node-label-decimals`. They are
+computed before display ladderization and collapse, replacing any NHX property
+named `branch_id` for the drawing. A collapsed clade retains its original root
+ID; hidden descendants are not shown. Node-label targets, prefixes, and filters
+also apply to computed IDs. Rebuild the mapping if the actual input tree changes.
+
+See [the ASR branch-ID workflow](nwkit-asr#find-branch-ids-before-assigning-regimes)
+for exporting the corresponding table and preparing `--regime-map`.

@@ -64,6 +64,66 @@ By default, `nwkit asr` writes all nodes. Observed tips are included with their 
 | 5 | 2 | leaf | C | y | False | y | 1.0000000000 | 0.0000000000 | 1.0000000000 |
 | 6 | 2 | leaf | D |  | True | y | 0.6431916099 | 0.3568083901 | 0.6431916099 |
 
+## Find branch IDs before assigning regimes
+
+Use `nwkit nwk2table` on the **same input tree** you will pass to ASR:
+
+```sh
+nwkit nwk2table -i tree.nwk --input-rooted yes -o branches.tsv
+```
+
+The table includes `branch_id`, `parent`, `name`, and `dist`. Root 0 has parent
+`-1`; every other ID identifies the branch entering that node from its parent.
+IDs follow level-order traversal of the input tree, including unnamed internal
+nodes. No preliminary ASR fit is needed.
+
+The computed `branch_id` drawing property described below is available in the development checkout; it has not yet been published in a package release. `nwk2table` is already available.
+
+To see those same IDs on a tree, use the computed `branch_id` label property:
+
+```sh
+nwkit draw -i tree.nwk --input-rooted yes -o branch-ids.svg \
+  --node-label-property branch_id --node-label-target all \
+  --node-label-prefix 'ID=' --support-labels no \
+  --species-overlap-node-plot no --figure-width 6 --figure-height 2.5
+```
+
+PDF and PNG destinations work as well. IDs are displayed as integers. The `all`
+target includes root and tips; the default label target is only internal nodes.
+Drawing computes IDs before `--ladderize` and `--max-visible-tips`, so these
+display operations preserve the original mapping. A collapsed clade shows its
+original clade-root ID, not the IDs of hidden descendants; use the uncollapsed
+tree to prepare a complete regime map. Selecting `branch_id` recomputes IDs from
+the input tree even if NHX already contains a property with that name.
+
+For example, `((A:1,B:1):1,C:2);` has root 0, the A/B internal node 1, C 2,
+A 3, and B 4. Assigning the entire A/B clade to `high` gives:
+
+```tsv
+branch_id	regime
+0	baseline
+1	high
+2	baseline
+3	high
+4	high
+```
+
+Save **only these two columns** as `regimes.tsv` and pass
+`--regime-map regimes.tsv` with a regime model such as OUM or MK-REGIME. Every
+ID, including root 0, must occur exactly once. Assignments are per incoming
+branch and do not automatically propagate to descendants. The map specifies
+the regimes; ASR does not search for their locations.
+
+Rerooting, pruning, or reordering the actual input tree can change IDs. If the
+input changes, regenerate both the ID table/figure and the regime map. Use the
+same input format and rootedness interpretation in all commands.
+
+![Input-tree branch IDs matching nwk2table and ASR](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/asr-branch-ids.svg)
+
+The figure uses the five-node example above. Labels identify nodes and their incoming branches; ID 0 identifies the root.
+
+For continuous and discrete regime-model options, see the [ancestral reconstruction guide](https://github.com/kfuku52/nwkit/blob/master/ASR.md).
+
 ## MAP-only output
 
 Use `--output map` to report only the most likely state and its posterior probability.
