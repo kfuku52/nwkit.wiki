@@ -165,7 +165,7 @@ EB, and ACDC currently support node-summary figures but not history panels.
 ![Synthetic OUM example with a new simulated evolutionary history](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/asr-simulated-history.svg)
 
 The example labels its synthetic trait `Trait value` and displays tip names vertically.
-This is a synthetic, strictly bifurcating 12-tip example with three supplied regimes, not data from
+This is a synthetic, strictly bifurcating 16-tip example with three supplied regimes, not data from
 the motivating paper. Its alpha, diffusion rate, and regime optima are fixed;
 the right-hand history is unconditional. The missing observation at `Rattus_norvegicus_2` is imputed
 in the middle panel. The local development checkout includes the input files
@@ -313,6 +313,15 @@ nwkit asr \
 - `--seed INT`: random seed for stochastic mapping.
 
 The `leaf_name` input key and output identifiers follow the shared [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions).
+
+The current example has eight species with two copies each. Its root is a
+speciation, and three independent duplication nodes occur in the primate,
+rodent, and bird clades. Every duplication has a speciation parent and two
+speciation children, giving three explicit ancestor-to-descendant
+**speciation -> duplication -> speciation** patterns. The shared species-overlap
+classifier reports 3 duplications and 12 speciations across the 31-node binary
+tree. Regime assignments are supplied separately: copy 1 remains baseline,
+primate/bird copy 2 is high, and rodent copy 2 is low. All tips remain at depth 4.
 
 ## Observed tip heatmap
 
