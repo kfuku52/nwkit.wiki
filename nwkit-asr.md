@@ -124,6 +124,52 @@ The figure uses the five-node example above. Labels identify nodes and their inc
 
 For continuous and discrete regime-model options, see the [ancestral reconstruction guide](https://github.com/kfuku52/nwkit/blob/master/ASR.md).
 
+## Continuous ASR figures and simulated histories
+
+These figure options are available in the development checkout and have not yet
+been published in a package release. Add `--figure-out asr.pdf` to a continuous
+ASR command to show the tree beside node means, conditional marginal intervals,
+and observed tips. PNG and SVG are also supported.
+
+Add `--figure-simulations 1 --seed 7` for a further panel with a simulated history:
+
+```sh
+nwkit asr -i tree.nwk --input-rooted yes \
+  --trait traits.tsv --state-column expression --model OU \
+  -o asr.tsv --figure-out asr.pdf --figure-simulations 1 --seed 7
+```
+
+The ASR and simulation panels use the same branch colors, depth axis, and trait
+scale. Each history is joint across the tree: daughter branches inherit the
+same simulated parent value. OU optima are dashed references, not ancestral
+values. In the ASR panel, straight segments only connect node means; in the
+simulation panel, paths connect exact Gaussian draws at a finite grid of points.
+The input tree and the ASR fit are unchanged.
+
+- `--figure-simulation-mode unconditional` is the default. It generates new
+  latent histories using fitted/fixed parameters, without conditioning on the
+  observed tips. Proper OU roots follow the selected prior. With an improper
+  flat root, histories start at the inferred root mean; the figure states this.
+- `--figure-simulation-mode conditional` draws joint posterior histories.
+  Error-free observed tips are pinned to their values; noisy and missing tips
+  remain uncertain. Both modes condition on the selected parameters and tree.
+- `--figure-simulations N` overlays N histories. `--figure-simulation-steps 200`
+  is the default resolution along the longest branch; shorter branches receive
+  proportional counts. The finite grid does not show every intervening fluctuation.
+
+History panels support BM, BM-DRIFT, BMS, BMS-DRIFT, OU, OUM, OUMA, OUMV, OUMVA,
+MV-BM, MV-OU, and MV-OU-DIAG. Multivariate histories preserve cross-trait covariance
+and require positive-definite fitted diffusion covariance. LAMBDA, KAPPA, DELTA,
+EB, and ACDC currently support node-summary figures but not history panels.
+
+![Synthetic OUM example with a new simulated evolutionary history](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/asr-simulated-history.svg)
+
+This is a synthetic 12-tip example with three supplied regimes, not data from
+the motivating paper. Its alpha, diffusion rate, and regime optima are fixed;
+the right-hand history is unconditional. The missing observation at H is imputed
+in the middle panel. The local development checkout includes the input files
+and complete reproduction command in `examples/asr_figure/README.md`.
+
 ## MAP-only output
 
 Use `--output map` to report only the most likely state and its posterior probability.
