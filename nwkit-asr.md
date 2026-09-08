@@ -4,6 +4,8 @@
 
 The command reads a rooted Newick tree with branch lengths and a TSV trait table with a `leaf_name` column. It reports posterior state probabilities or the maximum a posteriori state. By default, all nodes are reported, including observed tips, missing tips, and internal nodes.
 
+Tree and trait-table files use UTF-8 (an optional BOM is accepted), including on Windows.
+
 Supported rate models:
 
 | Model | Meaning |
