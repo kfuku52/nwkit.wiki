@@ -135,7 +135,7 @@ Add `--figure-simulations 1 --seed 7` for a further panel with a simulated histo
 
 ```sh
 nwkit asr -i tree.nwk --input-rooted yes \
-  --trait traits.tsv --state-column expression --model OU \
+  --trait traits.tsv --state-column "Trait value" --model OU \
   -o asr.tsv --figure-out asr.pdf --figure-simulations 1 --seed 7
 ```
 
@@ -164,6 +164,7 @@ EB, and ACDC currently support node-summary figures but not history panels.
 
 ![Synthetic OUM example with a new simulated evolutionary history](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/asr-simulated-history.svg)
 
+The example labels its synthetic trait `Trait value` and displays tip names vertically.
 This is a synthetic, strictly bifurcating 12-tip example with three supplied regimes, not data from
 the motivating paper. Its alpha, diffusion rate, and regime optima are fixed;
 the right-hand history is unconditional. The missing observation at `Rattus_norvegicus_2` is imputed
@@ -347,7 +348,7 @@ The development checkout also supports a single-page model-panel PDF from
 
 ```sh
 nwkit asrcompare -i tree.nwk --input-rooted yes \
-  --trait traits.tsv --state-column expression --models BM,OU \
+  --trait traits.tsv --state-column "Trait value" --models BM,OU \
   -o comparison.tsv --figure-out model-panels.pdf \
   --figure-layout panels --figure-simulations 1 --seed 7
 ```
