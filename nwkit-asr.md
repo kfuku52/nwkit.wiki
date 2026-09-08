@@ -134,7 +134,7 @@ Add `--figure-simulations 1 --seed 7` for a further panel with a simulated histo
 
 ```sh
 nwkit asr -i tree.nwk --input-rooted yes \
-  --trait traits.tsv --state-column "Trait value" --figure-tip-heatmap yes --model OU \
+  --trait traits.tsv --state-column "Trait value" --figure-tip-heatmap yes --figure-trait-tip-labels yes --model OU \
   -o asr.tsv --figure-out asr.pdf --figure-simulations 1 --seed 7
 ```
 
@@ -169,6 +169,21 @@ the motivating paper. Its alpha, diffusion rate, and regime optima are fixed;
 the right-hand history is unconditional. The missing observation at `Rattus_norvegicus_2` is imputed
 in the middle panel. The [reproducible example](https://github.com/kfuku52/nwkit/tree/master/examples/asr_figure)
 includes the input files and complete reproduction commands.
+
+### Tip names below ASR and simulation
+
+From GitHub version 0.43.9, add `--figure-trait-tip-labels yes` to place full tip
+names in detached strips below ASR and simulation panels. The examples above
+and below enable this option; the default is `no`. All three plot areas have
+equal widths.
+
+Each strip repeats tip values on the main plot's x scale, then uses thin,
+regime-colored connectors to evenly spaced names sorted by value. This keeps
+names out of the trajectories and confidence intervals. ASR uses posterior tip
+means, including imputed tips. Simulation uses the first sampled history's tip
+endpoints; the strip explicitly says “first history” when several are drawn.
+The names remain unabridged. This option also works with
+`asrcompare --figure-layout panels` and requires `--figure-out`.
 
 ## MAP-only output
 
@@ -378,7 +393,7 @@ The development checkout also supports a single-page model-panel PDF from
 
 ```sh
 nwkit asrcompare -i tree.nwk --input-rooted yes \
-  --trait traits.tsv --state-column "Trait value" --figure-tip-heatmap yes --models BM,OU \
+  --trait traits.tsv --state-column "Trait value" --figure-tip-heatmap yes --figure-trait-tip-labels yes --models BM,OU \
   -o comparison.tsv --figure-out model-panels.pdf \
   --figure-layout panels --figure-simulations 1 --seed 7
 ```
