@@ -158,7 +158,7 @@ The input tree and the ASR fit are unchanged.
   proportional counts. The finite grid does not show every intervening fluctuation.
 
 History panels support BM, BM-DRIFT, BMS, BMS-DRIFT, OU, OUM, OUMA, OUMV, OUMVA,
-MV-BM, MV-OU, and MV-OU-DIAG. Multivariate histories preserve cross-trait covariance
+MV-BM, MV-OU, MV-OU-DIAG, and MV-OU-FULL. Multivariate histories preserve cross-trait covariance
 and require positive-definite fitted diffusion covariance. LAMBDA, KAPPA, DELTA,
 EB, and ACDC currently support node-summary figures but not history panels.
 
@@ -312,3 +312,39 @@ nwkit asr \
 - `--seed INT`: random seed for stochastic mapping.
 
 The `leaf_name` input key and output identifiers follow the shared [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions).
+
+## Compare model panels on one PDF page
+
+The development checkout also supports a single-page model-panel PDF from
+`asrcompare`:
+
+```sh
+nwkit asrcompare -i tree.nwk --input-rooted yes \
+  --trait traits.tsv --state-column expression --models BM,OU \
+  -o comparison.tsv --figure-out model-panels.pdf \
+  --figure-layout panels --figure-simulations 1 --seed 7
+```
+
+Each fitted model gets one row containing its phylogeny, all-node ASR summaries,
+and sampled histories. Fits and posteriors are reused without refitting. Every
+trait has its own pair of panels; its value limits are shared across models.
+Headers show IC values and fit status, with ranks restricted to the stated
+compatible likelihood/root comparison set. Failed or skipped automatic candidates
+and equivalent aliases remain labeled rows with their reasons.
+
+Use `--figure-simulation-mode conditional` for histories conditioned on observed
+tips. The default is unconditional simulation. Omit `--figure-simulations` to show
+just trees and ASR. Transformed models show ASR but label branch simulation as
+unavailable. Simulation seeds are stable per model identity. `--figure-width`
+and `--figure-height` set the entire page size in inches; defaults expand to fit
+all models on one custom-size page. The existing statistics table remains the
+default `--figure-layout table`; panel layout currently requires continuous traits.
+The PDF and comparison TSV are installed together after successful rendering.
+
+![BM, OUM, and OU with ASR and simulated histories on one page](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/asr-model-comparison.png)
+
+The synthetic example above uses fixed diffusion/alpha and supplied OUM optima;
+it demonstrates plotting, not an unbiased model-selection experiment. BM uses a
+flat-root likelihood and is not ranked against the stationary-root OU/OUM set.
+The reproduction command and inputs are in the local development checkout at
+`examples/asr_figure/README.md`.
