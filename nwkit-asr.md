@@ -155,6 +155,9 @@ The input tree and the ASR fit are unchanged.
 - `--figure-simulations N` overlays N histories. `--figure-simulation-steps 200`
   is the default resolution along the longest branch; shorter branches receive
   proportional counts. The finite grid does not show every intervening fluctuation.
+- Multivariate histories are checked before tree subdivision against a 512 MiB
+  estimate for matrices and sample arrays. Conditional histories retain more
+  matrices. Reduce grid resolution, history count, or trait count if rejected.
 
 History panels support BM, BM-DRIFT, BMS, BMS-DRIFT, OU, OUM, OUMA, OUMV, OUMVA,
 MV-BM, MV-OU, MV-OU-DIAG, and MV-OU-FULL. Multivariate histories preserve cross-trait covariance
@@ -410,7 +413,11 @@ tips. The default is unconditional simulation. Omit `--figure-simulations` to sh
 just trees and ASR. Transformed models show ASR but label branch simulation as
 unavailable. Simulation seeds are stable per model identity. `--figure-width`
 and `--figure-height` set the entire page size in inches; defaults expand to fit
-all models on one custom-size page. The existing statistics table remains the
+all models on one custom-size page. Automatic width reserves label spacing in
+all equal-width columns; many tips and traits can produce a wide page. An
+explicit width can crowd labels. Both standalone and comparison figures select
+an installed font covering the tip and trait names.
+The existing statistics table remains the
 default `--figure-layout table`; panel layout currently requires continuous traits.
 The PDF and comparison TSV are installed together after successful rendering.
 
