@@ -164,9 +164,9 @@ EB, and ACDC currently support node-summary figures but not history panels.
 
 ![Synthetic OUM example with a new simulated evolutionary history](https://raw.githubusercontent.com/wiki/kfuku52/nwkit/images/asr-simulated-history.svg)
 
-This is a synthetic 12-tip example with three supplied regimes, not data from
+This is a synthetic, strictly bifurcating 12-tip example with three supplied regimes, not data from
 the motivating paper. Its alpha, diffusion rate, and regime optima are fixed;
-the right-hand history is unconditional. The missing observation at H is imputed
+the right-hand history is unconditional. The missing observation at `Rattus_norvegicus_2` is imputed
 in the middle panel. The local development checkout includes the input files
 and complete reproduction command in `examples/asr_figure/README.md`.
 
@@ -312,6 +312,32 @@ nwkit asr \
 - `--seed INT`: random seed for stochastic mapping.
 
 The `leaf_name` input key and output identifiers follow the shared [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions).
+
+## Speciation and duplication circles
+
+
+`asr` and `asrcompare --figure-layout panels` accept the same species parser
+controls as `draw`: `--species-parser`, `--species-regex`, and
+`--species-map-tsv`. With `--species-overlap-node-plot auto` (default), all tip
+labels must be parseable before event colors are enabled. For example,
+`Homo_sapiens_1` and `Homo_sapiens_2` both identify species `Homo_sapiens` under
+the default parser. An overlap in species between child clades labels a branching
+node as duplication (red); disjoint child species sets label it as speciation
+(blue), using exactly the same heuristic and colors as `draw`.
+
+Event circles appear at the corresponding nodes in the phylogeny, ASR, and
+simulated-history panels. Branch colors and OU reference lines continue to
+indicate supplied regimes. `--species-overlap-node-plot no` disables event
+colors. `yes` classifies fully parsed subtrees even if other labels are missing
+or unparseable; nodes depending on unparseable species remain unclassified.
+These events are inferred from tip labels and topology, not trait values or
+simulated paths, and do not discover regime shifts.
+
+Simulation circles always mark the root and every original branching node,
+including with event colors disabled. Each circle uses that history's sampled
+node value; it is shared by incoming and daughter paths. Grid points and terminal
+tips are not marked as branching events. Coincident sampled node values can
+overlap, particularly with error-free conditioning or zero branch lengths.
 
 ## Compare model panels on one PDF page
 
