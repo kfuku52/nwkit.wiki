@@ -77,7 +77,7 @@ The table includes `branch_id`, `parent`, `name`, and `dist`. Root 0 has parent
 IDs follow level-order traversal of the input tree, including unnamed internal
 nodes. No preliminary ASR fit is needed.
 
-The computed `branch_id` drawing property described below is available in the development checkout; it has not yet been published in a package release. `nwk2table` is already available.
+The computed `branch_id` drawing property described below is available from GitHub version 0.43.8. `nwk2table` is also available.
 
 To see those same IDs on a tree, use the computed `branch_id` label property:
 
@@ -126,8 +126,7 @@ For continuous and discrete regime-model options, see the [ancestral reconstruct
 
 ## Continuous ASR figures and simulated histories
 
-These figure options are available in the development checkout and have not yet
-been published in a package release. Add `--figure-out asr.pdf` to a continuous
+These figure options are available from GitHub version 0.43.8. Add `--figure-out asr.pdf` to a continuous
 ASR command to show the tree beside node means, conditional marginal intervals,
 and observed tips. PNG and SVG are also supported.
 
@@ -168,8 +167,8 @@ The example labels its synthetic trait `Trait value` and displays tip names vert
 This is a synthetic, strictly bifurcating 16-tip example with three supplied regimes, not data from
 the motivating paper. Its alpha, diffusion rate, and regime optima are fixed;
 the right-hand history is unconditional. The missing observation at `Rattus_norvegicus_2` is imputed
-in the middle panel. The local development checkout includes the input files
-and complete reproduction command in `examples/asr_figure/README.md`.
+in the middle panel. The [reproducible example](https://github.com/kfuku52/nwkit/tree/master/examples/asr_figure)
+includes the input files and complete reproduction commands.
 
 ## MAP-only output
 
@@ -405,5 +404,5 @@ The PDF and comparison TSV are installed together after successful rendering.
 The synthetic example above uses fixed diffusion/alpha and supplied OUM optima;
 it demonstrates plotting, not an unbiased model-selection experiment. BM uses a
 flat-root likelihood and is not ranked against the stationary-root OU/OUM set.
-The reproduction command and inputs are in the local development checkout at
-`examples/asr_figure/README.md`.
+The reproduction command and inputs are in the
+[example guide](https://github.com/kfuku52/nwkit/blob/master/examples/asr_figure/README.md).
