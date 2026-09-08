@@ -323,6 +323,11 @@ classifier reports 3 duplications and 12 speciations across the 31-node binary
 tree. Regime assignments are supplied separately: copy 1 remains baseline,
 primate/bird copy 2 is high, and rodent copy 2 is low. All tips remain at depth 4.
 
+The duplication depths are spread across 0.6 (birds), 2.0 (primates), and
+3.5 (rodents), measured from the root. With tips at depth 4, the rodent
+duplication lies near the terminal branches; its daughter speciations occur
+at depths 3.75 and 3.8.
+
 ## Observed tip heatmap
 
 Add `--figure-tip-heatmap yes` to show observed trait values as a heatmap below
