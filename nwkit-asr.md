@@ -326,7 +326,8 @@ node as duplication (red); disjoint child species sets label it as speciation
 (blue), using exactly the same heuristic and colors as `draw`.
 
 Event circles appear at the corresponding nodes in the phylogeny, ASR, and
-simulated-history panels. Branch colors and OU reference lines continue to
+simulated-history panels. ASR interval bars match their node circle colors.
+Branch colors and OU reference lines continue to
 indicate supplied regimes. `--species-overlap-node-plot no` disables event
 colors. `yes` classifies fully parsed subtrees even if other labels are missing
 or unparseable; nodes depending on unparseable species remain unclassified.
