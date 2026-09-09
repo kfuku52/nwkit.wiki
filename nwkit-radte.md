@@ -113,3 +113,16 @@ Run `nwkit radte --help` for all controls.
 ## Workflow benchmarks
 
 See [RADTE workflow performance](https://github.com/kfuku52/nwkit/wiki/RADTE-performance) for pinned-version native, R RADTE and MCMCTree comparisons, including runtime, accuracy, interval coverage, limitations and reproducible data.
+
+
+## Optional IQ-TREE 3 library worker
+
+NWKIT 0.43.15 and later can use an external worker linked to an
+unmodified official IQ-TREE 3 library. IQ-TREE is not bundled in NWKIT, and
+analysis runs never download or compile it. The ordinary IQ-TREE 3 CLI remains
+required for the initial model fit.
+
+See [IQ-TREE library setup](IQ-TREE-library) for the library build, one-time
+adapter installation, availability checks, runtime selection and separate
+Conda packaging. The optional library interface requires NWKIT 0.43.15 or later with
+`python -m nwkit.iqtree_library --help`; it is not present in older releases.
