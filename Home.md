@@ -58,7 +58,6 @@ authoritative options of one command.
 - [`mark`](https://github.com/kfuku52/nwkit/wiki/nwkit-mark): Adding text to node labels by identifying targets with a leaf-name regex
 - [`mcmctree`](https://github.com/kfuku52/nwkit/wiki/nwkit-mcmctree): Preparing PAML calibrations and summarizing posterior node ages as dated NHX trees
 - [`monophyly`](https://github.com/kfuku52/nwkit/wiki/nwkit-monophyly): Assessing whether species or trait-defined groups are monophyletic
-- [`nhx2nwk`](https://github.com/kfuku52/nwkit/wiki/nwkit-nhx2nwk): Generating Newick from NHX
 - [`nwk2table`](https://github.com/kfuku52/nwkit/wiki/nwkit-nwk2table): Converting a Newick tree into a parent-child table
 - [`regress`](https://github.com/kfuku52/nwkit/wiki/nwkit-regress): Fitting conventional PGLS, reconciled speciation-contrast models, and supported phylogenetic GLMMs
 - [`printlabel`](https://github.com/kfuku52/nwkit/wiki/nwkit-printlabel): Searching and printing node labels

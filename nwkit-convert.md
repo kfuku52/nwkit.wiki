@@ -2,7 +2,7 @@
 
 Available in NWKIT 0.43.7 and newer.
 
-`nwkit convert` converts one tree without renaming its nodes or inferring new
+`nwkit convert` converts one tree without implicitly renaming its nodes or inferring new
 ages or credible intervals. It accepts Newick, NHX, FigTree NEXUS and the
 `Species tree for FigTree` block in MCMCtree's main output.
 
@@ -34,6 +34,40 @@ explicitly removes all four interval attributes; its default is `keep`.
 Plain Newick output refuses to discard NHX properties implicitly. Use NHX or
 FigTree to retain other attributes. Ordinary comments and uninterpreted FigTree
 fields are retained as comments; no time semantics are inferred for them.
+
+## Replacing NHX-to-Newick workflows
+
+The NHX-to-Newick workflow previously provided by `nhx2nwk` is now integrated
+into `convert`; use `nwkit convert` for new workflows. The options below are
+new development-version additions and are not part of the original 0.43.7 release.
+
+```sh
+# Explicitly remove NHX and normalized age/interval properties.
+nwkit convert -i input.nhx --to newick --properties drop -o output.nwk
+# First copy S into internal node labels, then remove properties.
+nwkit convert -i input.nhx --to newick --node-label S --properties drop -o labeled.nwk
+```
+
+The default `--properties keep` refuses lossy plain-Newick output. Ordinary
+comments, uninterpreted FigTree fields, and explicit rooting declarations remain
+even with `drop`. Invalid annotations are rejected before removal.
+
+`--node-label PROPERTY` copies the original property value before scaling or
+removal, replacing internal labels (including the root). Missing properties leave
+labels unchanged; tip names never change. Copied values are quoted Newick names,
+including numeric values: use `--format 1` to read them as names downstream.
+Property copies remain in NHX/FigTree output unless explicitly dropped.
+Generated labels may be safely quoted even with the input-only option
+`--quoted-node-names no`. `nwkit_rooted` is copied before rooting declarations
+are canonicalized or overridden.
+
+NHX keys `name`, `dist`, and `support` are rejected, even with `--properties drop`:
+ETE interprets them as overrides of Newick fields, which can silently change
+the converted tree. Put those values in Newick fields or rename the attributes
+to non-reserved keys before conversion.
+
+The legacy command remains available for existing scripts. `convert` retains
+stricter validation and container selection, so it is not a byte-for-byte alias.
 
 Multiple input trees require a one-based `--tree-index`. MCMCtree's known
 paired plain and CI-annotated renderings of the same dated tree are recognized
