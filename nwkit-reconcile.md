@@ -2,7 +2,8 @@
 
 `nwkit reconcile` maps every node of a rooted gene tree to a rooted
 species tree. It writes an auditable TSV used by `nwkit contrast` and raw-input
-`nwkit regress`; it does not estimate expression contrasts or fit the regression.
+`nwkit regress`, and by experimental `nwkit radte` dating; reconciliation itself
+does not estimate ages or expression contrasts, or fit the regression.
 
 ## Basic use
 
@@ -59,6 +60,12 @@ repeated species event from becoming pseudoreplication.
 
 Use `--unmatched error` for production analyses. `warn` and `ignore` are useful
 only when deliberate pruning or incomplete mappings are being audited.
+
+For dating, pass the complete table to
+[`nwkit radte`](https://github.com/kfuku52/nwkit/wiki/nwkit-radte) with
+`--reconciliation reconciliation.tsv`, the same rooted gene tree, and a dated
+species tree. Gene speciation nodes mapped to one species event share one age.
+RADTE currently supports resolved duplication/loss events and rejects transfers.
 
 See also [`nwkit contrast`](https://github.com/kfuku52/nwkit/wiki/nwkit-contrast),
 [`nwkit regress`](https://github.com/kfuku52/nwkit/wiki/nwkit-regress), and the

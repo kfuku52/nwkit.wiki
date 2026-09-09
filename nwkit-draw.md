@@ -255,7 +255,9 @@ MCMCtree/FigTree node-age intervals are also displayed automatically. In
 branch-length-aware Cartesian layouts they are placed on the time direction;
 in spatial layouts internal intervals follow the local depth direction and the
 root interval is printed explicitly. Use
-`--time-credible-intervals auto|yes|no` to control this layer.
+`--time-credible-intervals auto|yes|no` to control this layer. In Cartesian
+layouts, saved horizontal axis limits expand to include interval endpoints
+that extend beyond node positions, including an older root-age endpoint.
 
 To visualize the posterior rather than only its summary, provide the original
 fixed topology and MCMCtree's `mcmc.txt`:

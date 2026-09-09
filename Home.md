@@ -1,7 +1,8 @@
 ## Overview
 
 NWKIT is a command-line toolkit for inspecting, transforming, comparing, and
-drawing Newick trees. It also provides reconciliation-aware contrasts and
+drawing Newick trees. Experimental reconciled gene-tree dating shares ages
+across paralogs mapped to the same species event. NWKIT also provides reconciliation-aware contrasts and
 phylogenetic regression for analyses in which duplicated gene lineages must
 not be treated as independent repetitions of one species event.
 
@@ -30,6 +31,9 @@ authoritative options of one command.
 - [Tree matching and projected matches](https://github.com/kfuku52/nwkit/wiki/Tree-matching-and-projected-matches): Exact and shared-tip correspondence, ambiguity handling, and transfer safety
 - [Provenance audit records](https://github.com/kfuku52/nwkit/wiki/Provenance-audit-records): Appending machine-readable arguments, hashes, warnings, and execution status to JSON Lines
 - [Reconciled phylogenetic regression](https://github.com/kfuku52/nwkit/wiki/nwkit-regress#reconciled-speciation-contrast-mode): Relating gene-expression changes to species-trait changes without treating repeated paralogs as independent species events
+
+- [Reconciled gene-tree dating](https://github.com/kfuku52/nwkit/wiki/nwkit-radte): Shared speciation ages, native relaxed clocks, and an optional MCMCTree reference
+- [Development and validation](https://github.com/kfuku52/nwkit/wiki/Development-and-validation): Formatting, tests, complexity warnings, and documented upper-limit exceptions
 
 ## Subcommands
 
@@ -60,6 +64,7 @@ authoritative options of one command.
 - [`prune`](https://github.com/kfuku52/nwkit/wiki/nwkit-prune): Pruning leaves
 - [`rename`](https://github.com/kfuku52/nwkit/wiki/nwkit-rename): Renaming nodes using a TSV mapping or regular expression
 - [`reconcile`](https://github.com/kfuku52/nwkit/wiki/nwkit-reconcile): Mapping rooted gene-tree events and lineages onto a rooted species tree
+- [`radte`](https://github.com/kfuku52/nwkit/wiki/nwkit-radte): Experimental reconciled gene-tree dating with shared speciation ages
 - [`rescale`](https://github.com/kfuku52/nwkit/wiki/nwkit-rescale): Rescaling branch lengths by a given factor
 - [`root`](https://github.com/kfuku52/nwkit/wiki/nwkit-root): Placing or transferring the tree root
 - [`rootcompare`](https://github.com/kfuku52/nwkit/wiki/nwkit-rootcompare): Comparing applicable rooting methods in a TSV summary and branch-marked PDF
