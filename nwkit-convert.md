@@ -38,8 +38,8 @@ fields are retained as comments; no time semantics are inferred for them.
 ## Replacing NHX-to-Newick workflows
 
 The NHX-to-Newick workflow previously provided by `nhx2nwk` is now integrated
-into `convert`; use `nwkit convert` for new workflows. The options below are
-new development-version additions and are not part of the original 0.43.7 release.
+into `convert`; use `nwkit convert` for new workflows. The options below require
+NWKIT 0.43.13 or newer and are not part of the original 0.43.7 release.
 
 ```sh
 # Explicitly remove NHX and normalized age/interval properties.

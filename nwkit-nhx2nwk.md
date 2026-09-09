@@ -5,8 +5,8 @@ The NHX-to-Newick workflow of `nwkit nhx2nwk` has been integrated into
 Use `nwkit convert` for new workflows. The legacy command remains available
 for existing scripts; it has not been removed.
 
-The migration options below are development-version additions; use a build
-whose `nwkit convert --help` lists `--node-label` and `--properties`.
+The migration options below require NWKIT 0.43.13 or newer; `nwkit convert --help`
+lists `--node-label` and `--properties` in supported builds.
 
 To copy the `S` property into internal node labels and explicitly remove NHX
 properties:
