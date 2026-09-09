@@ -1,0 +1,19 @@
+{
+  "verified_completed_runs": 1215,
+  "measured_counts": {
+    "real-example": 12,
+    "sensitivity": 75,
+    "many-duplications": 12,
+    "diagnostic-1000": 48,
+    "diagnostic-20000": 5,
+    "diagnostic-5000": 18,
+    "pilot-v2": 192,
+    "main-small": 720,
+    "uncertainty": 15,
+    "cached-summary": 9,
+    "coverage": 170
+  },
+  "input_output_hashes_verified": 10882,
+  "nonidentical_repeated_estimates": 1,
+  "shared_age_disagreement_runs": 15
+}

@@ -109,3 +109,7 @@ the output records the distinction and any unselected duplication constraints.
 Separate chains, retained control files, split R-hat, and ESS support checking
 the reference run. A short successful run does not establish convergence.
 Run `nwkit radte --help` for all controls.
+
+## Workflow benchmarks
+
+See [RADTE workflow performance](https://github.com/kfuku52/nwkit/wiki/RADTE-performance) for pinned-version native, R RADTE and MCMCTree comparisons, including runtime, accuracy, interval coverage, limitations and reproducible data.

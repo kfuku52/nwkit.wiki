@@ -1,0 +1,26 @@
+{
+  "platform": "macOS-26.6.2-x86_64-i386-64bit",
+  "machine": "x86_64",
+  "executable_hashes": {
+    "mcmctree": "608210e908810960ab4c4f7880caa6a783d7f301ba133e1d015fb4a75df89e1a"
+  },
+  "python": "3.10.14 | packaged by conda-forge | (main, Mar 20 2024, 12:53:34) [Clang 16.0.6 ]",
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.15.2",
+    "pandas": "2.2.3",
+    "ete4": "4.4.0",
+    "psutil": "6.1.0",
+    "R": "4.3.3 (2024-02-29)",
+    "ape": "5.8",
+    "treeio": "1.26.0"
+  },
+  "hardware": "machdep.cpu.brand_string: Apple M2 Max\nhw.memsize: 68719476736\nhw.ncpu: 12\n",
+  "binaries": "/Users/kf/miniforge3/bin/python3:  Mach-O 64-bit executable x86_64\n/Users/kf/miniforge3/bin/Rscript:  Mach-O 64-bit executable x86_64\n/Users/kf/miniforge3/bin/mcmctree: Mach-O 64-bit executable x86_64\n/Users/kf/miniforge3/bin/baseml:   Mach-O 64-bit executable x86_64\n",
+  "notes": [
+    "Shared desktop host; unrelated workloads were running.",
+    "Each benchmark job is serial with BLAS/OMP threads limited to one.",
+    "First scaling family: process-tree RSS sampled every 25 ms. Main and subsequent families: kernel largest-process peak RSS plus 100 ms sampled process-tree RSS. Shared pages can be counted more than once.",
+    "Native hard bounds vs PAML soft priors; estimators are not equivalent."
+  ]
+}

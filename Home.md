@@ -33,6 +33,7 @@ authoritative options of one command.
 - [Reconciled phylogenetic regression](https://github.com/kfuku52/nwkit/wiki/nwkit-regress#reconciled-speciation-contrast-mode): Relating gene-expression changes to species-trait changes without treating repeated paralogs as independent species events
 
 - [Reconciled gene-tree dating](https://github.com/kfuku52/nwkit/wiki/nwkit-radte): Shared speciation ages, native relaxed clocks, and an optional MCMCTree reference
+- [RADTE workflow benchmarks](https://github.com/kfuku52/nwkit/wiki/RADTE-performance): Runtime, accuracy, interval coverage and reproducible data for pinned versions
 - [Development and validation](https://github.com/kfuku52/nwkit/wiki/Development-and-validation): Formatting, tests, complexity warnings, and documented upper-limit exceptions
 
 ## Subcommands

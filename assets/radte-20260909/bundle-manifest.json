@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "archive": "radte-benchmark-1.0.0.tar.gz",
+  "bytes": 8451483,
+  "sha256": "835754e1e95509e135e1d8adf65b8283eb4e37e877f8a09724d0a9411caaf71f",
+  "files": 14313,
+  "exclusions": [
+    "setup smoke tests",
+    "posterior sample/trace tables and backend temporary directories",
+    "R-generated PDF bundles",
+    "source snapshots and installed environments"
+  ]
+}

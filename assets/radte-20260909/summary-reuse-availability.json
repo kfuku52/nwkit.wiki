@@ -1,0 +1,152 @@
+[
+  {
+    "case": "root-t4-s2000-f000",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f001",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f002",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f003",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f004",
+    "summary_available": true,
+    "selected_for_timing": true
+  },
+  {
+    "case": "root-t4-s2000-f005",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f006",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f007",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f008",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f009",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f010",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f011",
+    "summary_available": true,
+    "selected_for_timing": true
+  },
+  {
+    "case": "root-t4-s2000-f012",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f013",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f014",
+    "summary_available": true,
+    "selected_for_timing": true
+  },
+  {
+    "case": "root-t4-s2000-f015",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f016",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f017",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f018",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f019",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f020",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f021",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f022",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f023",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f024",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f025",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f026",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f027",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f028",
+    "summary_available": false,
+    "selected_for_timing": false
+  },
+  {
+    "case": "root-t4-s2000-f029",
+    "summary_available": true,
+    "selected_for_timing": false
+  }
+]

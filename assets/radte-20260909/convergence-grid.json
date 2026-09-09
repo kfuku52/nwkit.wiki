@@ -1,0 +1,2048 @@
+{
+  "root-t4-s2000-f000/paml": {
+    "case": "root-t4-s2000-f000",
+    "species": 2,
+    "tips": 4,
+    "sites": 2000,
+    "family": 0,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 3.7845412500028033,
+        "diagnostic_seconds": 0.15984241702244617,
+        "driver_wall_seconds": 5.126244040991878,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.0150887782411033,
+          "ess_bulk_min": 306.89183674741196,
+          "ess_tail_min": 297.09405919941156,
+          "converged": false,
+          "ess_bulk_per_second": 81.09089489966179,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "3b3d95f607c2e2f10ec4cec908c72702d876ee3fc5026e3582c735dce8353d66"
+        }
+      },
+      {
+        "samples_per_chain": 5000,
+        "cli_seconds": 10.873010167008033,
+        "diagnostic_seconds": 0.08377383300103247,
+        "driver_wall_seconds": 12.206544749991735,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 5000,
+          "constant_parameters": [],
+          "rhat_max": 1.00137175517809,
+          "ess_bulk_min": 1336.4626440480029,
+          "ess_tail_min": 1873.4843427581498,
+          "converged": true,
+          "ess_bulk_per_second": 122.91560694969554,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "83a70d0b94489d5e260bf490d1b977bd15c541e5dd76eca9944558ecb13990eb"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 5000,
+    "cumulative_cli_seconds": 14.657551417010836,
+    "cumulative_diagnostic_seconds": 0.24361625002347864,
+    "cumulative_cli_and_diagnostic_seconds": 14.901167667034315,
+    "cumulative_driver_wall_seconds": 17.332788790983614
+  },
+  "root-t4-s2000-f000/paml-approximate": {
+    "case": "root-t4-s2000-f000",
+    "species": 2,
+    "tips": 4,
+    "sites": 2000,
+    "family": 0,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 1.752990666020196,
+        "diagnostic_seconds": 0.029516957991290838,
+        "driver_wall_seconds": 2.955398249992868,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.0218269230788488,
+          "ess_bulk_min": 163.23189517630345,
+          "ess_tail_min": 232.37154875039354,
+          "converged": false,
+          "ess_bulk_per_second": 93.1162374908064,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "aa7d9a698f60b7fc7386c271401f1c0f331f865ce465d2ef66083cd7ca64cb18"
+        }
+      },
+      {
+        "samples_per_chain": 5000,
+        "cli_seconds": 2.873883208987536,
+        "diagnostic_seconds": 0.07798291600192897,
+        "driver_wall_seconds": 4.163655332988128,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 5000,
+          "constant_parameters": [],
+          "rhat_max": 1.001781404841555,
+          "ess_bulk_min": 1117.4036907192724,
+          "ess_tail_min": 1406.9403344717189,
+          "converged": true,
+          "ess_bulk_per_second": 388.8131874060852,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "39b27a74ec61fb3b33e19c48f2203b738d12400b597ba15110d37ca26ea1b0c7"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 5000,
+    "cumulative_cli_seconds": 4.626873875007732,
+    "cumulative_diagnostic_seconds": 0.10749987399321981,
+    "cumulative_cli_and_diagnostic_seconds": 4.734373749000952,
+    "cumulative_driver_wall_seconds": 7.119053582980996
+  },
+  "root-t4-s2000-f001/paml": {
+    "case": "root-t4-s2000-f001",
+    "species": 2,
+    "tips": 4,
+    "sites": 2000,
+    "family": 1,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 3.8570709160121623,
+        "diagnostic_seconds": 0.03128691599704325,
+        "driver_wall_seconds": 5.1565610420075245,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.004376070679517,
+          "ess_bulk_min": 381.7216583158473,
+          "ess_tail_min": 560.7267111483754,
+          "converged": false,
+          "ess_bulk_per_second": 98.96672024648967,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "7717bfe6818a4a54fc448dd71ebb4153ef78fcac7643f7114297c7b432c82074"
+        }
+      },
+      {
+        "samples_per_chain": 5000,
+        "cli_seconds": 11.502146166021703,
+        "diagnostic_seconds": 0.07809891700162552,
+        "driver_wall_seconds": 12.735019458981697,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 5000,
+          "constant_parameters": [],
+          "rhat_max": 1.003080446802228,
+          "ess_bulk_min": 1825.818001950366,
+          "ess_tail_min": 2860.7075610814395,
+          "converged": true,
+          "ess_bulk_per_second": 158.7371587525104,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "06c6a8e19959403678ae65548c7a7588154995d6794b2fc1b5be0e12e98cfbdf"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 5000,
+    "cumulative_cli_seconds": 15.359217082033865,
+    "cumulative_diagnostic_seconds": 0.10938583299866877,
+    "cumulative_cli_and_diagnostic_seconds": 15.468602915032534,
+    "cumulative_driver_wall_seconds": 17.89158050098922
+  },
+  "root-t4-s2000-f001/paml-approximate": {
+    "case": "root-t4-s2000-f001",
+    "species": 2,
+    "tips": 4,
+    "sites": 2000,
+    "family": 1,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 1.8048840839765035,
+        "diagnostic_seconds": 0.030383083008928224,
+        "driver_wall_seconds": 3.032831874996191,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.0176925622198083,
+          "ess_bulk_min": 264.4533124617247,
+          "ess_tail_min": 557.4605280188562,
+          "converged": false,
+          "ess_bulk_per_second": 146.52093993708652,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "c8fa5e6cab9deb28c7fc2138b95b94d35074ae8753b82a617cddfa8686d347f0"
+        }
+      },
+      {
+        "samples_per_chain": 5000,
+        "cli_seconds": 2.786263375019189,
+        "diagnostic_seconds": 0.08980841701850295,
+        "driver_wall_seconds": 4.069730042014271,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 5000,
+          "constant_parameters": [],
+          "rhat_max": 1.0020679220528594,
+          "ess_bulk_min": 1451.6033543252174,
+          "ess_tail_min": 1684.335902454023,
+          "converged": true,
+          "ess_bulk_per_second": 520.9856926448026,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "dc5bc66331441d56c3047b86531a714cec4050b158f3e96f800654834d0a9f97"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 5000,
+    "cumulative_cli_seconds": 4.591147458995692,
+    "cumulative_diagnostic_seconds": 0.12019150002743118,
+    "cumulative_cli_and_diagnostic_seconds": 4.711338959023124,
+    "cumulative_driver_wall_seconds": 7.102561917010462
+  },
+  "root-t4-s2000-f002/paml": {
+    "case": "root-t4-s2000-f002",
+    "species": 2,
+    "tips": 4,
+    "sites": 2000,
+    "family": 2,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 3.7185202499968,
+        "diagnostic_seconds": 0.03125595801975578,
+        "driver_wall_seconds": 4.990789000003133,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.0043591007746517,
+          "ess_bulk_min": 627.9679908832774,
+          "ess_tail_min": 710.0974533957875,
+          "converged": true,
+          "ess_bulk_per_second": 168.87577548725673,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "3fe9329a8b74caf13e42e5b5e43b76fd355db9d9ae1bd0ff6e1ce9a6e4476896"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 1000,
+    "cumulative_cli_seconds": 3.7185202499968,
+    "cumulative_diagnostic_seconds": 0.03125595801975578,
+    "cumulative_cli_and_diagnostic_seconds": 3.7497762080165558,
+    "cumulative_driver_wall_seconds": 4.990789000003133
+  },
+  "root-t4-s2000-f002/paml-approximate": {
+    "case": "root-t4-s2000-f002",
+    "species": 2,
+    "tips": 4,
+    "sites": 2000,
+    "family": 2,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 1.8207810000167228,
+        "diagnostic_seconds": 0.027831000013975427,
+        "driver_wall_seconds": 2.973972625011811,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.0048932900994036,
+          "ess_bulk_min": 727.4197685653579,
+          "ess_tail_min": 951.1242552409907,
+          "converged": true,
+          "ess_bulk_per_second": 399.50975353910053,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "1f532c3878025b673dfdfd30726d2e86bc6450aad51b87a8d84f9952d60ed9ae"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 1000,
+    "cumulative_cli_seconds": 1.8207810000167228,
+    "cumulative_diagnostic_seconds": 0.027831000013975427,
+    "cumulative_cli_and_diagnostic_seconds": 1.8486120000306983,
+    "cumulative_driver_wall_seconds": 2.973972625011811
+  },
+  "root-t4-s10000-f000/paml": {
+    "case": "root-t4-s10000-f000",
+    "species": 2,
+    "tips": 4,
+    "sites": 10000,
+    "family": 0,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 4.674611583002843,
+        "diagnostic_seconds": 0.03172708398778923,
+        "driver_wall_seconds": 5.9281645419832785,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.0762104619333994,
+          "ess_bulk_min": 59.765189317104145,
+          "ess_tail_min": 104.07268821142644,
+          "converged": false,
+          "ess_bulk_per_second": 12.785059946887099,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "c0430b46572e875ec7e2fd483c3d2298129d150b0b9af554e4a9e9c439ce2570"
+        }
+      },
+      {
+        "samples_per_chain": 5000,
+        "cli_seconds": 15.382499832980102,
+        "diagnostic_seconds": 0.08501270899432711,
+        "driver_wall_seconds": 16.588899583002785,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 5000,
+          "constant_parameters": [],
+          "rhat_max": 1.0173872646062416,
+          "ess_bulk_min": 269.70526799441484,
+          "ess_tail_min": 467.8096540933676,
+          "converged": false,
+          "ess_bulk_per_second": 17.533253432330053,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "3e6d221aed4553ebec7d63939f7f60c5e0a9b6702aab77cd76f953487b3aed89"
+        }
+      },
+      {
+        "samples_per_chain": 20000,
+        "cli_seconds": 53.44478037499357,
+        "diagnostic_seconds": 0.2981959999888204,
+        "driver_wall_seconds": 55.00192291699932,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 20000,
+          "constant_parameters": [],
+          "rhat_max": 1.0068316385816931,
+          "ess_bulk_min": 1552.1910472652883,
+          "ess_tail_min": 1960.686928021531,
+          "converged": true,
+          "ess_bulk_per_second": 29.04289317636615,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "a3492a72ca8b5b21dca132f40af1875e87bbeaa38cb4ae4623c661b07c0f8a85"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 20000,
+    "cumulative_cli_seconds": 73.50189179097652,
+    "cumulative_diagnostic_seconds": 0.41493579297093675,
+    "cumulative_cli_and_diagnostic_seconds": 73.91682758394745,
+    "cumulative_driver_wall_seconds": 77.51898704198538
+  },
+  "root-t4-s10000-f000/paml-approximate": {
+    "case": "root-t4-s10000-f000",
+    "species": 2,
+    "tips": 4,
+    "sites": 10000,
+    "family": 0,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 1.9899612090084702,
+        "diagnostic_seconds": 0.032302584004355595,
+        "driver_wall_seconds": 3.2905931250134017,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.0646622436520805,
+          "ess_bulk_min": 59.16024739079856,
+          "ess_tail_min": 96.55116925569067,
+          "converged": false,
+          "ess_bulk_per_second": 29.729347046054276,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "96f14877a7baf6f86413d0d582b0849aaaf7af2f1637e0c443013944c15c0f89"
+        }
+      },
+      {
+        "samples_per_chain": 5000,
+        "cli_seconds": 2.7968600419990253,
+        "diagnostic_seconds": 0.08066375000635162,
+        "driver_wall_seconds": 4.076692540984368,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 5000,
+          "constant_parameters": [],
+          "rhat_max": 1.0125789313344251,
+          "ess_bulk_min": 335.3247776170479,
+          "ess_tail_min": 413.45288289018686,
+          "converged": false,
+          "ess_bulk_per_second": 119.8932991217459,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "12e0cdaae18d8b5b1c8025890545db2acf5402f8b0d2de233f9fb443ee57ce02"
+        }
+      },
+      {
+        "samples_per_chain": 20000,
+        "cli_seconds": 6.35724204100552,
+        "diagnostic_seconds": 0.31412070902297273,
+        "driver_wall_seconds": 7.830170875007752,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 20000,
+          "constant_parameters": [],
+          "rhat_max": 1.0019291607919565,
+          "ess_bulk_min": 1228.6710687669156,
+          "ess_tail_min": 1684.0947330767171,
+          "converged": true,
+          "ess_bulk_per_second": 193.27108529795376,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "c516872fbcff6312304f594e097177663dbeb0e73ae7665cf402a6b50c00bb51"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 20000,
+    "cumulative_cli_seconds": 11.144063292013016,
+    "cumulative_diagnostic_seconds": 0.42708704303367995,
+    "cumulative_cli_and_diagnostic_seconds": 11.571150335046696,
+    "cumulative_driver_wall_seconds": 15.197456541005522
+  },
+  "root-t4-s10000-f001/paml": {
+    "case": "root-t4-s10000-f001",
+    "species": 2,
+    "tips": 4,
+    "sites": 10000,
+    "family": 1,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 4.942380166001385,
+        "diagnostic_seconds": 0.032701415999326855,
+        "driver_wall_seconds": 6.235639457998332,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.0175753827966563,
+          "ess_bulk_min": 162.4280498816921,
+          "ess_tail_min": 275.80332628762545,
+          "converged": false,
+          "ess_bulk_per_second": 32.86433751070669,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "10ed6c4af9f079c968272f0964be892c10f298c66d6e03fc39beb033db51bc6b"
+        }
+      },
+      {
+        "samples_per_chain": 5000,
+        "cli_seconds": 16.17151012501563,
+        "diagnostic_seconds": 0.08672608301276341,
+        "driver_wall_seconds": 17.42306687499513,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 5000,
+          "constant_parameters": [],
+          "rhat_max": 1.0064946505010952,
+          "ess_bulk_min": 520.4945452439821,
+          "ess_tail_min": 729.5243664643998,
+          "converged": true,
+          "ess_bulk_per_second": 32.18589613587365,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "1298a78f449bf2f99e2039c39e6a6e54d7341de856b4f09d3d4e3392961e8f80"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 5000,
+    "cumulative_cli_seconds": 21.113890291017015,
+    "cumulative_diagnostic_seconds": 0.11942749901209027,
+    "cumulative_cli_and_diagnostic_seconds": 21.233317790029105,
+    "cumulative_driver_wall_seconds": 23.65870633299346
+  },
+  "root-t4-s10000-f001/paml-approximate": {
+    "case": "root-t4-s10000-f001",
+    "species": 2,
+    "tips": 4,
+    "sites": 10000,
+    "family": 1,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 1.891547332983464,
+        "diagnostic_seconds": 0.030067832994973287,
+        "driver_wall_seconds": 3.1164327499864157,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.0491337976417008,
+          "ess_bulk_min": 108.89908402949834,
+          "ess_tail_min": 125.78754453618251,
+          "converged": false,
+          "ess_bulk_per_second": 57.57142955430888,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "d1625da34325fb6b905f5c3ec44869511cee907c02543fb7185aa9f3f0c52651"
+        }
+      },
+      {
+        "samples_per_chain": 5000,
+        "cli_seconds": 2.7952163339941762,
+        "diagnostic_seconds": 0.08060595899587497,
+        "driver_wall_seconds": 4.119030667003244,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 5000,
+          "constant_parameters": [],
+          "rhat_max": 1.0100199987081884,
+          "ess_bulk_min": 423.7781280987969,
+          "ess_tail_min": 653.8456177208459,
+          "converged": false,
+          "ess_bulk_per_second": 151.60834706959744,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "ba2b6f714250ab5843b8dce9aa87e9e62a1159068abe3ff6d29c9231548c09a7"
+        }
+      },
+      {
+        "samples_per_chain": 20000,
+        "cli_seconds": 6.356323292013258,
+        "diagnostic_seconds": 0.3033324590069242,
+        "driver_wall_seconds": 7.906750082998769,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 20000,
+          "constant_parameters": [],
+          "rhat_max": 1.0016831831377089,
+          "ess_bulk_min": 1875.1608337078437,
+          "ess_tail_min": 3140.5535552985234,
+          "converged": true,
+          "ess_bulk_per_second": 295.007152336633,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "37e57d3550a3cff2b926522a3dda96af04a1138b6db8b9d99985861e8e27053e"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 20000,
+    "cumulative_cli_seconds": 11.043086958990898,
+    "cumulative_diagnostic_seconds": 0.41400625099777244,
+    "cumulative_cli_and_diagnostic_seconds": 11.45709320998867,
+    "cumulative_driver_wall_seconds": 15.14221349998843
+  },
+  "root-t4-s10000-f002/paml": {
+    "case": "root-t4-s10000-f002",
+    "species": 2,
+    "tips": 4,
+    "sites": 10000,
+    "family": 2,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 4.81972954099183,
+        "diagnostic_seconds": 0.027008790988475084,
+        "driver_wall_seconds": 6.119644291000441,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.0263221388753678,
+          "ess_bulk_min": 140.4866527513768,
+          "ess_tail_min": 256.6449488703104,
+          "converged": false,
+          "ess_bulk_per_second": 29.14824401588034,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "0353657e18954442e1214bacc7d6013c63b1b1a67e46604893440286b3866181"
+        }
+      },
+      {
+        "samples_per_chain": 5000,
+        "cli_seconds": 15.272218833008083,
+        "diagnostic_seconds": 0.0911733329994604,
+        "driver_wall_seconds": 16.55745554200257,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 5000,
+          "constant_parameters": [],
+          "rhat_max": 1.0030036221962209,
+          "ess_bulk_min": 601.6105488405259,
+          "ess_tail_min": 603.0492134754497,
+          "converged": true,
+          "ess_bulk_per_second": 39.392478291383284,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "94104d09a1db5acba9e5865da61879686f2a5d60208a964585303018161abaf0"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 5000,
+    "cumulative_cli_seconds": 20.091948373999912,
+    "cumulative_diagnostic_seconds": 0.11818212398793548,
+    "cumulative_cli_and_diagnostic_seconds": 20.210130497987848,
+    "cumulative_driver_wall_seconds": 22.677099833003012
+  },
+  "root-t4-s10000-f002/paml-approximate": {
+    "case": "root-t4-s10000-f002",
+    "species": 2,
+    "tips": 4,
+    "sites": 10000,
+    "family": 2,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 1.869637750001857,
+        "diagnostic_seconds": 0.03380520798964426,
+        "driver_wall_seconds": 3.166536000004271,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.0630582927374608,
+          "ess_bulk_min": 58.80921621603858,
+          "ess_tail_min": 75.45345449848057,
+          "converged": false,
+          "ess_bulk_per_second": 31.454872055284593,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "5681a9cf5e7a93e577edb3609dec27e3b617946de0658b987a0cae96e303c607"
+        }
+      },
+      {
+        "samples_per_chain": 5000,
+        "cli_seconds": 2.9110437920026015,
+        "diagnostic_seconds": 0.07863679202273488,
+        "driver_wall_seconds": 4.200161875021877,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 5000,
+          "constant_parameters": [],
+          "rhat_max": 1.0024679227945599,
+          "ess_bulk_min": 642.4324555983295,
+          "ess_tail_min": 818.0568082305409,
+          "converged": true,
+          "ess_bulk_per_second": 220.6880079795637,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "18bdf4e3c0bf746b45d8250866f556fe4579564fbd03271ce54e285d3c643601"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 5000,
+    "cumulative_cli_seconds": 4.780681542004459,
+    "cumulative_diagnostic_seconds": 0.11244200001237914,
+    "cumulative_cli_and_diagnostic_seconds": 4.893123542016838,
+    "cumulative_driver_wall_seconds": 7.366697875026148
+  },
+  "root-t16-s2000-f000/paml": {
+    "case": "root-t16-s2000-f000",
+    "species": 8,
+    "tips": 16,
+    "sites": 2000,
+    "family": 0,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.04162254100083,
+        "diagnostic_seconds": 6.08398113399744e-06,
+        "driver_wall_seconds": 91.26130787501461,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.04162254100083,
+    "cumulative_diagnostic_seconds": 6.08398113399744e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.04162862498197,
+    "cumulative_driver_wall_seconds": 91.26130787501461
+  },
+  "root-t16-s2000-f000/paml-approximate": {
+    "case": "root-t16-s2000-f000",
+    "species": 8,
+    "tips": 16,
+    "sites": 2000,
+    "family": 0,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 4.3294549160054885,
+        "diagnostic_seconds": 0.06796362501336262,
+        "driver_wall_seconds": 5.593723375000991,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.0060887892290926,
+          "ess_bulk_min": 429.1569291973888,
+          "ess_tail_min": 854.250160617109,
+          "converged": true,
+          "ess_bulk_per_second": 99.12493316672402,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "2b419242b407dde1d46633c132587879c1c68c6535e0ab5c8e99e7f5fb2d35d9"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 1000,
+    "cumulative_cli_seconds": 4.3294549160054885,
+    "cumulative_diagnostic_seconds": 0.06796362501336262,
+    "cumulative_cli_and_diagnostic_seconds": 4.397418541018851,
+    "cumulative_driver_wall_seconds": 5.593723375000991
+  },
+  "root-t16-s2000-f001/paml": {
+    "case": "root-t16-s2000-f001",
+    "species": 8,
+    "tips": 16,
+    "sites": 2000,
+    "family": 1,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.04062524999608,
+        "diagnostic_seconds": 5.917012458667159e-06,
+        "driver_wall_seconds": 91.33543916701456,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.04062524999608,
+    "cumulative_diagnostic_seconds": 5.917012458667159e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.04063116700854,
+    "cumulative_driver_wall_seconds": 91.33543916701456
+  },
+  "root-t16-s2000-f001/paml-approximate": {
+    "case": "root-t16-s2000-f001",
+    "species": 8,
+    "tips": 16,
+    "sites": 2000,
+    "family": 1,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 5.972581457986962,
+        "diagnostic_seconds": 0.06716820801375434,
+        "driver_wall_seconds": 7.455412334005814,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.0017876347251675,
+          "ess_bulk_min": 647.2404536569329,
+          "ess_tail_min": 1143.780256371122,
+          "converged": true,
+          "ess_bulk_per_second": 108.3686272359495,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "146bc5848ab248c73734374eb261cad6db14a6cef7d0a0e9da55b5de5b54868f"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 1000,
+    "cumulative_cli_seconds": 5.972581457986962,
+    "cumulative_diagnostic_seconds": 0.06716820801375434,
+    "cumulative_cli_and_diagnostic_seconds": 6.039749666000716,
+    "cumulative_driver_wall_seconds": 7.455412334005814
+  },
+  "root-t16-s2000-f002/paml": {
+    "case": "root-t16-s2000-f002",
+    "species": 8,
+    "tips": 16,
+    "sites": 2000,
+    "family": 2,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.03117324999766,
+        "diagnostic_seconds": 5.459005478769541e-06,
+        "driver_wall_seconds": 91.42922220900073,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.03117324999766,
+    "cumulative_diagnostic_seconds": 5.459005478769541e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.03117870900314,
+    "cumulative_driver_wall_seconds": 91.42922220900073
+  },
+  "root-t16-s2000-f002/paml-approximate": {
+    "case": "root-t16-s2000-f002",
+    "species": 8,
+    "tips": 16,
+    "sites": 2000,
+    "family": 2,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 4.412130208016606,
+        "diagnostic_seconds": 0.06618475000141189,
+        "driver_wall_seconds": 5.881910500000231,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.0027666317217472,
+          "ess_bulk_min": 523.5699567549302,
+          "ess_tail_min": 1057.9210343067355,
+          "converged": true,
+          "ess_bulk_per_second": 118.66602572236681,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "6009b9e7edc5e7d1e6346f4fc26f52b283756a7e7a4552acab02b62b622fc6b1"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 1000,
+    "cumulative_cli_seconds": 4.412130208016606,
+    "cumulative_diagnostic_seconds": 0.06618475000141189,
+    "cumulative_cli_and_diagnostic_seconds": 4.478314958018018,
+    "cumulative_driver_wall_seconds": 5.881910500000231
+  },
+  "root-t16-s10000-f000/paml": {
+    "case": "root-t16-s10000-f000",
+    "species": 8,
+    "tips": 16,
+    "sites": 10000,
+    "family": 0,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.03882895901916,
+        "diagnostic_seconds": 5.207984941080213e-06,
+        "driver_wall_seconds": 91.27059041699977,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.03882895901916,
+    "cumulative_diagnostic_seconds": 5.207984941080213e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.0388341670041,
+    "cumulative_driver_wall_seconds": 91.27059041699977
+  },
+  "root-t16-s10000-f000/paml-approximate": {
+    "case": "root-t16-s10000-f000",
+    "species": 8,
+    "tips": 16,
+    "sites": 10000,
+    "family": 0,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 4.497048332996201,
+        "diagnostic_seconds": 0.06688745800056495,
+        "driver_wall_seconds": 5.901348334009526,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.0421066598483564,
+          "ess_bulk_min": 115.35391893704161,
+          "ess_tail_min": 181.23125230836715,
+          "converged": false,
+          "ess_bulk_per_second": 25.651029385353745,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "4cb71cb1309bb6935caf61c73ca73abf5b8233627951772b3fa951aaaa9100e6"
+        }
+      },
+      {
+        "samples_per_chain": 5000,
+        "cli_seconds": 13.38085954199778,
+        "diagnostic_seconds": 0.20423425000626594,
+        "driver_wall_seconds": 14.7771139999968,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 5000,
+          "constant_parameters": [],
+          "rhat_max": 1.010550322365642,
+          "ess_bulk_min": 508.72316133644017,
+          "ess_tail_min": 973.0157974092219,
+          "converged": false,
+          "ess_bulk_per_second": 38.01872067633162,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "982f39c25d950e7f49d92fd5203cf93b618a8bf7d76b8cd1ef8e666e5b3fd43c"
+        }
+      },
+      {
+        "samples_per_chain": 20000,
+        "cli_seconds": 46.663512291008374,
+        "diagnostic_seconds": 0.6438127080036793,
+        "driver_wall_seconds": 48.49030074998154,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 20000,
+          "constant_parameters": [],
+          "rhat_max": 1.0025497285815672,
+          "ess_bulk_min": 1815.1103285213185,
+          "ess_tail_min": 3509.142634076729,
+          "converged": true,
+          "ess_bulk_per_second": 38.897850577593005,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "7754c979a45edecff950e3d3ffd5152b248565b818a5d9c7c8ba29ac033972c8"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 20000,
+    "cumulative_cli_seconds": 64.54142016600235,
+    "cumulative_diagnostic_seconds": 0.9149344160105102,
+    "cumulative_cli_and_diagnostic_seconds": 65.45635458201286,
+    "cumulative_driver_wall_seconds": 69.16876308398787
+  },
+  "root-t16-s10000-f001/paml": {
+    "case": "root-t16-s10000-f001",
+    "species": 8,
+    "tips": 16,
+    "sites": 10000,
+    "family": 1,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.03819037499488,
+        "diagnostic_seconds": 5.374982720240951e-06,
+        "driver_wall_seconds": 91.30690858300659,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.03819037499488,
+    "cumulative_diagnostic_seconds": 5.374982720240951e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.0381957499776,
+    "cumulative_driver_wall_seconds": 91.30690858300659
+  },
+  "root-t16-s10000-f001/paml-approximate": {
+    "case": "root-t16-s10000-f001",
+    "species": 8,
+    "tips": 16,
+    "sites": 10000,
+    "family": 1,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 4.458153042010963,
+        "diagnostic_seconds": 0.06718112499220297,
+        "driver_wall_seconds": 5.650740582990693,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.0336754244669368,
+          "ess_bulk_min": 107.59675360402422,
+          "ess_tail_min": 246.72149716664993,
+          "converged": false,
+          "ess_bulk_per_second": 24.134827268175158,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "e2568e93062b4b13a1632a410fdc66d29fed59c2ec006474728d6aea27d688ae"
+        }
+      },
+      {
+        "samples_per_chain": 5000,
+        "cli_seconds": 13.337490500009153,
+        "diagnostic_seconds": 0.19020362498122267,
+        "driver_wall_seconds": 14.70202495798003,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 5000,
+          "constant_parameters": [],
+          "rhat_max": 1.0190013422713557,
+          "ess_bulk_min": 441.32047841246975,
+          "ess_tail_min": 1077.2151136005302,
+          "converged": false,
+          "ess_bulk_per_second": 33.088719231865014,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "ccd17edc7469acdad9d2df609afc770dca011296bf434f9f90038be2c7e4bcc8"
+        }
+      },
+      {
+        "samples_per_chain": 20000,
+        "cli_seconds": 47.17251562498859,
+        "diagnostic_seconds": 0.6526817089761607,
+        "driver_wall_seconds": 48.94589733300381,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 20000,
+          "constant_parameters": [],
+          "rhat_max": 1.0038160441906245,
+          "ess_bulk_min": 2205.9883202040123,
+          "ess_tail_min": 3960.9838228344474,
+          "converged": true,
+          "ess_bulk_per_second": 46.76427133420544,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "45e5131e407e52426ddc2f6c60db0356da8d94093053c530154b042df52a1fbd"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 20000,
+    "cumulative_cli_seconds": 64.96815916700871,
+    "cumulative_diagnostic_seconds": 0.9100664589495864,
+    "cumulative_cli_and_diagnostic_seconds": 65.8782256259583,
+    "cumulative_driver_wall_seconds": 69.29866287397454
+  },
+  "root-t16-s10000-f002/paml": {
+    "case": "root-t16-s10000-f002",
+    "species": 8,
+    "tips": 16,
+    "sites": 10000,
+    "family": 2,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.04365345899714,
+        "diagnostic_seconds": 1.8916995031759143e-05,
+        "driver_wall_seconds": 91.32765637498233,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.04365345899714,
+    "cumulative_diagnostic_seconds": 1.8916995031759143e-05,
+    "cumulative_cli_and_diagnostic_seconds": 90.04367237599217,
+    "cumulative_driver_wall_seconds": 91.32765637498233
+  },
+  "root-t16-s10000-f002/paml-approximate": {
+    "case": "root-t16-s10000-f002",
+    "species": 8,
+    "tips": 16,
+    "sites": 10000,
+    "family": 2,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 4.551539791980758,
+        "diagnostic_seconds": 0.07326316702528857,
+        "driver_wall_seconds": 5.830119833000936,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.051036766346515,
+          "ess_bulk_min": 94.98541282026592,
+          "ess_tail_min": 155.19767364564558,
+          "converged": false,
+          "ess_bulk_per_second": 20.86885255570396,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "088998001087cbf20f15b34a32077467df4358797698947338794b83ee585849"
+        }
+      },
+      {
+        "samples_per_chain": 5000,
+        "cli_seconds": 13.32959408298484,
+        "diagnostic_seconds": 0.19661783301853575,
+        "driver_wall_seconds": 14.742496499995468,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 5000,
+          "constant_parameters": [],
+          "rhat_max": 1.0077664787132334,
+          "ess_bulk_min": 566.0821703762341,
+          "ess_tail_min": 1093.7033947063126,
+          "converged": true,
+          "ess_bulk_per_second": 42.468072684886565,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "32601535a0c78c8d60c317bca2181912703411033ce0bd43f6f083902a5e1f58"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 5000,
+    "cumulative_cli_seconds": 17.8811338749656,
+    "cumulative_diagnostic_seconds": 0.2698810000438243,
+    "cumulative_cli_and_diagnostic_seconds": 18.151014875009423,
+    "cumulative_driver_wall_seconds": 20.572616332996404
+  },
+  "root-t64-s2000-f000/paml": {
+    "case": "root-t64-s2000-f000",
+    "species": 32,
+    "tips": 64,
+    "sites": 2000,
+    "family": 0,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.03352066699881,
+        "diagnostic_seconds": 5.959009286016226e-06,
+        "driver_wall_seconds": 91.23358454200206,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.03352066699881,
+    "cumulative_diagnostic_seconds": 5.959009286016226e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.0335266260081,
+    "cumulative_driver_wall_seconds": 91.23358454200206
+  },
+  "root-t64-s2000-f000/paml-approximate": {
+    "case": "root-t64-s2000-f000",
+    "species": 32,
+    "tips": 64,
+    "sites": 2000,
+    "family": 0,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 82.10417691699695,
+        "diagnostic_seconds": 0.21230849999119528,
+        "driver_wall_seconds": 83.50429920799797,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.614693162113326,
+          "ess_bulk_min": 6.710269758902645,
+          "ess_tail_min": 11.428610062704728,
+          "converged": false,
+          "ess_bulk_per_second": 0.08172872575881711,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "1a452376a5fef577a13ec993d3c636de964a20b14ba9817b3c7e74ff0036963d"
+        }
+      },
+      {
+        "samples_per_chain": 5000,
+        "cli_seconds": 90.03949208298582,
+        "diagnostic_seconds": 6.749993190169334e-06,
+        "driver_wall_seconds": 91.25833954202244,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 172.14366899998276,
+    "cumulative_diagnostic_seconds": 0.21231524998438545,
+    "cumulative_cli_and_diagnostic_seconds": 172.35598424996715,
+    "cumulative_driver_wall_seconds": 174.76263875002041
+  },
+  "root-t64-s2000-f001/paml": {
+    "case": "root-t64-s2000-f001",
+    "species": 32,
+    "tips": 64,
+    "sites": 2000,
+    "family": 1,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.04592895798851,
+        "diagnostic_seconds": 6.499991286545992e-06,
+        "driver_wall_seconds": 91.34684162499616,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.04592895798851,
+    "cumulative_diagnostic_seconds": 6.499991286545992e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.0459354579798,
+    "cumulative_driver_wall_seconds": 91.34684162499616
+  },
+  "root-t64-s2000-f001/paml-approximate": {
+    "case": "root-t64-s2000-f001",
+    "species": 32,
+    "tips": 64,
+    "sites": 2000,
+    "family": 1,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 82.88554524999927,
+        "diagnostic_seconds": 0.20467995799845085,
+        "driver_wall_seconds": 84.42181354100467,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.6163552555370735,
+          "ess_bulk_min": 6.705138359179352,
+          "ess_tail_min": 11.428610062704728,
+          "converged": false,
+          "ess_bulk_per_second": 0.08089635338653227,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "bd104fae67d9351ba2d9d6531ca58ba92918c1fd64218916482063d7977b2c3c"
+        }
+      },
+      {
+        "samples_per_chain": 5000,
+        "cli_seconds": 90.03114775000722,
+        "diagnostic_seconds": 6.166985258460045e-06,
+        "driver_wall_seconds": 91.43922833300894,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 172.9166930000065,
+    "cumulative_diagnostic_seconds": 0.2046861249837093,
+    "cumulative_cli_and_diagnostic_seconds": 173.1213791249902,
+    "cumulative_driver_wall_seconds": 175.8610418740136
+  },
+  "root-t64-s2000-f002/paml": {
+    "case": "root-t64-s2000-f002",
+    "species": 32,
+    "tips": 64,
+    "sites": 2000,
+    "family": 2,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.04037850000896,
+        "diagnostic_seconds": 5.833018803969026e-06,
+        "driver_wall_seconds": 91.27435745898401,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.04037850000896,
+    "cumulative_diagnostic_seconds": 5.833018803969026e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.04038433302776,
+    "cumulative_driver_wall_seconds": 91.27435745898401
+  },
+  "root-t64-s2000-f002/paml-approximate": {
+    "case": "root-t64-s2000-f002",
+    "species": 32,
+    "tips": 64,
+    "sites": 2000,
+    "family": 2,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 82.80207162498846,
+        "diagnostic_seconds": 0.18792383300024085,
+        "driver_wall_seconds": 84.22358879199601,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.0064764192460924,
+          "ess_bulk_min": 584.075738350857,
+          "ess_tail_min": 831.7984488415483,
+          "converged": true,
+          "ess_bulk_per_second": 7.05387832560691,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "692f57caab4a8f0e912c5640f7741853e83ff323f5ce647f7c6e49556d5d6bb7"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": true,
+    "first_passing_samples": 1000,
+    "cumulative_cli_seconds": 82.80207162498846,
+    "cumulative_diagnostic_seconds": 0.18792383300024085,
+    "cumulative_cli_and_diagnostic_seconds": 82.9899954579887,
+    "cumulative_driver_wall_seconds": 84.22358879199601
+  },
+  "root-t64-s10000-f000/paml": {
+    "case": "root-t64-s10000-f000",
+    "species": 32,
+    "tips": 64,
+    "sites": 10000,
+    "family": 0,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.04037195901037,
+        "diagnostic_seconds": 6.207992555573583e-06,
+        "driver_wall_seconds": 91.28557958401507,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.04037195901037,
+    "cumulative_diagnostic_seconds": 6.207992555573583e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.04037816700293,
+    "cumulative_driver_wall_seconds": 91.28557958401507
+  },
+  "root-t64-s10000-f000/paml-approximate": {
+    "case": "root-t64-s10000-f000",
+    "species": 32,
+    "tips": 64,
+    "sites": 10000,
+    "family": 0,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 85.34950829201262,
+        "diagnostic_seconds": 0.18959095800528303,
+        "driver_wall_seconds": 86.73510020898539,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.6925984983075708,
+          "ess_bulk_min": 6.474247794863076,
+          "ess_tail_min": 11.320403462330052,
+          "converged": false,
+          "ess_bulk_per_second": 0.07585571287314569,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "05fd7bdb131844001c64a822e16d66a017300ab60fb07ad8f626d8f731f30e1b"
+        }
+      },
+      {
+        "samples_per_chain": 5000,
+        "cli_seconds": 90.03406620799797,
+        "diagnostic_seconds": 5.958019755780697e-06,
+        "driver_wall_seconds": 91.26489833300002,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 175.38357450001058,
+    "cumulative_diagnostic_seconds": 0.1895969160250388,
+    "cumulative_cli_and_diagnostic_seconds": 175.57317141603562,
+    "cumulative_driver_wall_seconds": 177.9999985419854
+  },
+  "root-t64-s10000-f001/paml": {
+    "case": "root-t64-s10000-f001",
+    "species": 32,
+    "tips": 64,
+    "sites": 10000,
+    "family": 1,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.04123583302135,
+        "diagnostic_seconds": 1.1666998034343123e-05,
+        "driver_wall_seconds": 91.28532483399613,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.04123583302135,
+    "cumulative_diagnostic_seconds": 1.1666998034343123e-05,
+    "cumulative_cli_and_diagnostic_seconds": 90.04124750001938,
+    "cumulative_driver_wall_seconds": 91.28532483399613
+  },
+  "root-t64-s10000-f001/paml-approximate": {
+    "case": "root-t64-s10000-f001",
+    "species": 32,
+    "tips": 64,
+    "sites": 10000,
+    "family": 1,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 83.98684866601252,
+        "diagnostic_seconds": 0.28543516699573956,
+        "driver_wall_seconds": 85.51126949998434,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.622626650732235,
+          "ess_bulk_min": 6.677122511909264,
+          "ess_tail_min": 11.428610062704728,
+          "converged": false,
+          "ess_bulk_per_second": 0.0795020008246998,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "41edf424130f2a99ea03ba015c4eb36687a55820e747787ac01af35d1ded4fb3"
+        }
+      },
+      {
+        "samples_per_chain": 5000,
+        "cli_seconds": 90.05204262500047,
+        "diagnostic_seconds": 7.292022928595543e-06,
+        "driver_wall_seconds": 91.51885712498915,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 174.038891291013,
+    "cumulative_diagnostic_seconds": 0.28544245901866816,
+    "cumulative_cli_and_diagnostic_seconds": 174.32433375003166,
+    "cumulative_driver_wall_seconds": 177.0301266249735
+  },
+  "root-t64-s10000-f002/paml": {
+    "case": "root-t64-s10000-f002",
+    "species": 32,
+    "tips": 64,
+    "sites": 10000,
+    "family": 2,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.04486133297905,
+        "diagnostic_seconds": 7.499998901039362e-06,
+        "driver_wall_seconds": 91.54143962499802,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.04486133297905,
+    "cumulative_diagnostic_seconds": 7.499998901039362e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.04486883297795,
+    "cumulative_driver_wall_seconds": 91.54143962499802
+  },
+  "root-t64-s10000-f002/paml-approximate": {
+    "case": "root-t64-s10000-f002",
+    "species": 32,
+    "tips": 64,
+    "sites": 10000,
+    "family": 2,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 82.87582958300482,
+        "diagnostic_seconds": 0.19541575000039302,
+        "driver_wall_seconds": 84.32399133400759,
+        "exit_code": 0,
+        "timeout": false,
+        "diagnostics": {
+          "chains": 4,
+          "draws": 1000,
+          "constant_parameters": [],
+          "rhat_max": 1.037265273488372,
+          "ess_bulk_min": 103.88250596704047,
+          "ess_tail_min": 161.67885075050995,
+          "converged": false,
+          "ess_bulk_per_second": 1.25347168758047,
+          "diagnostic_status": "evaluated",
+          "arviz_version": "0.23.4",
+          "trace_sha256": "18c1b237a97fa480893ef50cce83b0d4ad46b3dca9e83a3b7645364100097183"
+        }
+      },
+      {
+        "samples_per_chain": 5000,
+        "cli_seconds": 90.03985337499762,
+        "diagnostic_seconds": 6.999995093792677e-06,
+        "driver_wall_seconds": 91.38195904198801,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 172.91568295800244,
+    "cumulative_diagnostic_seconds": 0.1954227499954868,
+    "cumulative_cli_and_diagnostic_seconds": 173.11110570799792,
+    "cumulative_driver_wall_seconds": 175.7059503759956
+  },
+  "root-t256-s2000-f000/paml": {
+    "case": "root-t256-s2000-f000",
+    "species": 128,
+    "tips": 256,
+    "sites": 2000,
+    "family": 0,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.04537083298783,
+        "diagnostic_seconds": 4.8340007197111845e-06,
+        "driver_wall_seconds": 92.05314658299903,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.04537083298783,
+    "cumulative_diagnostic_seconds": 4.8340007197111845e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.04537566698855,
+    "cumulative_driver_wall_seconds": 92.05314658299903
+  },
+  "root-t256-s2000-f000/paml-approximate": {
+    "case": "root-t256-s2000-f000",
+    "species": 128,
+    "tips": 256,
+    "sites": 2000,
+    "family": 0,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.03432837498258,
+        "diagnostic_seconds": 7.4169947765767574e-06,
+        "driver_wall_seconds": 91.1984666250064,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.03432837498258,
+    "cumulative_diagnostic_seconds": 7.4169947765767574e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.03433579197736,
+    "cumulative_driver_wall_seconds": 91.1984666250064
+  },
+  "root-t256-s2000-f001/paml": {
+    "case": "root-t256-s2000-f001",
+    "species": 128,
+    "tips": 256,
+    "sites": 2000,
+    "family": 1,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.02468762500212,
+        "diagnostic_seconds": 1.5375000657513738e-05,
+        "driver_wall_seconds": 91.33197233398096,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.02468762500212,
+    "cumulative_diagnostic_seconds": 1.5375000657513738e-05,
+    "cumulative_cli_and_diagnostic_seconds": 90.02470300000277,
+    "cumulative_driver_wall_seconds": 91.33197233398096
+  },
+  "root-t256-s2000-f001/paml-approximate": {
+    "case": "root-t256-s2000-f001",
+    "species": 128,
+    "tips": 256,
+    "sites": 2000,
+    "family": 1,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.03963366698008,
+        "diagnostic_seconds": 4.750007065013051e-06,
+        "driver_wall_seconds": 91.57891425001435,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.03963366698008,
+    "cumulative_diagnostic_seconds": 4.750007065013051e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.03963841698715,
+    "cumulative_driver_wall_seconds": 91.57891425001435
+  },
+  "root-t256-s2000-f002/paml": {
+    "case": "root-t256-s2000-f002",
+    "species": 128,
+    "tips": 256,
+    "sites": 2000,
+    "family": 2,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.04077470800257,
+        "diagnostic_seconds": 5.041016265749931e-06,
+        "driver_wall_seconds": 91.2474828340055,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.04077470800257,
+    "cumulative_diagnostic_seconds": 5.041016265749931e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.04077974901884,
+    "cumulative_driver_wall_seconds": 91.2474828340055
+  },
+  "root-t256-s2000-f002/paml-approximate": {
+    "case": "root-t256-s2000-f002",
+    "species": 128,
+    "tips": 256,
+    "sites": 2000,
+    "family": 2,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.03907887500827,
+        "diagnostic_seconds": 5.749985575675964e-06,
+        "driver_wall_seconds": 91.20985195800313,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.03907887500827,
+    "cumulative_diagnostic_seconds": 5.749985575675964e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.03908462499385,
+    "cumulative_driver_wall_seconds": 91.20985195800313
+  },
+  "root-t256-s10000-f000/paml": {
+    "case": "root-t256-s10000-f000",
+    "species": 128,
+    "tips": 256,
+    "sites": 10000,
+    "family": 0,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.0431184170011,
+        "diagnostic_seconds": 5.125009920448065e-06,
+        "driver_wall_seconds": 91.27162983300514,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.0431184170011,
+    "cumulative_diagnostic_seconds": 5.125009920448065e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.04312354201102,
+    "cumulative_driver_wall_seconds": 91.27162983300514
+  },
+  "root-t256-s10000-f000/paml-approximate": {
+    "case": "root-t256-s10000-f000",
+    "species": 128,
+    "tips": 256,
+    "sites": 10000,
+    "family": 0,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.04077099999995,
+        "diagnostic_seconds": 5.915993824601173e-06,
+        "driver_wall_seconds": 91.2183947910089,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.04077099999995,
+    "cumulative_diagnostic_seconds": 5.915993824601173e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.04077691599377,
+    "cumulative_driver_wall_seconds": 91.2183947910089
+  },
+  "root-t256-s10000-f001/paml": {
+    "case": "root-t256-s10000-f001",
+    "species": 128,
+    "tips": 256,
+    "sites": 10000,
+    "family": 1,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.03420420800103,
+        "diagnostic_seconds": 8.208997314795852e-06,
+        "driver_wall_seconds": 91.19883387500886,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.03420420800103,
+    "cumulative_diagnostic_seconds": 8.208997314795852e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.03421241699834,
+    "cumulative_driver_wall_seconds": 91.19883387500886
+  },
+  "root-t256-s10000-f001/paml-approximate": {
+    "case": "root-t256-s10000-f001",
+    "species": 128,
+    "tips": 256,
+    "sites": 10000,
+    "family": 1,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.04224708300899,
+        "diagnostic_seconds": 5.040987161919475e-06,
+        "driver_wall_seconds": 91.18287566601066,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.04224708300899,
+    "cumulative_diagnostic_seconds": 5.040987161919475e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.04225212399615,
+    "cumulative_driver_wall_seconds": 91.18287566601066
+  },
+  "root-t256-s10000-f002/paml": {
+    "case": "root-t256-s10000-f002",
+    "species": 128,
+    "tips": 256,
+    "sites": 10000,
+    "family": 2,
+    "method": "paml",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.05422020799597,
+        "diagnostic_seconds": 5.0419766921550035e-06,
+        "driver_wall_seconds": 91.38219295800081,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.05422020799597,
+    "cumulative_diagnostic_seconds": 5.0419766921550035e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.05422524997266,
+    "cumulative_driver_wall_seconds": 91.38219295800081
+  },
+  "root-t256-s10000-f002/paml-approximate": {
+    "case": "root-t256-s10000-f002",
+    "species": 128,
+    "tips": 256,
+    "sites": 10000,
+    "family": 2,
+    "method": "paml-approximate",
+    "steps": [
+      {
+        "samples_per_chain": 1000,
+        "cli_seconds": 90.04265120800119,
+        "diagnostic_seconds": 6.208982085809112e-06,
+        "driver_wall_seconds": 91.35701279199566,
+        "exit_code": -9,
+        "timeout": true,
+        "diagnostics": {
+          "converged": false,
+          "diagnostic_status": "workflow-did-not-complete"
+        }
+      }
+    ],
+    "completed": true,
+    "passed": false,
+    "first_passing_samples": null,
+    "cumulative_cli_seconds": 90.04265120800119,
+    "cumulative_diagnostic_seconds": 6.208982085809112e-06,
+    "cumulative_cli_and_diagnostic_seconds": 90.04265741698327,
+    "cumulative_driver_wall_seconds": 91.35701279199566
+  }
+}

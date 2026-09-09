@@ -1,0 +1,51 @@
+{
+  "condition": "4 gene tips, 2000 JC69 sites, root duplication, native sequence Laplace",
+  "families": 200,
+  "completed": 200,
+  "intervals_available": 190,
+  "truth_in_interval": 155,
+  "availability": 0.95,
+  "coverage_among_available": 0.8157894736842105,
+  "coverage_wilson_95": [
+    0.7546014994961865,
+    0.8644611134766222
+  ],
+  "correct_interval_returned_fraction": 0.775,
+  "correct_interval_returned_wilson_95": [
+    0.7122587676433947,
+    0.8273763028491088
+  ],
+  "median_width": 9.291747199358253,
+  "bias": 0.7629286823922498,
+  "rmse": 3.311704805887911,
+  "by_actual_estimator": [
+    {
+      "actual_method": "sequence-empirical-bayes-map",
+      "families": 171,
+      "completed": 171,
+      "intervals_available": 171,
+      "truth_in_interval": 150,
+      "coverage_among_available": 0.8771929824561403,
+      "coverage_wilson_95": [
+        0.8195545840560874,
+        0.9182566929150908
+      ],
+      "bias": 1.0991062604633004,
+      "rmse": 3.242687646425855
+    },
+    {
+      "actual_method": "sequence-marginal-quadratic",
+      "families": 29,
+      "completed": 29,
+      "intervals_available": 19,
+      "truth_in_interval": 5,
+      "coverage_among_available": 0.2631578947368421,
+      "coverage_wilson_95": [
+        0.11806412346782505,
+        0.48791550897815106
+      ],
+      "bias": -1.219359795199116,
+      "rmse": 3.692531053299486
+    }
+  ]
+}
