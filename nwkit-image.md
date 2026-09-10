@@ -233,3 +233,7 @@ The legacy image-specific `--species-name-tsv` option remains available, but new
 - `--audit PATH` appends a JSONL provenance record for the command invocation.
 
 Run `nwkit image --help` for the complete option reference.
+
+## References
+
+- Schoch, C.L. et al. (2020). [NCBI Taxonomy: a comprehensive update on curation, resources and tools](https://doi.org/10.1093/database/baaa062). *Database* 2020:baaa062. Taxonomic background for resolving species identities during media lookup; this is not a reference for NWKIT’s media-ranking algorithm.

@@ -77,3 +77,7 @@ nwkit label --infile input.nwk --target intnode --prefix s --start 1 --force yes
 For `((A:1,B:1):1,(C:1,D:1):1);`, the output is
 `((A:1,B:1)s2:1,(C:1,D:1)s3:1)s1;`. Leaf names and branch lengths are retained.
 `--start` is available from NWKIT 0.43.7.
+
+## References
+
+- Yang, Z. (2007). [PAML 4: Phylogenetic Analysis by Maximum Likelihood](https://doi.org/10.1093/molbev/msm088). *Molecular Biology and Evolution* 24:1586–1591. Downstream application: preparing named tree nodes for PAML workflows.

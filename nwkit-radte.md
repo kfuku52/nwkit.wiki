@@ -126,3 +126,13 @@ See [IQ-TREE library setup](IQ-TREE-library) for the library build, one-time
 adapter installation, availability checks, runtime selection and separate
 Conda packaging. The optional library interface requires NWKIT 0.43.15 or later with
 `python -m nwkit.iqtree_library --help`; it is not present in older releases.
+
+## References
+
+These references provide reconciliation, dating, and sequence-model background. They do not establish accuracy or interval coverage for the experimental native RADTE estimator.
+
+- Page, R.D.M. (1994). [Maps Between Trees and Cladistic Analysis of Historical Associations among Genes, Organisms, and Areas](https://doi.org/10.1093/sysbio/43.1.58). *Systematic Biology* 43:58–77. Methodological background for mapping gene trees to species trees.
+- Yang, Z.; Rannala, B. (2006). [Bayesian Estimation of Species Divergence Times Under a Molecular Clock Using Multiple Fossil Calibrations with Soft Bounds](https://doi.org/10.1093/molbev/msj024). *Molecular Biology and Evolution* 23:212–226. Dating background and the optional MCMCtree reference backend.
+- dos Reis, M.; Yang, Z. (2011). [Approximate Likelihood Calculation on a Phylogeny for Bayesian Estimation of Divergence Times](https://doi.org/10.1093/molbev/msr045). *Molecular Biology and Evolution* 28:2161–2172. Approximate likelihood dating background; NWKIT’s native estimator and intervals are distinct.
+- Le, S.Q.; Gascuel, O. (2008). [An Improved General Amino Acid Replacement Matrix](https://doi.org/10.1093/molbev/msn067). *Molecular Biology and Evolution* 25:1307–1320. Substitution model: LG amino-acid replacement rates.
+- Minh, B.Q. et al. (2020). [IQ-TREE 2: New Models and Efficient Methods for Phylogenetic Inference in the Genomic Era](https://doi.org/10.1093/molbev/msaa015). *Molecular Biology and Evolution* 37:1530–1534. Software background for the optional IQ-TREE sequence engine.

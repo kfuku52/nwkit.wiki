@@ -85,3 +85,9 @@ be slightly non-ultrametric. Finite and non-negative length checks always apply.
 
 `label --start INT` sets the first candidate label number (default `0`). Labels
 are assigned in level order, skipping names already reserved by other nodes.
+
+## References
+
+- Zmasek, C.M.; Eddy, S.R. (2001). [ATV: display and manipulation of annotated phylogenetic trees](https://doi.org/10.1093/bioinformatics/17.4.383). *Bioinformatics* 17:383–384. Format background: annotated trees and NHX properties.
+- Maddison, D.R.; Swofford, D.L.; Maddison, W.P. (1997). [Nexus: An Extensible File Format for Systematic Information](https://doi.org/10.1093/sysbio/46.4.590). *Systematic Biology* 46:590–621. Format background: NEXUS, including the tree container used by FigTree.
+- Yang, Z. (2007). [PAML 4: Phylogenetic Analysis by Maximum Likelihood](https://doi.org/10.1093/molbev/msm088). *Molecular Biology and Evolution* 24:1586–1591. Software context for PAML/MCMCtree input and output.

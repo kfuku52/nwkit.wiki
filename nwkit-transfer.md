@@ -134,3 +134,8 @@ for the defaults, supported policies, branch-length rule, and report fields.
 - shared, target-only, and source-only taxon counts
 
 Keep this report with the output tree when the transfer is part of an analysis record.
+
+## References
+
+- Huerta-Cepas, J.; Serra, F.; Bork, P. (2016). [ETE 3: Reconstruction, Analysis, and Visualization of Phylogenomic Data](https://doi.org/10.1093/molbev/msw046). *Molecular Biology and Evolution* 33:1635–1638. Software background for tree traversal and node-property manipulation. This paper describes ETE 3; NWKIT uses ETE 4. The command-specific rules above are NWKIT behavior.
+- Zmasek, C.M.; Eddy, S.R. (2001). [ATV: display and manipulation of annotated phylogenetic trees](https://doi.org/10.1093/bioinformatics/17.4.383). *Bioinformatics* 17:383–384. Format background for the annotated-tree properties used by this command.

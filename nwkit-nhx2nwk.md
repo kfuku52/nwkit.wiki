@@ -50,3 +50,7 @@ a byte-for-byte alias for the legacy writer. See the
 In particular, `convert` rejects reserved NHX keys `name`, `dist`, and `support`
 because they can override Newick fields. Move those values into Newick fields
 or rename the properties before migrating such input.
+
+## References
+
+- Zmasek, C.M.; Eddy, S.R. (2001). [ATV: display and manipulation of annotated phylogenetic trees](https://doi.org/10.1093/bioinformatics/17.4.383). *Bioinformatics* 17:383–384. Format background for the legacy NHX-to-Newick workflow; use nwkit convert for new analyses.

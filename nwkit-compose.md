@@ -129,3 +129,8 @@ rooting only when `--root-source` is supplied.
 `--report PATH` writes per-source, per-node rows containing the original target and source taxon sets, match basis and status, previous and transferred values, projection policy, outcome, and reason. Root-transfer rows record the shared split separately. Root-edge rows also retain the ambiguity policy, resolution, candidate count, and all candidate values.
 
 `--audit PATH` additionally appends a command-level JSON Lines record with arguments, file and stream hashes, interpretation settings, messages, warnings, execution status, and NWKIT version. The TSV explains biological mapping decisions; the JSONL record explains how the command was executed. See [Provenance audit records](https://github.com/kfuku52/nwkit/wiki/Provenance-audit-records).
+
+## References
+
+- Huerta-Cepas, J.; Serra, F.; Bork, P. (2016). [ETE 3: Reconstruction, Analysis, and Visualization of Phylogenomic Data](https://doi.org/10.1093/molbev/msw046). *Molecular Biology and Evolution* 33:1635–1638. Software background for tree structure and annotation manipulation. This paper describes ETE 3; NWKIT uses ETE 4. The command-specific rules above are NWKIT behavior.
+- Zmasek, C.M.; Eddy, S.R. (2001). [ATV: display and manipulation of annotated phylogenetic trees](https://doi.org/10.1093/bioinformatics/17.4.383). *Bioinformatics* 17:383–384. Format background for the annotated-tree properties used by this command.

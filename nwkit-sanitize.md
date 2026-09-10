@@ -60,3 +60,7 @@ nwkit sanitize --resolve-polytomy yes --remove-singleton no --infile input.nwk -
 Each 3-way polytomy is resolved into two dichotomies. Newly created internal branches have zero length. Original leaf branch lengths are preserved.
 
 **Note**: The resolution is deterministic (same input always produces the same output), but the introduced bifurcations are arbitrary and do not reflect real phylogenetic relationships. This option should only be used for compatibility with programs that require fully bifurcating trees.
+
+## References
+
+- Huerta-Cepas, J.; Serra, F.; Bork, P. (2016). [ETE 3: Reconstruction, Analysis, and Visualization of Phylogenomic Data](https://doi.org/10.1093/molbev/msw046). *Molecular Biology and Evolution* 33:1635–1638. Software background for tree parsing and topology manipulation. This paper describes ETE 3; NWKIT uses ETE 4. The command-specific rules above are NWKIT behavior.

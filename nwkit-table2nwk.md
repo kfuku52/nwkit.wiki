@@ -41,3 +41,7 @@ nwkit table2nwk -i tree.tsv -o tree.nwk \
 When `--outformat auto` is used, NWKIT chooses a suitable Newick format based on whether the table defines internal support values or internal node names.
 
 `branch_id` values must be unique integers, every non-root `parent` must exist, the graph must be acyclic and connected, and exactly one row must have `parent = -1`. See [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions) for the complete shared schema summary.
+
+## References
+
+- Huerta-Cepas, J.; Serra, F.; Bork, P. (2016). [ETE 3: Reconstruction, Analysis, and Visualization of Phylogenomic Data](https://doi.org/10.1093/molbev/msw046). *Molecular Biology and Evolution* 33:1635–1638. Software background for tree construction and serialization. This paper describes ETE 3; NWKIT uses ETE 4. The command-specific rules above are NWKIT behavior.

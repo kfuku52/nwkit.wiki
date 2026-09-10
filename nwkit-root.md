@@ -109,7 +109,7 @@ The root is placed at the position that minimizes the ancestor deviation across 
 
 ## 5. MV rooting (Minimum Variance)
 
-MV rooting is an outgroup-free method that determines the root position by minimizing the variance of root-to-tip distances. It does not require prior knowledge of outgroup taxa. See [Mai, Saeedian & Mirarab 2017, PLoS ONE](https://doi.org/10.1371/journal.pone.0182238) for details.
+MV rooting is an outgroup-free method that determines the root position by minimizing the variance of root-to-tip distances. It does not require prior knowledge of outgroup taxa. See [Mai, Sayyari & Mirarab 2017, PLoS ONE](https://doi.org/10.1371/journal.pone.0182238) for details.
 
 ### Command
 ```
@@ -255,3 +255,12 @@ for the corresponding transfer and composition rules.
 nwkit root --method taxonomy --infile input.nwk --outfile output.nwk \
   --species-regex '^([A-Za-z]+)\.([A-Za-z]+)\|'
 ```
+
+## References
+
+- Tria, F.D.K.; Landan, G.; Dagan, T. (2017). [Phylogenetic rooting using minimal ancestor deviation](https://doi.org/10.1038/s41559-017-0193). *Nature Ecology & Evolution* 1:0193. Method: minimal ancestor deviation rooting.
+- Mai, U.; Sayyari, E.; Mirarab, S. (2017). [Minimum variance rooting of phylogenetic trees and implications for species tree reconstruction](https://doi.org/10.1371/journal.pone.0182238). *PLOS ONE* 12:e0182238. Method: minimum variance rooting.
+- Page, R.D.M. (1994). [Maps Between Trees and Cladistic Analysis of Historical Associations among Genes, Organisms, and Areas](https://doi.org/10.1093/sysbio/43.1.58). *Systematic Biology* 43:58–77. Methodological background for reconciliation-based rooting.
+- Schoch, C.L. et al. (2020). [NCBI Taxonomy: a comprehensive update on curation, resources and tools](https://doi.org/10.1093/database/baaa062). *Database* 2020:baaa062. Data source for taxonomy-guided rooting.
+- Hinchliff, C.E. et al. (2015). [Synthesis of phylogeny and taxonomy into a comprehensive tree of life](https://doi.org/10.1073/pnas.1423041112). *Proceedings of the National Academy of Sciences* 112:12764–12769. Data source: the Open Tree of Life synthesis.
+- Kumar, S. et al. (2022). [TimeTree 5: An Expanded Resource for Species Divergence Times](https://doi.org/10.1093/molbev/msac174). *Molecular Biology and Evolution* 39:msac174. Data source: species divergence times and guide trees.

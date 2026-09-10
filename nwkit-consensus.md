@@ -85,3 +85,8 @@ This mode keeps the reference topology and writes consensus support values to it
 - `--support-scale percent|proportion`: scale used for output support values
 - `--min-freq FLOAT`: minimum clade frequency used in greedy mode
 - `--threads INT`: parse and summarize input trees with the requested number of workers
+
+## References
+
+- Margush, T.; McMorris, F.R. (1981). [Consensus n-trees](https://doi.org/10.1007/bf02459446). *Bulletin of Mathematical Biology* 43:239–244. Method: majority-rule consensus trees.
+- Felsenstein, J. (1985). [Confidence Limits on Phylogenies: An Approach Using the Bootstrap](https://doi.org/10.2307/2408678). *Evolution* 39:783–791. Interpretation of support when the input collection consists of bootstrap replicates.

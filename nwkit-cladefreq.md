@@ -59,3 +59,8 @@ When a reference tree is provided, `in_reference` and `reference_support` column
 - `--threads INT`: parse and summarize input trees with the requested number of workers
 
 `descendant_taxa` is a deterministic, comma-separated taxon set. See [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions) for the shared output vocabulary.
+
+## References
+
+- Margush, T.; McMorris, F.R. (1981). [Consensus n-trees](https://doi.org/10.1007/bf02459446). *Bulletin of Mathematical Biology* 43:239–244. Method background: consensus from recurring clades.
+- Felsenstein, J. (1985). [Confidence Limits on Phylogenies: An Approach Using the Bootstrap](https://doi.org/10.2307/2408678). *Evolution* 39:783–791. Interpretation: clade frequencies represent bootstrap support when the input trees are bootstrap replicates; arbitrary tree collections are not automatically bootstrap samples.

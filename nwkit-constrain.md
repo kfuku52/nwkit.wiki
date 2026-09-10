@@ -79,3 +79,8 @@ Output:
 `--backbone ncbi_user` combines compatible NCBI ranks with the supplied
 backbone and may resolve multifurcations. Any added resolution is still an
 explicit constraint assumption.
+
+## References
+
+- Schoch, C.L. et al. (2020). [NCBI Taxonomy: a comprehensive update on curation, resources and tools](https://doi.org/10.1093/database/baaa062). *Database* 2020:baaa062. Data source: taxonomic lineages used to construct taxonomic constraints.
+- Fukushima, K.; Pollock, D.D. (2023). [Detecting macroevolutionary genotype–phenotype associations using error-corrected rates of protein convergence](https://doi.org/10.1038/s41559-022-01932-7). *Nature Ecology & Evolution* 7:155–170. Application context: the study linked in the overview; this is not a general validation of taxonomy-based constraints.

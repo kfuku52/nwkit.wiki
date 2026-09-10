@@ -213,3 +213,7 @@ This means “prefer fewer sequences; if sequence counts are equal, prefer highe
 Run `nwkit sample --help` for common tree-format, quoted-name, and provenance-audit options.
 
 The metadata table follows the shared `leaf_name`, missing-value, and unmatched-row rules described in [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions). The former `--output-table` name remains a deprecated compatibility alias for `--report`.
+
+## References
+
+- Faith, D.P. (1992). [Conservation evaluation and phylogenetic diversity](https://doi.org/10.1016/0006-3207(92)91201-3). *Biological Conservation* 61:1–10. Methodological foundation: phylogenetic diversity as retained evolutionary branch length. NWKIT’s greedy selection order and metadata filters are described above.

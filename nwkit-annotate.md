@@ -77,3 +77,8 @@ Missing values are ignored during aggregation. `--missing-values CSV` controls w
 `--report PATH` writes a TSV with `branch_id`, `node_class`, `descendant_taxa`, input column, output property, aggregation method, value, status, and reason. Statuses distinguish attached, aggregated, missing, not aggregated, and unmatched values. Retaining the report makes table joins and clade-level summaries inspectable without parsing the output Newick.
 
 `leaf_name` and missing-value handling follow the shared [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions).
+
+## References
+
+- Huerta-Cepas, J.; Serra, F.; Bork, P. (2016). [ETE 3: Reconstruction, Analysis, and Visualization of Phylogenomic Data](https://doi.org/10.1093/molbev/msw046). *Molecular Biology and Evolution* 33:1635–1638. Software background for tip properties and descendant aggregation. This paper describes ETE 3; NWKIT uses ETE 4. The command-specific rules above are NWKIT behavior.
+- Zmasek, C.M.; Eddy, S.R. (2001). [ATV: display and manipulation of annotated phylogenetic trees](https://doi.org/10.1093/bioinformatics/17.4.383). *Bioinformatics* 17:383–384. Format background for the annotated-tree properties used by this command.

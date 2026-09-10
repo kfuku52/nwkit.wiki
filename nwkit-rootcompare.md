@@ -169,3 +169,12 @@ The TSV, PDF, and optional layout report are staged as one output set before
 replacing existing files. A rendering or write failure therefore does not
 leave mismatched outputs. If every automatically selected method fails, the
 failure TSV is still written and an existing PDF is left unchanged.
+
+## References
+
+- Tria, F.D.K.; Landan, G.; Dagan, T. (2017). [Phylogenetic rooting using minimal ancestor deviation](https://doi.org/10.1038/s41559-017-0193). *Nature Ecology & Evolution* 1:0193. Rooting method compared: minimal ancestor deviation.
+- Mai, U.; Sayyari, E.; Mirarab, S. (2017). [Minimum variance rooting of phylogenetic trees and implications for species tree reconstruction](https://doi.org/10.1371/journal.pone.0182238). *PLOS ONE* 12:e0182238. Rooting method compared: minimum variance.
+- Page, R.D.M. (1994). [Maps Between Trees and Cladistic Analysis of Historical Associations among Genes, Organisms, and Areas](https://doi.org/10.1093/sysbio/43.1.58). *Systematic Biology* 43:58–77. Background for the reconciliation rooting score.
+- Schoch, C.L. et al. (2020). [NCBI Taxonomy: a comprehensive update on curation, resources and tools](https://doi.org/10.1093/database/baaa062). *Database* 2020:baaa062. Taxonomy source compared.
+- Hinchliff, C.E. et al. (2015). [Synthesis of phylogeny and taxonomy into a comprehensive tree of life](https://doi.org/10.1073/pnas.1423041112). *Proceedings of the National Academy of Sciences* 112:12764–12769. Guide-tree source compared.
+- Kumar, S. et al. (2022). [TimeTree 5: An Expanded Resource for Species Divergence Times](https://doi.org/10.1093/molbev/msac174). *Molecular Biology and Evolution* 39:msac174. Dated guide-tree source compared.

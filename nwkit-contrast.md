@@ -79,3 +79,9 @@ need not factor along tree edges.
 See [`nwkit reconcile`](https://github.com/kfuku52/nwkit/wiki/nwkit-reconcile),
 [`nwkit regress`](https://github.com/kfuku52/nwkit/wiki/nwkit-regress), and the
 [mathematical RSC guide](https://github.com/kfuku52/nwkit/blob/master/RECONCILED_SPECIATION_CONTRAST_MATH.md).
+
+## References
+
+- Felsenstein, J. (1985). [Phylogenies and the Comparative Method](https://doi.org/10.1086/284325). *The American Naturalist* 125:1–15. Original method: phylogenetic independent contrasts.
+- Ives, A.R.; Midford, P.E.; Garland, T. (2007). [Within-Species Variation and Measurement Error in Phylogenetic Comparative Methods](https://doi.org/10.1080/10635150701313830). *Systematic Biology* 56:252–270. Model background: propagating sampling error and within-species variation.
+- Begum, T.; Robinson-Rechavi, M. (2021). [Special Care Is Needed in Applying Phylogenetic Comparative Methods to Gene Trees with Speciation and Duplication Nodes](https://doi.org/10.1093/molbev/msaa288). *Molecular Biology and Evolution* 38:1614–1626. Interpretation: why speciation and duplication events require distinct treatment in gene-tree comparative analyses.

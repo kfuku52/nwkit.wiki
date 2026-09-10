@@ -34,3 +34,7 @@ The Robinson–Foulds summary written to standard error has a maximum of `0` for
 a one-tip tree. RF calculation requires non-empty tip labels; if either tree
 contains a missing, empty, or whitespace-only tip label, the calculation is
 skipped with an explanatory message while the shuffled tree is still written.
+
+## References
+
+- Huerta-Cepas, J.; Serra, F.; Bork, P. (2016). [ETE 3: Reconstruction, Analysis, and Visualization of Phylogenomic Data](https://doi.org/10.1093/molbev/msw046). *Molecular Biology and Evolution* 33:1635–1638. Software background for tree manipulation used in randomization workflows. This paper describes ETE 3; NWKIT uses ETE 4. The command-specific rules above are NWKIT behavior.

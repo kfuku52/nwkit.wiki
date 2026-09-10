@@ -203,3 +203,11 @@ allocation without changing the likelihood.
 For full schemas, model equations, output interpretation, and limitations see
 [Phylogenetic regression and reconciled speciation contrasts](https://github.com/kfuku52/nwkit/blob/master/PHYLOGENETIC_REGRESSION.md)
 and the [mathematical RSC guide](https://github.com/kfuku52/nwkit/blob/master/RECONCILED_SPECIATION_CONTRAST_MATH.md).
+
+## References
+
+- Felsenstein, J. (1985). [Phylogenies and the Comparative Method](https://doi.org/10.1086/284325). *The American Naturalist* 125:1–15. Foundation: accounting for shared evolutionary history.
+- Martins, E.P.; Hansen, T.F. (1997). [Phylogenies and the Comparative Method: A General Approach to Incorporating Phylogenetic Information into the Analysis of Interspecific Data](https://doi.org/10.1086/286013). *The American Naturalist* 149:646–667. Method: phylogenetic generalized least squares and covariance modeling.
+- Hadfield, J.D.; Nakagawa, S. (2010). [General quantitative genetic methods for comparative biology: phylogenies, taxonomies and multi-trait models for continuous and categorical characters](https://doi.org/10.1111/j.1420-9101.2009.01915.x). *Journal of Evolutionary Biology* 23:494–508. Model background: phylogenetic mixed models for continuous and categorical traits; NWKIT’s numerical fitting procedure is independent.
+- Ives, A.R.; Midford, P.E.; Garland, T. (2007). [Within-Species Variation and Measurement Error in Phylogenetic Comparative Methods](https://doi.org/10.1080/10635150701313830). *Systematic Biology* 56:252–270. Model background: sampling error and within-species variation.
+- Begum, T.; Robinson-Rechavi, M. (2021). [Special Care Is Needed in Applying Phylogenetic Comparative Methods to Gene Trees with Speciation and Duplication Nodes](https://doi.org/10.1093/molbev/msaa288). *Molecular Biology and Evolution* 38:1614–1626. Interpretation of comparative analyses containing both speciation and duplication nodes.

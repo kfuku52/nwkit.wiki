@@ -95,3 +95,7 @@ nwkit diff \
   --fail-on-difference yes \
   --outfile verification.tsv
 ```
+
+## References
+
+- Robinson, D.F.; Foulds, L.R. (1981). [Comparison of phylogenetic trees](https://doi.org/10.1016/0025-5564(81)90043-2). *Mathematical Biosciences* 53:131–147. Conceptual background: comparing clades and splits; the detailed NWKIT report is a separate interface.

@@ -62,3 +62,7 @@ nwkit monophyly -i tree.nwk -o monophyly.tsv \
 - `--fail-on-non-monophyly yes|no`: exit with a non-zero status when any group is not monophyletic
 
 The trait table and output taxon-set columns follow the shared [CLI and TSV conventions](https://github.com/kfuku52/nwkit/wiki/CLI-and-TSV-conventions).
+
+## References
+
+- Huerta-Cepas, J.; Serra, F.; Bork, P. (2016). [ETE 3: Reconstruction, Analysis, and Visualization of Phylogenomic Data](https://doi.org/10.1093/molbev/msw046). *Molecular Biology and Evolution* 33:1635–1638. Software background for clade membership and monophyly queries. This paper describes ETE 3; NWKIT uses ETE 4. The command-specific rules above are NWKIT behavior.

@@ -135,3 +135,9 @@ rf_dist	max_rf_dist
 ```
 
 Use `--metric rf` for the canonical long-form output.
+
+## References
+
+- Robinson, D.F.; Foulds, L.R. (1981). [Comparison of phylogenetic trees](https://doi.org/10.1016/0025-5564(81)90043-2). *Mathematical Biosciences* 53:131–147. Method: Robinson–Foulds topological distance.
+- Kuhner, M.K.; Felsenstein, J. (1994). [A simulation comparison of phylogeny algorithms under equal and unequal evolutionary rates](https://doi.org/10.1093/oxfordjournals.molbev.a040126). *Molecular Biology and Evolution* 11:459–468. Method: branch-score distance between branch-length vectors.
+- Steel, M.A.; Penny, D. (1993). [Distributions of Tree Comparison Metrics--Some New Results](https://doi.org/10.1093/sysbio/42.2.126). *Systematic Biology* 42:126–141. Method background: tree comparison using pairwise path differences.

@@ -44,3 +44,7 @@ nwkit rescale --infile input.nwk --target leaf --factor 0.1 --outfile output.nwk
 ```
 
 Only leaf branch lengths are multiplied by 0.1. Internal branch lengths remain unchanged.
+
+## References
+
+- Huerta-Cepas, J.; Serra, F.; Bork, P. (2016). [ETE 3: Reconstruction, Analysis, and Visualization of Phylogenomic Data](https://doi.org/10.1093/molbev/msw046). *Molecular Biology and Evolution* 33:1635–1638. Software background for branch-length manipulation. This paper describes ETE 3; NWKIT uses ETE 4. The command-specific rules above are NWKIT behavior.

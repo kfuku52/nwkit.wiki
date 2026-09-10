@@ -80,3 +80,7 @@ posterior mean branch lengths need not be exactly ultrametric.
 
 Use [`convert`](https://github.com/kfuku52/nwkit/wiki/nwkit-convert) to extract and
 serialize a selected tree from FigTree NEXUS or MCMCtree output.
+
+## References
+
+- Huerta-Cepas, J.; Serra, F.; Bork, P. (2016). [ETE 3: Reconstruction, Analysis, and Visualization of Phylogenomic Data](https://doi.org/10.1093/molbev/msw046). *Molecular Biology and Evolution* 33:1635–1638. Software background for tree parsing and structural inspection. This paper describes ETE 3; NWKIT uses ETE 4. The command-specific rules above are NWKIT behavior.

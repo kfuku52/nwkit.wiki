@@ -59,3 +59,7 @@ The MRCA of all specified tips (`a`, `b`, `c`) defines the subtree.
 nwkit subtree --leaves GENE1,GENE2 --orthogroup yes --infile input.nwk --outfile output.nwk \
   --species-regex '^([A-Za-z]+)\.([A-Za-z]+)\|'
 ```
+
+## References
+
+- Huerta-Cepas, J.; Serra, F.; Bork, P. (2016). [ETE 3: Reconstruction, Analysis, and Visualization of Phylogenomic Data](https://doi.org/10.1093/molbev/msw046). *Molecular Biology and Evolution* 33:1635–1638. Software background for MRCA/subtree operations and phylogenomic tree analysis. This paper describes ETE 3; NWKIT uses ETE 4.

@@ -42,3 +42,7 @@ Internal branches with branch length less than or equal to the threshold are del
 ## Other options
 
 - `--preserve-branch-length yes|no`: when `yes`, the deleted branch length is added to descendant branches
+
+## References
+
+- Huerta-Cepas, J.; Serra, F.; Bork, P. (2016). [ETE 3: Reconstruction, Analysis, and Visualization of Phylogenomic Data](https://doi.org/10.1093/molbev/msw046). *Molecular Biology and Evolution* 33:1635–1638. Software background for branch deletion and tree simplification. This paper describes ETE 3; NWKIT uses ETE 4. The command-specific rules above are NWKIT behavior.

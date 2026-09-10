@@ -63,3 +63,8 @@ Controls the scope of the MRCA/clade:
 
 - `--insert-position prefix|suffix` (default: `suffix`): insert the text before or after the existing label
 - `--insert-separator` (default: `""`): separator between the existing label and the inserted text
+
+## References
+
+- Yang, Z. (2007). [PAML 4: Phylogenetic Analysis by Maximum Likelihood](https://doi.org/10.1093/molbev/msm088). *Molecular Biology and Evolution* 24:1586–1591. Downstream application: foreground branch labels for codeml analyses.
+- Wertheim, J.O. et al. (2015). [RELAX: Detecting Relaxed Selection in a Phylogenetic Framework](https://doi.org/10.1093/molbev/msu400). *Molecular Biology and Evolution* 32:820–832. Downstream application: foreground/reference branch sets for RELAX; NWKIT prepares labels and does not run this test.

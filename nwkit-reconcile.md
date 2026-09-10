@@ -70,3 +70,8 @@ RADTE currently supports resolved duplication/loss events and rejects transfers.
 See also [`nwkit contrast`](https://github.com/kfuku52/nwkit/wiki/nwkit-contrast),
 [`nwkit regress`](https://github.com/kfuku52/nwkit/wiki/nwkit-regress), and the
 [full reconciled workflow specification](https://github.com/kfuku52/nwkit/blob/master/PHYLOGENETIC_REGRESSION.md).
+
+## References
+
+- Page, R.D.M. (1994). [Maps Between Trees and Cladistic Analysis of Historical Associations among Genes, Organisms, and Areas](https://doi.org/10.1093/sysbio/43.1.58). *Systematic Biology* 43:58–77. Methodological foundation for gene-tree/species-tree reconciliation.
+- Chen, K.; Durand, D.; Farach-Colton, M. (2000). [NOTUNG: A Program for Dating Gene Duplications and Optimizing Gene Family Trees](https://doi.org/10.1089/106652700750050871). *Journal of Computational Biology* 7:429–447. Related reconciliation software and gene-duplication analysis; not a required backend for native NWKIT reconciliation.

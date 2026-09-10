@@ -145,3 +145,9 @@ supplied interval methods and levels without recomputing them.
 nwkit convert --infile mcmctree.out --from mcmctree-output --to figtree --time-factor 1000 --outfile FigTree.tre
 nwkit convert --infile FigTree.tre --to nhx --outfile dated.nhx
 ```
+
+## References
+
+- Yang, Z. (2007). [PAML 4: Phylogenetic Analysis by Maximum Likelihood](https://doi.org/10.1093/molbev/msm088). *Molecular Biology and Evolution* 24:1586–1591. Software: the PAML package containing MCMCtree.
+- Yang, Z.; Rannala, B. (2006). [Bayesian Estimation of Species Divergence Times Under a Molecular Clock Using Multiple Fossil Calibrations with Soft Bounds](https://doi.org/10.1093/molbev/msj024). *Molecular Biology and Evolution* 23:212–226. Method: Bayesian dating with fossil calibrations and soft bounds.
+- dos Reis, M.; Yang, Z. (2011). [Approximate Likelihood Calculation on a Phylogeny for Bayesian Estimation of Divergence Times](https://doi.org/10.1093/molbev/msr045). *Molecular Biology and Evolution* 28:2161–2172. Method: approximate likelihood calculation for divergence-time estimation.

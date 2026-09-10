@@ -397,3 +397,8 @@ also apply to computed IDs. Rebuild the mapping if the actual input tree changes
 
 See [the ASR branch-ID workflow](nwkit-asr#find-branch-ids-before-assigning-regimes)
 for exporting the corresponding table and preparing `--regime-map`.
+
+## References
+
+- Huerta-Cepas, J.; Serra, F.; Bork, P. (2016). [ETE 3: Reconstruction, Analysis, and Visualization of Phylogenomic Data](https://doi.org/10.1093/molbev/msw046). *Molecular Biology and Evolution* 33:1635–1638. Software background for phylogenetic visualization. This paper describes ETE 3; NWKIT uses ETE 4 and adds its own layout and reporting features.
+- Zmasek, C.M.; Eddy, S.R. (2001). [ATV: display and manipulation of annotated phylogenetic trees](https://doi.org/10.1093/bioinformatics/17.4.383). *Bioinformatics* 17:383–384. Format background for drawing annotated phylogenetic trees.

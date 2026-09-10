@@ -84,3 +84,7 @@ Both `--infile2` and `--seqin` may use `-` for standard input, but only one inpu
 ## Label matching
 
 `--match complete` is the default and requires identical identifiers. `--match prefix` accepts a prefix relation in either direction, and `--match backward` does the same from the end of each identifier. Partial matching can be useful for suffix-bearing labels, but it is less strict than complete matching and should be checked for unintended correspondences.
+
+## References
+
+- Huerta-Cepas, J.; Serra, F.; Bork, P. (2016). [ETE 3: Reconstruction, Analysis, and Visualization of Phylogenomic Data](https://doi.org/10.1093/molbev/msw046). *Molecular Biology and Evolution* 33:1635–1638. Software background for leaf-set restriction and pruning. This paper describes ETE 3; NWKIT uses ETE 4. The command-specific rules above are NWKIT behavior.

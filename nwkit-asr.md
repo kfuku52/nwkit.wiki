@@ -430,3 +430,13 @@ it demonstrates plotting, not an unbiased model-selection experiment. BM uses a
 flat-root likelihood and is not ranked against the stationary-root OU/OUM set.
 The reproduction command and inputs are in the
 [example guide](https://github.com/kfuku52/nwkit/blob/master/examples/asr_figure/README.md).
+
+## References
+
+- Lewis, P.O. (2001). [A Likelihood Approach to Estimating Phylogeny from Discrete Morphological Character Data](https://doi.org/10.1080/106351501753462876). *Systematic Biology* 50:913–925. Method: the Mk framework for discrete-character evolution.
+- Felsenstein, J. (1985). [Phylogenies and the Comparative Method](https://doi.org/10.1086/284325). *The American Naturalist* 125:1–15. Methodological foundation for Brownian comparative models and phylogenetic covariance.
+- Hansen, T.F. (1997). [Stabilizing Selection and the Comparative Analysis of Adaptation](https://doi.org/10.2307/2411186). *Evolution* 51:1341–1351. Model background: OU evolution and adaptive optima.
+- Butler, M.A.; King, A.A. (2004). [Phylogenetic Comparative Analysis: A Modeling Approach for Adaptive Evolution](https://doi.org/10.1086/426002). *The American Naturalist* 164:683–695. Model background: branch regimes with different OU optima.
+- Beaulieu, J.M.; O'Meara, B.C.; Donoghue, M.J. (2013). [Identifying Hidden Rate Changes in the Evolution of a Binary Morphological Character: The Evolution of Plant Habit in Campanulid Angiosperms](https://doi.org/10.1093/sysbio/syt034). *Systematic Biology* 62:725–737. Method: hidden rate classes for discrete traits.
+- Huelsenbeck, J.P.; Nielsen, R.; Bollback, J.P. (2003). [Stochastic Mapping of Morphological Characters](https://doi.org/10.1080/10635150390192780). *Systematic Biology* 52:131–158. Method: stochastic character histories conditional on observed tip states.
+- Ives, A.R.; Midford, P.E.; Garland, T. (2007). [Within-Species Variation and Measurement Error in Phylogenetic Comparative Methods](https://doi.org/10.1080/10635150701313830). *Systematic Biology* 56:252–270. Model background: sampling error and within-species variation in continuous traits.

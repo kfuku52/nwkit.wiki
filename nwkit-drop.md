@@ -52,3 +52,8 @@ With the same input, the output is:
 ```
 
 `--fill` must be numeric when dropping support values or branch lengths.
+
+## References
+
+- Huerta-Cepas, J.; Serra, F.; Bork, P. (2016). [ETE 3: Reconstruction, Analysis, and Visualization of Phylogenomic Data](https://doi.org/10.1093/molbev/msw046). *Molecular Biology and Evolution* 33:1635–1638. Software background for node and branch property editing. This paper describes ETE 3; NWKIT uses ETE 4. The command-specific rules above are NWKIT behavior.
+- Zmasek, C.M.; Eddy, S.R. (2001). [ATV: display and manipulation of annotated phylogenetic trees](https://doi.org/10.1093/bioinformatics/17.4.383). *Bioinformatics* 17:383–384. Format background for the annotated-tree properties used by this command.
