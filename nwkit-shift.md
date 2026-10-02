@@ -4,10 +4,11 @@
 traits under Ornstein–Uhlenbeck (OU) models. Its regime assignments can be used
 in downstream ancestral reconstruction with `nwkit asr`.
 
-**Availability:** this page describes the local development implementation as of
-10 September 2026. The command is not yet present in the public default branch
-checked on that date. Check `nwkit shift --help` in your development installation
-before using these options.
+The command is available in the current default-branch source. Packaged releases
+may lag behind it; check `nwkit --version` and `nwkit shift --help` in your
+installation. The [current command guide](https://github.com/kfuku52/nwkit/blob/master/docs/guides/SHIFT.md)
+and [native multivariate guide](https://github.com/kfuku52/nwkit/blob/master/docs/guides/NATIVE_SHIFT.md)
+describe the supported options and experimental adoption limits.
 
 ## Selection modes
 

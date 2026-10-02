@@ -61,6 +61,14 @@ repeated species event from becoming pseudoreplication.
 Use `--unmatched error` for production analyses. `warn` and `ignore` are useful
 only when deliberate pruning or incomplete mappings are being audited.
 
+LCA output includes duplication and below-gene-root loss counts; see the
+[reconciliation export guide](https://github.com/kfuku52/nwkit/blob/master/docs/guides/RECONCILIATION_EXPORTS.md).
+For GRAMPA-style auto-/allopolyploid hypotheses, use
+[`nwkit mul-reconcile`](https://github.com/kfuku52/nwkit/wiki/nwkit-mul-reconcile)
+instead. It searches multiply labeled species trees and minimizes D+L including
+gene-root losses. Its score/detail tables are not replacements for this
+command's contrast/regression reconciliation TSV.
+
 For dating, pass the complete table to
 [`nwkit radte`](https://github.com/kfuku52/nwkit/wiki/nwkit-radte) with
 `--reconciliation reconciliation.tsv`, the same rooted gene tree, and a dated
@@ -69,7 +77,7 @@ RADTE currently supports resolved duplication/loss events and rejects transfers.
 
 See also [`nwkit contrast`](https://github.com/kfuku52/nwkit/wiki/nwkit-contrast),
 [`nwkit regress`](https://github.com/kfuku52/nwkit/wiki/nwkit-regress), and the
-[full reconciled workflow specification](https://github.com/kfuku52/nwkit/blob/master/PHYLOGENETIC_REGRESSION.md).
+[full reconciled workflow specification](https://github.com/kfuku52/nwkit/blob/master/docs/guides/PHYLOGENETIC_REGRESSION.md).
 
 ## References
 
