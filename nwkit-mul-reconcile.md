@@ -8,6 +8,32 @@ calibrated test of polyploidy.
 
 ## Basic use
 
+The default remains D+L. Explicit `--score-model msc` adds a conditional
+direct-parent MUL/MSC model and bounded parameter fitting; see the
+[MSC guide](https://github.com/kfuku52/nwkit/blob/master/docs/guides/MUL_MSC.md)
+and [fitting guide](https://github.com/kfuku52/nwkit/blob/master/docs/guides/MUL_MSC_FIT.md).
+These likelihoods are not GRAMPA-format scores or donor posteriors.
+
+Explicit `--score-model locus-mc --locus-model model.json` compares ordinary
+DL+ILS against one disomic direct-parent allopolyploid event, on a supplied
+finite grid. It requires a generation-scaled chronogram and known detection
+probabilities. JSON integration `detection-rb` integrates detection outcomes;
+`hybrid-rb` also integrates genealogies for small hidden histories, without
+truncating larger histories. Weighted probabilities use unit-interval
+Chernoff-KL MC bounds, not fractional binomial counts. Histogram methods
+remain available and their omitted/default behavior is unchanged.
+
+Optional `--locus-null-calibration grid-supremum --locus-bootstrap B` repeats
+the complete search under every supplied null point; it does not cover
+off-grid nuisance parameters, workflow curation or gene-tree inference error.
+MC uncertainty can still prevent an event decision, and high ILS can confuse
+parents. This is research functionality, not an established WGD detector.
+See the [locus guide](https://github.com/kfuku52/nwkit/blob/master/docs/guides/MUL_LOCUS_MC.md)
+for required JSON, distinct schemas, caps, reproducibility and validation.
+GeneGalleon exposes an optional separate locus result bundle while preserving
+its default D+L/GRAMPA-compatible output; see
+[workflow integration](https://github.com/kfuku52/genegalleon/blob/main/docs/grampa-replacement.md).
+
 ```sh
 nwkit mul-reconcile --species-tree '((A,X),B);' \
   --infile '((a_A,x1_X),(b_B,x2_X));' --species-regex '^.*_([^_]+)$' \
@@ -50,6 +76,12 @@ GRAMPA's collapsed-group assignment heuristics. All hypotheses use all genes.
 - `--report` exports every optimal assignment for the first best candidate,
   including annotated Newick maps and explicit `node.maps` JSON with node
   indices, duplications, child-edge losses, and gene-root losses.
+- D+L-only `--node-out nodes.tsv` exports complete node assignments for every
+  globally tied best candidate. Rooted topology/clade IDs permit child-order-
+  independent joins; JSON occurrence/species arrays and local costs retain
+  mapping ambiguity. These are enumerations, not WGD/SSD probabilities.
+  Duplicate literal occurrence labels in supplied MUL-trees are rejected for
+  this output, while legacy scoring/reporting remain available.
 - Equal scores sort by candidate ID, preferring baseline ID 0 in a tie. Every
   tied candidate remains in the score table and JSON `best_hypotheses`.
 - `--check-out` reports ambiguous tips, assignment combinations, optimum counts,
@@ -60,9 +92,10 @@ GRAMPA's collapsed-group assignment heuristics. All hypotheses use all genes.
 
 `--max-candidates`, `--max-state-pairs` per gene/candidate, and `--max-maps` per
 reported gene bound resources. Exceeding a bound fails before output replacement;
-mappings are not silently truncated. Without a detailed report, the map limit
-does not limit scoring. Related outputs are staged together and cannot overwrite
-declared inputs. Only the primary TSV supports stdout.
+mappings are not silently truncated. For node output, the map cap applies
+separately to each gene/candidate. With neither `--report` nor `--node-out`,
+the map limit does not limit scoring. Related outputs are staged together and
+cannot overwrite declared inputs. Only the primary TSV supports stdout.
 
 ## Interpretation and validation
 
