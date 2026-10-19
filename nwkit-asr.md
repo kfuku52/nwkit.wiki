@@ -124,7 +124,7 @@ same input format and rootedness interpretation in all commands.
 
 The figure uses the five-node example above. Labels identify nodes and their incoming branches; ID 0 identifies the root.
 
-For continuous and discrete regime-model options, see the [ancestral reconstruction guide](https://github.com/kfuku52/nwkit/blob/master/ASR.md).
+For continuous and discrete regime-model options, see the [ancestral reconstruction guide](https://github.com/kfuku52/nwkit/blob/master/docs/guides/ASR.md).
 
 ## Continuous ASR figures and simulated histories
 

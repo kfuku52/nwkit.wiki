@@ -78,7 +78,7 @@ need not factor along tree edges.
 
 See [`nwkit reconcile`](https://github.com/kfuku52/nwkit/wiki/nwkit-reconcile),
 [`nwkit regress`](https://github.com/kfuku52/nwkit/wiki/nwkit-regress), and the
-[mathematical RSC guide](https://github.com/kfuku52/nwkit/blob/master/RECONCILED_SPECIATION_CONTRAST_MATH.md).
+[mathematical RSC guide](https://github.com/kfuku52/nwkit/blob/master/docs/guides/RECONCILED_SPECIATION_CONTRAST_MATH.md).
 
 ## References
 

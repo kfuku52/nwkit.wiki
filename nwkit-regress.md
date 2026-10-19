@@ -105,7 +105,7 @@ recovery backups are retained if restoration itself fails. This does not
 guarantee atomic replacement of the entire bundle after a crash or forced
 termination. Locks coordinate NWKIT writers; external readers can observe an
 intermediate set of files. See the
-[output-protection contract](https://github.com/kfuku52/nwkit/blob/master/CLI_TSV_CONVENTIONS.md#protecting-related-outputs).
+[output-protection contract](https://github.com/kfuku52/nwkit/blob/master/docs/guides/CLI_TSV_CONVENTIONS.md#protecting-related-outputs).
 
 To reuse precomputed stages:
 
@@ -201,8 +201,8 @@ default. Dense fallbacks above their guard require
 allocation without changing the likelihood.
 
 For full schemas, model equations, output interpretation, and limitations see
-[Phylogenetic regression and reconciled speciation contrasts](https://github.com/kfuku52/nwkit/blob/master/PHYLOGENETIC_REGRESSION.md)
-and the [mathematical RSC guide](https://github.com/kfuku52/nwkit/blob/master/RECONCILED_SPECIATION_CONTRAST_MATH.md).
+[Phylogenetic regression and reconciled speciation contrasts](https://github.com/kfuku52/nwkit/blob/master/docs/guides/PHYLOGENETIC_REGRESSION.md)
+and the [mathematical RSC guide](https://github.com/kfuku52/nwkit/blob/master/docs/guides/RECONCILED_SPECIATION_CONTRAST_MATH.md).
 
 ## References
 

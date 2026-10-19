@@ -2,7 +2,7 @@
 
 NWKIT uses shared conventions across subcommands so that pipelines do not need command-specific guesses about option spelling, standard streams, table keys, or node identifiers. Command-specific `--help` remains authoritative for options and columns unique to one command.
 
-This page summarizes the [full CLI and TSV specification](https://github.com/kfuku52/nwkit/blob/master/CLI_TSV_CONVENTIONS.md),
+This page summarizes the [full CLI and TSV specification](https://github.com/kfuku52/nwkit/blob/master/docs/guides/CLI_TSV_CONVENTIONS.md),
 including regression covariance schemas and related-output guarantees.
 
 ## CLI option names
@@ -38,7 +38,7 @@ for this validation; quoting does not turn it into a usable identifier.
 `contrast --trait` uses the same exact `leaf_name` keys and missing-value
 markers, but defaults to `--unmatched error`. Multiple rows per tip are
 accepted with `--biological-id`; otherwise the required traits must be uniquely
-defined per tip. See the [full tip-table contract](https://github.com/kfuku52/nwkit/blob/master/CLI_TSV_CONVENTIONS.md#tip-keyed-tsv-files).
+defined per tip. See the [full tip-table contract](https://github.com/kfuku52/nwkit/blob/master/docs/guides/CLI_TSV_CONVENTIONS.md#tip-keyed-tsv-files).
 
 ## Specialized input TSV schemas
 
@@ -57,7 +57,7 @@ Scalar contrast covariance sidecars accept either explicit covariance pairs
 or sparse factor loadings. In a `covariance_representation=factor-loading`
 row, `contrast_id_2` identifies a latent error column and
 `sampling_covariance` contains a loading, not a covariance value. See the
-[sampling-covariance specification](https://github.com/kfuku52/nwkit/blob/master/CLI_TSV_CONVENTIONS.md#sampling-covariance-representations)
+[sampling-covariance specification](https://github.com/kfuku52/nwkit/blob/master/docs/guides/CLI_TSV_CONVENTIONS.md#sampling-covariance-representations)
 for completeness and representation rules, including the distinction from
 categorical cross-column audit tables.
 

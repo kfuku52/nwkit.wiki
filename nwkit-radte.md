@@ -7,9 +7,9 @@ The default native backend requires neither R, Notung, nor MCMCTree.
 
 The native estimator is **experimental**. Its conditional estimates and
 intervals are not MCMC posteriors, and broad accuracy and interval-coverage
-validation remains necessary. See the [complete guide](https://github.com/kfuku52/nwkit/blob/master/RADTE.md),
-[mathematical derivation](https://github.com/kfuku52/nwkit/blob/master/RADTE_MATH.md),
-and [validation results and limitations](https://github.com/kfuku52/nwkit/blob/master/RADTE_VALIDATION.md).
+validation remains necessary. See the [complete guide](https://github.com/kfuku52/nwkit/blob/master/docs/guides/RADTE.md),
+[mathematical derivation](https://github.com/kfuku52/nwkit/blob/master/docs/guides/RADTE_MATH.md),
+and [validation results and limitations](https://github.com/kfuku52/nwkit/blob/master/docs/validation/RADTE_VALIDATION.md).
 
 This page describes the implementation included in default-branch version
 0.43.12. Packaged releases may lag behind; check `nwkit --version`.
