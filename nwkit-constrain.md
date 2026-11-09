@@ -80,6 +80,38 @@ Output:
 backbone and may resolve multifurcations. Any added resolution is still an
 explicit constraint assumption.
 
+## VertLife backbone and dated trees
+
+Select the Jetz and Pyron amphibian consensus with
+`--backbone vertlife --vertlife-dataset amphibians-2018-consensus`.
+Supply a UTF-8 list with one species or sequence label per line. For example,
+`amphibians.txt` can contain the following four species.
+
+```text
+Xenopus_laevis
+Xenopus_tropicalis
+Bufo_bufo
+Rana_temporaria
+```
+
+```bash
+nwkit constrain --backbone vertlife --vertlife-dataset amphibians-2018-consensus \
+  --species-list amphibians.txt --branch-length original --report matches.tsv \
+  --outfile amphibians.dated.nwk
+```
+
+The default `--branch-length none` writes a topology constraint.
+`--branch-length original` retains branch durations in millions of years and
+sums edges collapsed while subsetting. Dated output requires at least two
+species. Use `--collapse yes` to combine multiple input labels for a species
+into a single tip with the reference name. The match report records resolved
+names, unmatched labels, and source provenance.
+
+NWKIT verifies the downloaded reference by SHA-256. Use `--download-dir`
+for a shared cache or `--vertlife-file` for a verified offline copy.
+[VertLife guide](https://github.com/kfuku52/nwkit/blob/master/docs/guides/VERTLIFE.md) ·
+[Reference data and citation](https://doi.org/10.5061/dryad.cc3n6j5)
+
 ## References
 
 - Schoch, C.L. et al. (2020). [NCBI Taxonomy: a comprehensive update on curation, resources and tools](https://doi.org/10.1093/database/baaa062). *Database* 2020:baaa062. Data source: taxonomic lineages used to construct taxonomic constraints.

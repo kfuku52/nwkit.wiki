@@ -208,6 +208,27 @@ nwkit root \
 --outfile output.nwk
 ```
 
+### Rooting with VertLife
+
+Select the pinned amphibian consensus as a taxonomy-rooting source.
+
+```bash
+nwkit root --method taxonomy --taxonomy-source vertlife \
+  --vertlife-dataset amphibians-2018-consensus \
+  --infile amphibian_gene.nwk --outfile amphibian_gene.rooted.nwk
+```
+
+NWKIT prunes the reference to the matched species and uses its root split to
+locate the corresponding input edge. At least two species must match.
+Multiple tips for one species must occupy one side of an edge in the
+unrooted input topology. If some tips are unmatched, the resolved split must
+identify a unique edge. Branch lengths remain on the input tree's scale.
+
+Include `vertlife` explicitly in the source chain to enable it. The default
+chain remains `ncbi,opentree,timetree`. The cache can be shared via
+`--download-dir`, and `--vertlife-file` accepts a checksum-verified copy.
+[VertLife guide](https://github.com/kfuku52/nwkit/blob/master/docs/guides/VERTLIFE.md)
+
 ## 8. Reconciliation-assisted gene-tree rooting
 
 `--method reconciliation` evaluates every physical edge of a fully

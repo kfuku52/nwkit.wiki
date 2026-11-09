@@ -35,6 +35,7 @@ authoritative options of one command.
 - [Reconciled gene-tree dating](https://github.com/kfuku52/nwkit/wiki/nwkit-radte): Shared speciation ages, native relaxed clocks, and an optional MCMCTree reference
 - [Reconciled phylogenetic regression](https://github.com/kfuku52/nwkit/wiki/nwkit-regress#reconciled-speciation-contrast-mode): Relating gene-expression changes to species-trait changes without treating repeated paralogs as independent species events
 - [Tree matching and projected matches](https://github.com/kfuku52/nwkit/wiki/Tree-matching-and-projected-matches): Exact and shared-tip correspondence, ambiguity handling, and transfer safety
+- [VertLife reference trees](https://github.com/kfuku52/nwkit/blob/master/docs/guides/VERTLIFE.md) for dated constraints, rooting, and reference-age reports
 
 ## Subcommands
 

@@ -1,9 +1,10 @@
 ## Overview
 
 `nwkit mcmctree` prepares rooted Newick trees for
-[PAML MCMCtree](https://github.com/abacus-gene/paml). It removes branch lengths
-and support values, adds divergence-time constraints, and can add the
-`nTips nTrees` header expected by MCMCtree.
+[PAML MCMCtree](https://github.com/abacus-gene/paml). Calibration mode removes
+branch lengths and support values, adds divergence-time constraints, and can
+add the `nTips nTrees` header expected by MCMCtree. Separate modes report
+VertLife reference ages or summarize MCMCtree posterior samples.
 
 Supported calibration forms are lower bounds, upper bounds, paired bounds,
 and point estimates. Parameters such as the tail probability can be adjusted;
@@ -76,6 +77,30 @@ tips form a monophyletic clade. Use `--species-parser`, `--species-regex`, or
 Inspect the generated constraints before using them in an analysis, because
 their availability and values come from the current TimeTree response rather
 than a versioned NWKIT dataset.
+
+## Reporting reference ages from VertLife
+
+Use `--vertlife-dataset` with `--report` to look up divergence-age estimates
+for the clades of a rooted amphibian tree. The tree can come from
+[`nwkit constrain`](https://github.com/kfuku52/nwkit/wiki/nwkit-constrain#vertlife-backbone-and-dated-trees)
+or from your own analysis.
+
+```bash
+nwkit mcmctree --infile amphibians.dated.nwk \
+  --vertlife-dataset amphibians-2018-consensus \
+  --report node-ages.tsv --outfile amphibians.copy.nwk
+```
+
+A clade receives an `age_ma` estimate when its descendant species and
+child-clade partition match the pruned reference. Rooted polytomies are
+supported. Unmatched clades retain a status in the TSV with empty age
+fields. The shortest and longest paths to retained tips describe the spread
+in the reference branch lengths. Estimating uncertainty across trees requires
+posterior samples.
+
+This mode writes the input tree as Newick/NHX and reports point estimates
+for reference. Calibration modes assign the priors used by PAML.
+[VertLife guide and TSV columns](https://github.com/kfuku52/nwkit/blob/master/docs/guides/VERTLIFE.md)
 
 ## Converting `mcmc.txt` into a dated NHX tree
 
