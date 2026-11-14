@@ -15,6 +15,11 @@ nwkit wgd-count --infile species.nwk --counts families.tsv \
 With default `--bootstrap 0`, candidates are exploratory: p-values are `NA`
 and `count_support=not_calibrated`. Bootstrap scans can be computationally
 expensive; more draws improve Monte Carlo precision, not model adequacy.
+With `--model-out`, `--background-adequacy-draws 999` optionally compares
+observed tip means, zero- and multiple-copy rates, and clade/complement copy
+contrasts with the fitted background. It preserves missingness and selection,
+reports descriptive simulation ranges and joint discrepancies, and leaves
+WGD P-values and candidate decisions unchanged.
 
 ## Input contract
 
