@@ -54,6 +54,13 @@ DL; it is not a correlated chromosome-loss model. Default candidate fractions
 `.25,.5,.75` measure placement from the branch parent. Each fit has one event,
 not a joint multiple-event history or dated-event interval.
 
+To condition on externally specified events, provide `--fixed-events-tsv`
+with `branch_id`, `retention`, `event_fraction`, and `multiplicity`. Fixed
+branches are excluded from the additional-event search. Their pulses are
+kept in the background, candidate, branch-burst, and null simulation; JSON
+records `fixed_background_events`. The analysis does not account for selecting
+those events from the same data. `wgd-tree` does not accept these count models.
+
 The null parametric bootstrap refits the null and repeats the entire selected
 branch/fraction search, preserving detection and missingness. Corrected
 p-values use the simulated maximum statistic and `(1+exceedances)/(1+draws)`.
