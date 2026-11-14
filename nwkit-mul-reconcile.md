@@ -68,6 +68,10 @@ duplication if its map equals either child map. Child-edge losses are
 depth contributes ancestral losses. All species-tree edges have unit scoring
 length. Dynamic programming finds the exact minimum and retains ties without
 GRAMPA's collapsed-group assignment heuristics. All hypotheses use all genes.
+Scoring reuses compact gene indexes and bounded ancestor lookups across
+families. When no report or node export is requested, the initial candidate
+search does not store the paths of optimal assignments. `--check-out` still
+reports exact tie counts, and output requests retain the established mapping caps.
 
 ## Outputs and safety
 

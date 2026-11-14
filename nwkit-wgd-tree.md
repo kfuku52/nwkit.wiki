@@ -36,6 +36,13 @@ Extinction/survival and the positive-geometric ancestral-count prior match the
 count model. An explicit unit-length Yule root stem with rate `log(root_mean)`
 defines ancestral topology probabilities. Species-colored unordered gene
 topologies include their orientation multiplicity.
+When the fitted root mean is exactly one, a family observed in both root
+lineages must separate them at its gene-tree root. A crossing topology has zero
+probability under that fit and is reported explicitly.
+
+In Python, `TopologyLikelihood.evaluate(..., origins=False)` evaluates the
+same likelihood without propagating node-origin markers; the CLI's node
+assignments are unchanged.
 
 Branch transport is analytic, using positive finite polynomials and log-space
 convolutions, not a time grid or truncated latent-copy sum. Node markers track
