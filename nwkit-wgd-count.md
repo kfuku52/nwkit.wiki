@@ -15,6 +15,11 @@ nwkit wgd-count --infile species.nwk --counts families.tsv \
 With default `--bootstrap 0`, candidates are exploratory: p-values are `NA`
 and `count_support=not_calibrated`. Bootstrap scans can be computationally
 expensive; more draws improve Monte Carlo precision, not model adequacy.
+With `--model-out`, `--background-adequacy-draws 999` optionally compares
+observed tip means, zero- and multiple-copy rates, and clade/complement copy
+contrasts with the fitted background. It preserves missingness and selection,
+reports descriptive simulation ranges and joint discrepancies, and leaves
+WGD P-values and candidate decisions unchanged.
 
 ## Input contract
 
@@ -54,11 +59,31 @@ DL; it is not a correlated chromosome-loss model. Default candidate fractions
 `.25,.5,.75` measure placement from the branch parent. Each fit has one event,
 not a joint multiple-event history or dated-event interval.
 
+To condition on externally specified events, provide `--fixed-events-tsv`
+with `branch_id`, `retention`, `event_fraction`, and `multiplicity`. Fixed
+branches are excluded from the additional-event search. Their pulses are
+kept in the background, candidate, branch-burst, and null simulation; JSON
+records `fixed_background_events`. The analysis does not account for selecting
+those events from the same data. `wgd-tree` accepts fixed background doublings
+and assigns origins only to the additional candidate.
+
 The null parametric bootstrap refits the null and repeats the entire selected
 branch/fraction search, preserving detection and missingness. Corrected
 p-values use the simulated maximum statistic and `(1+exceedances)/(1+draws)`.
 Failed refits abort, not silently reduce the draw count. This is plug-in,
 model-conditional calibration, not guaranteed composite-null error control.
+`--scan-workers` parallelizes observed candidate fitting; `--bootstrap-workers`
+parallelizes null refits in a separate phase. Use one BLAS thread per worker.
+`--bootstrap-checkpoint` saves completed draws and permits resuming with the
+same inputs, search, seed, and implementation. The draw target may increase
+but may not decrease. Choose the target independently of interim P-values.
+The file must be separate from the result TSV and model JSON, and the observed
+fit is recomputed before reuse.
+
+`bootstrap_tail_audit` in the model JSON includes an exceedance count and a
+pointwise exact 95% interval for the simulated tail probability. An interval
+overlapping `--alpha` flags limited Monte Carlo precision, not uncertainty in a
+biological event posterior. It does not change the TSV support call.
 
 An independently fitted branch-burst DL alternative gives
 `burst_minus_event_aic`. It is a diagnostic, not a calibrated test against
@@ -75,7 +100,9 @@ search, state checks, seed, and limits; it is the input to
 [`wgd-tree`](https://github.com/kfuku52/nwkit/wiki/nwkit-wgd-tree).
 
 Truncation is checked by doubling count states without renormalizing omitted
-mass. Failed fits or convergence checks stop the command. Inspect all three
+mass. If `--max-states` cannot contain the first doubling, the command reports
+the largest observed count, its family and tip, and the minimum required bound.
+Failed fits or convergence checks stop the command. Inspect all three
 event/background/branch-burst nuisance-bound flags; one unbounded fit does not
 certify the others. Related files are staged together and cannot replace inputs;
 only the primary TSV supports stdout.
