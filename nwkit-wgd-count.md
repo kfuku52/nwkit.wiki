@@ -86,7 +86,9 @@ search, state checks, seed, and limits; it is the input to
 [`wgd-tree`](https://github.com/kfuku52/nwkit/wiki/nwkit-wgd-tree).
 
 Truncation is checked by doubling count states without renormalizing omitted
-mass. Failed fits or convergence checks stop the command. Inspect all three
+mass. If `--max-states` cannot contain the first doubling, the command reports
+the largest observed count, its family and tip, and the minimum required bound.
+Failed fits or convergence checks stop the command. Inspect all three
 event/background/branch-burst nuisance-bound flags; one unbounded fit does not
 certify the others. Related files are staged together and cannot replace inputs;
 only the primary TSV supports stdout.
