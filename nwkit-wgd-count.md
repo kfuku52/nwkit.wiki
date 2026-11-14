@@ -59,7 +59,8 @@ with `branch_id`, `retention`, `event_fraction`, and `multiplicity`. Fixed
 branches are excluded from the additional-event search. Their pulses are
 kept in the background, candidate, branch-burst, and null simulation; JSON
 records `fixed_background_events`. The analysis does not account for selecting
-those events from the same data. `wgd-tree` does not accept these count models.
+those events from the same data. `wgd-tree` accepts fixed background doublings
+and assigns origins only to the additional candidate.
 
 The null parametric bootstrap refits the null and repeats the entire selected
 branch/fraction search, preserving detection and missingness. Corrected

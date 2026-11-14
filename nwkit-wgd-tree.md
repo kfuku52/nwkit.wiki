@@ -50,6 +50,10 @@ the WGD split contribution. Mixtures use ratios of weighted likelihood sums,
 with ascertainment applied after category averaging. `--ascertainment observed`
 and `root-clades` describe gene-tree selection, not arbitrary count filtering.
 
+Count models can include fixed background doublings. Their clade IDs identify
+them on the supplied species tree; they are in both likelihoods but do not
+add origin probability to the additional candidate.
+
 `conditional_wgd_probability` means latent node origin **given this topology,
 supplied parameters, root prior, sampling, and one specified candidate doubling**.
 It is not a probability that WGD occurred, a parameter/tree posterior, a Bayes
