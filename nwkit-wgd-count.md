@@ -70,9 +70,10 @@ model-conditional calibration, not guaranteed composite-null error control.
 `--scan-workers` parallelizes observed candidate fitting; `--bootstrap-workers`
 parallelizes null refits in a separate phase. Use one BLAS thread per worker.
 `--bootstrap-checkpoint` saves completed draws and permits resuming with the
-same inputs, search, seed, draw count, and implementation. The file must be
-separate from the result TSV and model JSON, and the observed fit is recomputed
-before reuse.
+same inputs, search, seed, and implementation. The draw target may increase
+but may not decrease. Choose the target independently of interim P-values.
+The file must be separate from the result TSV and model JSON, and the observed
+fit is recomputed before reuse.
 
 `bootstrap_tail_audit` in the model JSON includes an exceedance count and a
 pointwise exact 95% interval for the simulated tail probability. An interval
