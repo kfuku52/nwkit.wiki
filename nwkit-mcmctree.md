@@ -1,6 +1,8 @@
+This page preserves existing links. Use the [current calibration and posterior conversion guide](https://github.com/kfuku52/nwkit/wiki/nwkit-mcmctree-tree) for `nwkit mcmctree-tree`; the old `nwkit mcmctree` spelling remains available. See also the [sampling and restart guide](https://github.com/kfuku52/nwkit/wiki/nwkit-mcmctree-run).
+
 ## Overview
 
-`nwkit mcmctree` prepares rooted Newick trees for
+`nwkit mcmctree-tree` prepares rooted Newick trees for
 [PAML MCMCtree](https://github.com/abacus-gene/paml). Calibration mode removes
 branch lengths and support values, adds divergence-time constraints, and can
 add the `nTips nTrees` header expected by MCMCtree. Separate modes report
@@ -21,13 +23,13 @@ Pipes can add several constraints. Use `--add-header` only in the last step so
 that intermediate output contains Newick alone.
 
 ```bash
-nwkit mcmctree \
+nwkit mcmctree-tree \
   --infile input.nwk \
   --left-species Populus_trichocarpa \
   --right-species Arabidopsis_thaliana \
   --lower-bound 100 \
   --upper-bound 120 \
-| nwkit mcmctree \
+| nwkit mcmctree-tree \
   --left-species Aquilegia_coerulea \
   --right-species Arabidopsis_thaliana \
   --lower-bound 130 \
@@ -61,7 +63,7 @@ service is updated. Rows without a usable estimate remain unconstrained; NWKIT
 does not create a zero-width `B(0,0)` constraint.
 
 ```bash
-nwkit mcmctree \
+nwkit mcmctree-tree \
   --infile species_tree.nwk \
   --timetree ci \
   --add-header \
@@ -86,7 +88,7 @@ for the clades of a rooted amphibian tree. The tree can come from
 or from your own analysis.
 
 ```bash
-nwkit mcmctree --infile amphibians.dated.nwk \
+nwkit mcmctree-tree --infile amphibians.dated.nwk \
   --vertlife-dataset amphibians-2018-consensus \
   --report node-ages.tsv --outfile amphibians.copy.nwk
 ```
@@ -111,7 +113,7 @@ every retained sample against the parent-child chronology, and reconstructs
 dated branch lengths.
 
 ```bash
-nwkit mcmctree \
+nwkit mcmctree-tree \
   --infile species.trees \
   --posterior mcmc.txt \
   --posterior-point mean \
@@ -140,7 +142,7 @@ additional NWKIT burn-in defaults to zero.
 The result composes with the rest of NWKIT:
 
 ```bash
-nwkit mcmctree -i species.trees --posterior mcmc.txt \
+nwkit mcmctree-tree -i species.trees --posterior mcmc.txt \
 | nwkit draw -i - -o dated.svg \
     --scale-bar auto --branch-length-unit Ma
 ```
@@ -152,7 +154,7 @@ All NWKIT tree readers accept:
 - PAML treefiles beginning with `nTips nTrees`;
 - MCMCtree `FigTree.tre` NEXUS files;
 - the annotated species tree in the main MCMCtree text output; and
-- normal Newick/NHX emitted by `nwkit mcmctree --posterior`.
+- normal Newick/NHX emitted by `nwkit mcmctree-tree --posterior`.
 
 PAML/FigTree `[&95%HPD={lower,upper}]` and older
 `[&95%={lower,upper}]` comments become `age_ci_*` NHX properties. They are

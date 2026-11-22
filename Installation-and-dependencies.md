@@ -61,3 +61,7 @@ pip install "nwkit[image] @ git+https://github.com/kfuku52/nwkit.git"
 From an existing source checkout, use `pip install -e ".[image]"`. If NWKIT
 was installed from Bioconda, install the native Cairo library and then run
 `pip install CairoSVG` in the same environment.
+
+## Optional dependencies for adaptive dating
+
+[`nwkit mcmctree-run`](https://github.com/kfuku52/nwkit/wiki/nwkit-mcmctree-run) requires the upstream PAML `mcmctree` and `Rscript` executables on PATH, with the R package `posterior` installed. IQ-TREE can prepare the required approximate-likelihood inputs.
